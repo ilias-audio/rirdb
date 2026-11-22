@@ -600,22 +600,23 @@
         + x[2] + "</span>" : "") + "</div>"; }).join("") : '<p class="note">No measured IR matches. Remove a filter, or a pick.</p>';
     $(".getcharts").hidden = !t.irs;
     $(".getrooms").hidden = !t.irs;
-    // a known defect among them (registry `defects`): the datasets, and how many of their IRs have one (after the
-    // per-room cap, about: the cap keeps a share of each room)
+    // a known defect among them (registry `defects`): one sentence with the total, and the datasets folded under it,
+    // most IRs first. After the per-room cap the counts are about: the cap keeps a share of each room.
     const kd = new Map();
     sel.sp.forEach(function (x) { if (x && x.kd) kd.set(x.s.d, (kd.get(x.s.d) || 0) + x.kd * x.m / x.n); });
-    const warn = $("#defects");
-    warn.hidden = !kd.size;
-    warn.innerHTML = Array.from(kd).map(function (k) {
-      const d = D.datasets[k[0]], n = Math.max(1, Math.round(k[1]));
-      const name = '<a href="d/' + esc(d.id) + '.html#defect">' + esc(d.name) + "</a>";
-      const many = (st.per ? "about " : "") + fmt(n) + (n === 1 ? " IR" : " IRs");
-      return "<b>Known defect.</b> " + (draw ? "The draw can take IRs of " + name + " whose files have a defect as published ("
-          + many + " of those it draws from, graded D): its page says which; rirdb warns when it does."
-        : many.charAt(0).toUpperCase() + many.slice(1) + " of " + name + (n === 1 ? " has" : " have") + " a defect of the files as "
-          + "published, so " + (n === 1 ? "it is" : "they are") + " graded D: its page says which. They stay in the selection, and rirdb "
-          + "prints the same warning.");
-    }).join("<br>");
+    const sets = Array.from(kd).sort(function (a, b) { return b[1] - a[1]; });
+    const nkd = sum(sets.map(function (k) { return k[1]; }));
+    const share = 100 * nkd / (draw ? t.pool : t.got);
+    const link = function (d) { return '<a href="d/' + esc(d.id) + '.html#defect">' + esc(d.name) + "</a>"; };
+    const where = sets.length === 1 ? "all of " + link(D.datasets[sets[0][0]]) : "in " + sets.length + " datasets";
+    $("#defects").hidden = !sets.length;
+    $("#kdtext").innerHTML = !sets.length ? "" : "<b>Known defect:</b> "
+      + (draw ? "about " + (share < 1 ? "under 1" : Math.round(share)) + " % of the IRs the draw picks from"
+              : (st.per ? "about " : "") + fmt(Math.max(1, nkd)) + " of these IRs (" + (share < 1 ? "under 1" : Math.round(share)) + " %)")
+      + ", " + where + ", have a defect in the files as published. They stay in, graded D, and rirdb warns about them too.";
+    $(".kdlist").hidden = sets.length < 2;
+    $("#kdlist").innerHTML = sets.map(function (k) {
+      return "<li>" + link(D.datasets[k[0]]) + ' <span class="faint num">' + fmt(Math.max(1, k[1])) + "</span></li>"; }).join("");
     if (!t.irs) return;
     // the reverberation time
     const got = new Float64Array(NB + 1), all = new Float64Array(NB + 1);

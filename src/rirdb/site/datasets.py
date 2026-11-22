@@ -93,7 +93,8 @@ def get_view() -> str:
                 f'<span>{what}</span></figcaption><div class="chartbox"></div></figure>')
     return (f'<section class="tabpanel getview" id="get" role="tabpanel" aria-labelledby="tab-get" hidden>'
             f'{get_fields()}<div class="stats" id="stats" aria-live="polite"></div>'
-            f'<p class="note warn" id="defects" hidden></p>'
+            f'<div class="note warn" id="defects" hidden><p id="kdtext"></p>'
+            f'<details class="kdlist"><summary>Which datasets</summary><ul id="kdlist"></ul></details></div>'
             f'<div class="getcharts">'
             + chart("t30", "Reverberation time", "T30 at 500 Hz and 1 kHz of the IRs you get; the grey outline is every "
                     "IR the filters match, before the per-room cap and the draw.")

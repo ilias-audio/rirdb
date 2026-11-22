@@ -328,7 +328,11 @@ table.dstable td:nth-child(8), table.dstable td:nth-child(9) { white-space: nowr
 .warnbox { border-left: 3px solid var(--part); background: color-mix(in srgb, var(--part) 7%, var(--paper)); padding: 12px 16px;
   border-radius: 0 6px 6px 0; display: grid; gap: 8px; max-width: 76ch; margin-bottom: 18px; scroll-margin-top: 16px; }
 .warnbox h2 { font-size: 1.1rem; }
-.note.warn { display: block; border-left: 3px solid var(--part); padding-left: 12px; color: var(--ink); }
+.note.warn { display: grid; gap: 4px; border-left: 3px solid var(--part); padding-left: 12px; color: var(--ink); }
+.kdlist summary { cursor: pointer; color: var(--accent); font-size: .86rem; width: max-content; }
+#defects { max-width: none; } #kdtext { max-width: 72ch; }
+.kdlist ul { display: block; list-style: none; padding: 6px 0 0; margin: 0; columns: 3 30ch; column-gap: 28px; font-size: .86rem; }
+.kdlist li { break-inside: avoid; padding: 1px 0; }
 
 /* the published years: a bar per year, the chosen ones dark */
 .yearbars { display: flex; align-items: flex-end; gap: 1px; height: 38px; border-bottom: 1px solid var(--rule); }
