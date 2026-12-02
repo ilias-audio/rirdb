@@ -38,6 +38,9 @@ def test_the_site_has_its_pages(site):
     assert 'href="https://github.com/ilias-audio"' in home                       # the maintainer, in the footer
     for part in ("guide", "start", "choose", "python", "glossary", "cite", "add", "about", "g-grades", "g-defect"):
         assert f'id="{part}"' in home, part                                       # every old address of the guide
+    # the home page is an overview: one way into the datasets page, no search box of its own (Ilias, 2 Dec 2026)
+    assert '<a class="button" href="datasets.html">Explore the datasets</a>' in home
+    assert 'role="search"' not in home and 'id="inside"' in home
 
 
 def test_a_measured_dataset_page_has_every_part(site):
@@ -66,6 +69,7 @@ def test_the_datasets_page_has_its_two_views_and_its_search_data(site):
         assert part in page, part
     assert page.count('class="card item"') == 1 and page.count('class="dsrow item"') == 1
     assert "Known defect" in page
+    assert page.index('id="roomlist"') < page.index('id="defects"')     # the known-defect note comes last
 
 
 def kept(data: dict, format: str | None = None, grade: str | None = None, t30: list[str] = (),

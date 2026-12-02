@@ -87,14 +87,12 @@ def get_fields() -> str:
 def get_view() -> str:
     """What you get: the options that shape the amount, four numbers, the charts of the IRs the command selects
     (each over a grey outline of everything the filters match, before the per-room cap and the draw), the command,
-    and the rooms you get. site.js fills it."""
+    the rooms you get and, last, a note on the IRs that have a known defect. site.js fills it."""
     def chart(key: str, title: str, what: str, wide: bool = False) -> str:
         return (f'<figure class="getchart{" wide" if wide else ""}" id="ch-{key}"><figcaption><b>{title}</b>'
                 f'<span>{what}</span></figcaption><div class="chartbox"></div></figure>')
     return (f'<section class="tabpanel getview" id="get" role="tabpanel" aria-labelledby="tab-get" hidden>'
             f'{get_fields()}<div class="stats" id="stats" aria-live="polite"></div>'
-            f'<div class="note warn" id="defects" hidden><p id="kdtext"></p>'
-            f'<details class="kdlist"><summary>Which datasets</summary><ul id="kdlist"></ul></details></div>'
             f'<div class="getcharts">'
             + chart("t30", "Reverberation time", "T30 at 500 Hz and 1 kHz of the IRs you get; the grey outline is every "
                     "IR the filters match, before the per-room cap and the draw.")
@@ -109,7 +107,10 @@ def get_view() -> str:
             + f'</div>{command_box()}'
             f'<div class="getrooms"><h3>Rooms you get</h3><p class="small quiet" id="roomsnote"></p>'
             f'<ul class="roomlist" id="roomlist"></ul><button type="button" class="more" id="moreroom" hidden></button>'
-            f'</div></section>')
+            f'</div>'
+            f'<div class="note small" id="defects" hidden><p id="kdtext"></p>'
+            f'<details class="kdlist"><summary>Which datasets</summary><ul id="kdlist"></ul></details></div>'
+            f'</section>')
 
 
 def command_box() -> str:

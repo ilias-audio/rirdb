@@ -74,31 +74,23 @@ def home(search: dict, n_irs: int) -> str:
     browse_html = "".join(
         f'<div><h3>{e(title)}</h3><ul>' + "".join(f'<li><a href="{href}">{e(label)}</a><span>{e(count)}</span></li>'
                                                   for href, label, count in items) + "</ul></div>" for title, items in browse)
-    presets = [("datasets.html?kind=indoor&amp;tab=get", "Real rooms only"),
-               ("datasets.html?format=binaural&amp;use=commercial", "Binaural, commercial use allowed"),
-               ("datasets.html?type=concert_hall&amp;type=worship&amp;tab=get", "Concert halls and churches"),
-               ("datasets.html?dataset=arni&amp;per=50&amp;tab=get", "50 ARNI IRs, dry to live"),
-               ("datasets.html?since=2024", "Published since 2024")]
     numbers = [(len(ds), "datasets catalogued"), (measured, "measured by RIRDB"), (n_irs, "impulse responses"),
                (rooms, "rooms and other spaces")]
-    sections = [("top", "RIRDB"), ("how", "How it works"), ("start", "Get started"), ("choose", "Choose what you get"),
-                ("glossary", "Glossary"), ("cite", "Cite"), ("about", "About")]
+    sections = [("top", "RIRDB"), ("inside", "What's inside"), ("how", "How it works"), ("start", "Get started"),
+                ("choose", "Choose what you get"), ("glossary", "Glossary"), ("cite", "Cite"), ("about", "About")]
     body = f"""
 <section class="hero" id="top"><div class="wrap">
 <h1>Room impulse responses from {len(ds)} public datasets, in one place</h1>
 <p class="lead">Find IRs by format, licence, room and reverberation time. See what each dataset contains, and what a
 selection gives you, before you download it. Get them as one checked folder, with their licences and citations.</p>
-<form class="bigsearch" action="datasets.html" role="search"><input name="text" type="search"
- placeholder="Search: church, Eigenmike, binaural, York…" aria-label="Search the datasets"><button type="submit">Search</button></form>
-<p class="cta"><a class="button" href="datasets.html?tab=get">Choose IRs and get the command</a>
+<p class="cta"><a class="button" href="datasets.html">Explore the datasets</a>
 <a href="#start">or start with the guide</a></p>
-<p class="presets"><span>Try</span>{"".join(f'<a href="{h}">{e(t)}</a>' for h, t in presets)}</p>
 <dl class="numbers">{"".join(f"<div><dt>{e(t)}</dt><dd>{n:,}</dd></div>" for n, t in numbers)}</dl>
 </div></section>
 
 <nav class="sectionbar" aria-label="On this page"><div class="wrap">{"".join(f'<a href="#{a}">{t}</a>' for a, t in sections)}</div></nav>
 
-<section class="browse"><div class="wrap"><h2>Start from what you need</h2><div class="browse-grid">{browse_html}</div></div></section>
+<section class="browse" id="inside"><div class="wrap"><h2>What's inside</h2><div class="browse-grid">{browse_html}</div></div></section>
 
 <section class="how" id="how"><div class="wrap how-grid">
 <div class="steps"><h2>How it works</h2>
