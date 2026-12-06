@@ -40,6 +40,11 @@ path = "src/rirdb/__init__.py"
 [tool.hatch.build.targets.wheel]
 packages = ["src/rirdb"]
 
+[tool.hatch.build.targets.sdist]
+# Only what builds the wheel: with the registry (200 MB of file lists) the source archive passed PyPI's 100 MB limit,
+# and PyPI refused it for 0.9.9 and 0.9.10 (their wheels were published).
+include = ["src/rirdb", "README.md", "LICENSE"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--dist loadgroup"     # tests marked xdist_group("toy") share one worker, so the pipeline runs once
