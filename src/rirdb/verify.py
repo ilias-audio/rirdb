@@ -25,7 +25,7 @@ from pathlib import Path
 from rirdb import paths
 from rirdb.registry import Dataset
 
-ARCHIVE_SUFFIXES = (".zip", ".tar", ".tar.gz", ".tgz", ".tbz2", ".tar.bz2", ".tar.xz")
+ARCHIVE_SUFFIXES = (".zip", ".tar", ".tar.gz", ".tgz", ".tbz2", ".tar.bz2", ".tar.xz", ".rar")
 
 
 def _is_archive(name: str) -> bool:
