@@ -128,12 +128,23 @@ class AirMatAdapter:
                     continue
                 cond = f"phone_{g['pos']}{'_BT' if g['bt'] else ''}"
                 rcv = g["pos"]
+                # the room the file's air_info names: for 7 phone records it is not the one in the file name
+                # (air_phone_stairway = stairway4, air_phone_corridor = stairway2, ...), so they are not merged
+                # with the binaural room of that name
+                room = self._air_room(root / files[0])
             h = self._read(root / files[0])
             yield IRRecord(
                 dataset_id=dataset.id, local_key="|".join(files), room_key=slug(room), capture_format=fmt,
                 channel_roles=roles, fs=h[1], n_samples=h[0].size,
                 locator={"files": files, "container": "air_mat"}, condition_key=cond, rcv_key=rcv,
                 room_label=room.replace("_", " "), extra={"air_type": kind})
+
+    @staticmethod
+    def _air_room(path: Path) -> str:
+        import scipy.io
+
+        room = str(scipy.io.loadmat(str(path), squeeze_me=True, struct_as_record=False)["air_info"].room)
+        return {"lecutre1": "lecture1"}.get(room, room)   # a typo in air_phone_lecture_*.mat
 
     @staticmethod
     def _read(path: Path) -> tuple[np.ndarray, int]:
@@ -385,6 +396,10 @@ class SofaAdapter:
                                 decimal point (x-0pt5 is -0.5), replace those of ListenerPosition. They do
                                 not change the receiver key, which joins only rcv and rcv_<digit>.
       ignore_positions: true    the file's positions are placeholders: no source or listener position.
+      emitter_is_m: true        with emitter_positions, on a file with no emitter axis: measurement m is emitter m
+                                (S3A: Data.IR is loudspeakers x microphones x samples, EmitterPosition the loudspeakers).
+    fs: the sampling rate, when the file's Data.SamplingRate is wrong (S3A MainChurch: 44.1 kHz by its PDF and its
+    example WAV, 48 kHz by its SOFA file); the locator then carries it, for load.
     m_is: src, stated on a file with an E axis of length 1 (several measurements of one loudspeaker
     moved round the room): the measurement names the source, src_<x>_<y>_<z> from SourcePosition, and the
     receiver key is the pattern's rcv alone. Without it, an E axis names the source by the emitter (e0, e1, ...)
@@ -418,7 +433,7 @@ class SofaAdapter:
         try:
             with h5py.File(f, "r") as h:
                 shape = sofa_shape(h["Data.IR"])
-                fs = int(np.ravel(h["Data.SamplingRate"][()])[0])
+                fs = int(p["fs"]) if p.get("fs") else int(np.ravel(h["Data.SamplingRate"][()])[0])
                 src = sofa_source_position(h)
                 src_xyz, lis = sofa_positions(h, p, g)
                 conv = h.attrs.get("SOFAConventions", b"")
@@ -444,7 +459,8 @@ class SofaAdapter:
             if m >= M:
                 continue
             for e in range(E) if E else [None]:
-                sp = None if src_xyz is None else _position(src_xyz, m, e)
+                emitter = e if e is not None else m if p.get("emitter_is_m") else None
+                sp = None if src_xyz is None else _position(src_xyz, m, emitter)
                 lp = None if lis is None else _position(lis, m)
                 key = f"{rel}#{m}" + (f"#{e}" if e is not None else "")
                 if m_is_src:         # the measurement names the source, by its position
@@ -459,7 +475,8 @@ class SofaAdapter:
                     dataset_id=dataset.id, local_key=key, room_key=slug(room),
                     room_label=g.get("label") or str(room).replace("_", " "),
                     capture_format=p.get("capture_format", "array_raw"), channel_roles=tuple(roles), fs=fs,
-                    n_samples=int(N), locator={"relpath": rel, "container": "sofa", "m": int(m), "e": e},
+                    n_samples=int(N),
+                    locator={"relpath": rel, "container": "sofa", "m": int(m), "e": e, **({"fs": fs} if p.get("fs") else {})},
                     src_key=src_key, rcv_key=rcv_key, condition_key=field(g, "cond"), src_pos=sp, rcv_pos=lp,
                     sh_norm=p.get("sh_norm"),
                     orientation_known=bool(p.get("orientation_known", True)),
@@ -479,7 +496,7 @@ class SofaAdapter:
                 x = d[locator["m"], :, locator["e"], :]
             else:                                       # (M, R, N, E)
                 x = d[locator["m"], :, :, locator["e"]]
-            fs = int(np.ravel(h["Data.SamplingRate"][()])[0])
+            fs = int(locator.get("fs") or np.ravel(h["Data.SamplingRate"][()])[0])   # params fs, else the file's
         return np.atleast_2d(np.asarray(x, dtype=np.float64)), fs
 
 

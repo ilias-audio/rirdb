@@ -1,2 +1,2 @@
 space,label,space_type,ir_kind,volume_m3,dims_m,same_as,licence,redistribute,licence_source,note,licence_note
-brudex-lab,,laboratory,,,,,,,,,
+brudex-lab,Variable Acoustics Laboratory (University of Oldenburg),laboratory,,113,7 x 6 x 2.7,,,,,"The authors give T60 0.31, 0.51 and 1.30 s and DRR 3.5, -0.5 and -4.0 dB for the low, medium and high settings.",

@@ -28,6 +28,7 @@ homepage: https://zenodo.org/records/6382405
 paper: {title: "Dataset of Spatial Room Impulse Responses in a Variable Acoustics Room for Six Degrees-of-Freedom Rendering and Analysis", url: "https://arxiv.org/abs/2111.11882"}
 doi: 10.5281/zenodo.6382405
 status: active
+notes: "The paper's Table II T20 (0.31-1.25 s at 500 Hz-1 kHz) comes from Prawda et al.'s earlier measurement of the five configurations. These SRIRs measure 0.28-0.90 s, as if about 10 m2 of absorption were added in every configuration, so the 0 % room reads 0.90 s, not 1.25 s."
 web_check:
   checked: '2026-10-14'
   institution: Aalto University

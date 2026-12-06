@@ -13,8 +13,9 @@ access: open
 source: {kind: zenodo, records: ["2641166"]}
 adapter:
   name: sofa
-  # SimpleFreeFieldHRIR [100 head orientations, 2 ears, 5 s] per position: frontal orientation only
-  params: {glob: "**/Binaural/SOFA/*.sofa", pattern: '(?P<rcv>[A-Z]\d+m)\.sofa$', roles: [L, R],
+  # SimpleFreeFieldHRIR [100 head orientations, 2 ears, 5 s] per position: frontal orientation only; the files store the
+  # HRTF-style placeholder positions (source 1 m ahead), so none are taken
+  params: {glob: "**/Binaural/SOFA/*.sofa", pattern: '(?P<rcv>[A-Z]+\d+m)\.sofa$', roles: [L, R], ignore_positions: true,
            capture_format: binaural, m_select: [0], room_from: dataset}
 keep_archive: false
 wave: 2

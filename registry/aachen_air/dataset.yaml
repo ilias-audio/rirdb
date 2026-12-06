@@ -6,7 +6,7 @@ type: measured
 ir_kinds: [room]
 capture_formats: [binaural, stereo, array_raw]
 content: Binaural RIRs measured with a dummy head in 12 rooms (booth, office, meeting room, lecture rooms, stairway, corridor, kitchen, bathroom and the Aula Carolina church), plus mobile-phone mock-up and stereo records (release 1.4, full-bandwidth .mat files).
-expected: {n_irs: 107, n_rooms: 12, note: "release 1.4: 214 single-ear .mat files = 107 L/R records (binaural + phone mock-up); the paper counts 344"}
+expected: {n_irs: 107, n_rooms: 16, note: "release 1.4: 214 single-ear .mat files = 107 L/R records (binaural + phone mock-up); the paper counts 344. 6 binaural rooms and 10 more named only by phone records (air_info)"}
 room_info: {positions: "partial", where: "air_info in each .mat: room, source distance, azimuth, dummy head on/off"}
 license: {spdx: MIT, url: "https://www.iks.rwth-aachen.de/en/research/tools-downloads/databases/aachen-impulse-response-database/", redistribute_audio: yes, note: "MIT licence file in the archive (AIR_1_4/license.txt, (c) 2011 RWTH Aachen IND): keep the copyright and permission notice."}
 access: open
@@ -16,7 +16,13 @@ wave: 1
 homepage: http://www.iks.rwth-aachen.de/en/research/tools-downloads/databases/aachen-impulse-response-database/
 paper: {title: "A Binaural Room Impulse Response Database for the Evaluation of Dereverberation Algorithms", url: "https://ieeexplore.ieee.org/abstract/document/5201259"}
 status: active
-notes: "The institute website www.iks.rwth-aachen.de refused connections on 2026-11-06 (ports 80 and 443, several tries from the QMUL network), so the homepage and the download URL may not answer. The Wayback Machine holds the same release 1.4 zip, byte for byte (its sha256 matches the lock): https://web.archive.org/web/20230505000219id_/http://www.iks.rwth-aachen.de/fileadmin/user_upload/downloads/forschung/tools-downloads/air_database_release_1_4.zip and a copy of the homepage: https://web.archive.org/web/20261020192806/http://www.iks.rwth-aachen.de/en/research/tools-downloads/databases/aachen-impulse-response-database/"
+notes: "The institute website www.iks.rwth-aachen.de refused connections on 2026-11-06 (ports 80 and 443, several tries from the QMUL network), so the homepage and the download URL may not answer. The Wayback Machine holds the same release 1.4 zip, byte for byte (its sha256 matches the lock): https://web.archive.org/web/20230505000219id_/http://www.iks.rwth-aachen.de/fileadmin/user_upload/downloads/forschung/tools-downloads/air_database_release_1_4.zip and a copy of the homepage: https://web.archive.org/web/20261020192806/http://www.iks.rwth-aachen.de/en/research/tools-downloads/databases/aachen-impulse-response-database/ The phone mock-up records are placed in the room their air_info names, which for seven of them is not the room in the file name (air_phone_stairway is stairway4, stairway2 is stairway3, corridor is stairway2, lecture is lecture1 (spelled lecutre1), lecture1 is lecture2, office is office1), so they are not merged with the binaural rooms of those names. The BT records name the binaural rooms (office, stairway, corridor); the BT stairway reads 1.67 s against 1.16 s for the binaural stairway, so it may be another stairway. Jeub et al. 2009 give broadband RT60s that rise with distance; their 1/3-octave values match RIRDB's T30 (office 0.56 s, meeting 0.36 s, lecture 0.87 s, booth 0.09-0.10 s). The Aula Carolina (a former church of 570 m2) reads 3.4 s."
+defects:
+- what: 'The mock-up phone IRs (3 s files) are faded to zero 0.1-2.2 s after the sound and zero-padded. In the hand-held
+    files air_phone_lecture, lecture1, meeting and stairway (rooms lecture1, lecture2, meeting and stairway4) they end
+    0.11-0.23 s after the sound, so T30 (0.15-0.33 s), EDT and clarity describe the fade, not the room; the hands-free
+    records of the same rooms give 0.33-0.94 s.'
+  files: 'air_phone_(?:lecture1?|meeting|stairway)_hhp_'
 web_check:
   checked: '2026-10-14'
   institution: RWTH Aachen University

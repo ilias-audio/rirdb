@@ -21,6 +21,7 @@ homepage: https://zenodo.org/records/17037517
 paper: {title: "Bayesian Sound Field Reconstruction Using Partial Boundary Information", url: "https://ieeexplore.ieee.org/document/11197648"}
 doi: 10.5281/zenodo.17037517
 status: active
+notes: "The RIRs are cut at 0.372 s (17,873 samples) as published, so there are no decay times below 250 Hz and every IR grades B or C. The record does not state the room's type or size; RIRDB reads 0.28 s."
 web_check:
   checked: '2026-10-14'
   institution: Lund University, with Aalto University

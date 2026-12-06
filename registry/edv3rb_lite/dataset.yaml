@@ -3,19 +3,32 @@ id: edv3rb_lite
 name: EdV3rb LITE (Tovusound)
 year: 2015
 type: production
-status: catalogued
+status: active   # adopted on 4 Dec 2026 from Ilias's browser download (kept by scripts/storage/store_manual.py); plausibility checked the same day
 content: 'Free ($0) sound-design pack: 5.0 room tones of 3 locations (Carlsberg No 19, a factory furnace, a staircase)
   plus 32 IR patches (8 in 5.0, 16 stereo, 8 mono), recorded with a Genelec 8020 source.'
-fs_hz:
-- 48000
-- 96000
-expected:
-  n_irs: 32
-  n_rooms: 3
 license:
   spdx: LicenseRef-custom
   note: 'Single-user EULA: you may use the sounds inside your own released, synced or broadcast projects, but not
     redistribute, resell or use them to build sound libraries. AI training is not mentioned.'
+access: registration
+source:
+  kind: manual
+  instructions: >-
+    Check out EdV3rb LITE in the Tovusound shop for $0 and download it (EdV3rb_LITE.rar); give the folder holding it
+    to rirdb with --from.
+adapter: {name: wav_tree, params: {glob: 'EdV3rb_LITE/EdV3rb-IR WAV/EdV3rb/*/*.wav', pattern: 'EdV3rb/(?P<room>[^/]+)/.*?(?: (?P<rcv>\d+m|\d(?:up|down)))? (?:Center m-m|Front m-st|Rear m-st|Surround m-5) ?\.wav$', channel_formats: {1: mono_omni, 2: stereo, 5: array_raw}, roles: {1: [omni], 2: [L, R], 5: [L, R, C, Ls, Rs]}, layout_from_regex: {'Rear m-st': {2: {roles: [Ls, Rs]}}}, preferred_regex: 'Surround m-5'}}   # 4 versions of each IR: Surround (5 channels L R C Ls Rs, preferred), and three copies of its channels: Front (L R), Rear (Ls Rs), Center (C)
+ir_kinds: [room]
+capture_formats: [array_raw, stereo, mono_omni]
+fs_hz: [48000]
+expected:
+  n_irs: 32
+  n_rooms: 3
+  note: '8 positions (Carlsberg hall at 3, 6 and 9 m; the factory furnace; the staircase on two decks, up and down) x
+    4 files: Surround m-5 (5 channels, the preferred IR) and its Front and Rear pairs and Center channel. The 3 room
+    tones (3 minutes, 5 channels) are left out; the Altiverb folder holds the same IRs in its own formats (and a
+    Carlsberg 10 m position missing from the WAV folder) and is not read.'
+room_info:
+  where: 'the folder and file names (location, position, channels); EdV3rb - Location & IR Details.pdf (the places, mono input, C, LR and LsRs outputs)'
 homepage: https://tovusound.com/shop/edv3rb-lite/
 web_check:
   checked: '2026-10-14'

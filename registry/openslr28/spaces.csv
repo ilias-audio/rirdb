@@ -1,0 +1,4 @@
+space,label,space_type,ir_kind,volume_m3,dims_m,same_as,licence,redistribute,licence_source,note,licence_note
+reverb2014-smallroom1,,unknown,,,,,,,,,
+reverb2014-smallroom2,,unknown,,,,,,,,,
+rwcp-type4,RWCP dummy-head responses (anechoic room),anechoic,anechoic,,,,,,,,

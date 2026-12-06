@@ -6,7 +6,7 @@ type: measured
 ir_kinds: [room]
 capture_formats: [em32_raw]
 content: Eigenmike em32 SRIRs along a line in the Arni room for 3 sources in dry, reverberant and anisotropic configurations (SOFA).
-expected: {n_rooms: 1, note: "3 configurations x 3 sources"}
+expected: {n_irs: 585, n_rooms: 1, note: "9 SOFA files (3 configurations x 3 sources) x 65 positions"}
 room_info: {dimensions: "yes", volume: "yes", positions: "yes", conditions: "yes", where: "Readme_Arni_em32.pdf (8.9 x 6.3 x 3.6 m); SOFA positions; dry/anisotropic/... panel states"}
 license: {spdx: CC-BY-4.0, redistribute_audio: yes}
 access: open
@@ -15,7 +15,7 @@ adapter:
   name: sofa
   # Data.IR[65 positions, 32 capsules, 48000]: capsule mean (order 0) as the omni reference
   params: {glob: "*.sofa", pattern: 'arni_em32_(?P<cond>dry|reverberant|anisotropic)_(?P<src>S\d)\.sofa$',
-           room_from: pattern, capture_format: em32_raw, reference_role: mean}
+           room_from: dataset, room_default: arni, capture_format: em32_raw, reference_role: mean}
 wave: 3
 analysis: {scope: full}   # only 585 records
 homepage: https://zenodo.org/records/15169199

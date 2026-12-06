@@ -3,20 +3,36 @@ id: dtu_three_channel_doa
 name: DTU three-channel RIR dataset for DOA estimation 2020
 year: 2021
 type: measured
-status: catalogued
+status: active   # adopted on 4 Dec 2026 from Ilias's browser download (kept by scripts/storage/store_manual.py); plausibility checked the same day
 content: 152 room impulse responses measured with a three-microphone array (8.5 cm spacing) in a furnished DTU classroom,
   for sources every 10° from -90° to 90° at 1.5 m plus off-grid and off-range positions.
-expected:
-  n_irs: 152
-  n_rooms: 1
 room_info:
   dimensions: partial
   positions: partial
   images: 'yes'
   reference_acoustics: partial
+  where: 'the PDF in the zip (the room, the array, the loudspeakers, the grid) and the field names (range in cm, direction in degrees, Small_ for the small loudspeaker)'
 license:
   spdx: LicenseRef-unspecified
   note: The dataset page gives no licence; only the IEEE site footer carries a copyright notice.
+access: registration
+source:
+  kind: manual
+  instructions: >-
+    Log in to IEEE DataPort (a free account) and download DTU_RIR_DOA_dataset.zip from the dataset page; give the
+    folder holding it to rirdb with --from.
+adapter: {name: mat_struct, params: {glob: '**/RIRs_DTU_3ch_DOA.mat', var: RIRs, records: fields, field_regex: 'cm\d', channel_fields: [IR1, IR2, IR3], fs: 48000, roles: [mic1, mic2, mic3], capture_format: array_raw, room_default: room-019}}   # one field per loudspeaker position (Small_ = the small loudspeaker); noise and param left out
+ir_kinds: [room]
+capture_formats: [array_raw]
+fs_hz: [48000]
+expected:
+  n_irs: 50
+  n_rooms: 1
+  note: 'The documentation says 152 measurements; the file holds 50 three-channel IRs (150 microphone signals): the
+    two-way loudspeaker at 28 positions (19 directions at 1.5 m, 3 off the grid, 6 at 1, 2, 2.5 and 3 m) and the small
+    one at the 22 at 1.5 m, plus a background-noise recording (not an IR).'
+paper: {title: 'Semi-supervised source localization in reverberant environments with deep generative modeling', url: 'https://doi.org/10.1109/ACCESS.2021.3087697'}
+notes: "In 10 of the 50 IRs the 1 kHz or 2 kHz octave gives no values (the analyser rejected the band): 5 of them have no rt_mid, and all 10 are grade C."
 homepage: https://ieee-dataport.org/open-access/dtu-three-channel-room-impulse-response-dataset-direction-arrival-estimation-2020
 doi: 10.21227/c5cn-jv76
 web_check:

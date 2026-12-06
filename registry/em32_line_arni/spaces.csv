@@ -1,2 +1,2 @@
 space,label,space_type,ir_kind,volume_m3,dims_m,same_as,licence,redistribute,licence_source,note,licence_note
-none,Arni variable-acoustics room (Aalto),laboratory,room,201.9,8.9 x 6.3 x 3.6,arni/arni,,,,Readme_Arni_em32.pdf: rectangular; approx. 200 m3,
+arni,Arni variable-acoustics room (Aalto),laboratory,room,201.9,8.9 x 6.3 x 3.6,arni/arni,,,,"Readme_Arni_em32.pdf: rectangular; approx. 200 m3. Measured November 2023 (Readme). rt_mid: dry 0.24 s, anisotropic 0.44 s, reverberant 0.97 s. The arni dataset and the arni_6dof_srir paper give about 0.30 s and 1.25-1.31 s with all panels open and closed, so the room was about 20% less reverberant in 2023.",

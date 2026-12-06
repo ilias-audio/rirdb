@@ -18,6 +18,7 @@ wave: 2
 homepage: https://zenodo.org/records/6408611
 doi: 10.5281/zenodo.6408611
 status: active
+notes: "The IRs are 0.3 s long as published (README: 7,200 samples at 24 kHz), so no T30 is valid, and T20 is valid in only 345 IRs, mostly the PC226 meeting room (0.49 s). In the bomb shelter and the gym the decay lasts longer than the file, so their EDT is a lower bound and C50 an upper bound."
 web_check:
   checked: '2026-10-14'
   institution: Tampere University

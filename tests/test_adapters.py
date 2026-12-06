@@ -224,6 +224,15 @@ def test_wav_tree_joins_channel_files_and_reads_keys_in_parts(tmp_path):
     assert x.shape == (2, 100) and fs == 8000 and x[1, 0] == pytest.approx(0.1, abs=1e-3)   # 16-bit WAV
 
 
+def test_wav_tree_leaves_out_empty_files(tmp_path):
+    """A WAV with no samples holds no IR (SoundSpaces publishes 508 of them)."""
+    import soundfile as sf
+    sf.write(str(tmp_path / "a.wav"), np.zeros(10), 8000)
+    sf.write(str(tmp_path / "b.wav"), np.zeros(0), 8000)
+    ds = SimpleNamespace(id="toy", ir_kinds=["room"], adapter=SimpleNamespace(name="wav_tree", params={}))
+    assert [r.local_key for r in get_adapter("wav_tree").iter_records(ds, tmp_path)] == ["a.wav"]
+
+
 def test_gtu_rir_never_runs_a_pickle_and_reads_samples_at_their_offset(tmp_path):
     """gtu_rir's RIR.pickle.dat is read without unpickling it freely: a pickle that imports anything but the four
     numpy names is refused, and an IR's samples are read at the offset its opcodes give."""

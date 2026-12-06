@@ -1,0 +1,12 @@
+space,label,space_type,ir_kind,volume_m3,dims_m,same_as,licence,redistribute,licence_source,note,licence_note
+direct-cabinet-n1,,device,device,,,,,,,"A speaker-cabinet response, no room.",
+direct-cabinet-n2,,device,device,,,,,,,"A speaker-cabinet response, no room.",
+direct-cabinet-n3,,device,device,,,,,,,"A speaker-cabinet response, no room.",
+direct-cabinet-n4,,device,device,,,,,,,"A speaker-cabinet response, no room.",
+on-a-star,,,,,,,,,,A sustained texture; it does not decay.,
+deep-space,,,,,,,,,,"Two clicks in 0.16 s, not a reverb.",
+going-home,,,,,,,,,,No direct sound (30-40 ms pre-delay): DRR is not a room value.,
+vocal-duo,,,,,,,,,,No direct sound (30-40 ms pre-delay): DRR is not a room value.,
+musikvereinsaal,,,,,,,,,,"Modelled in Impulse Modeler, not measured in the building.",
+scala-milan-opera-hall,,,,,,,,,,"Modelled in Impulse Modeler, not measured in the building.",
+st-nicolaes-church,,,,,,,,,,"Modelled in Impulse Modeler, not measured in the building.",

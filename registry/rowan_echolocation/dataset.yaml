@@ -3,16 +3,32 @@ id: rowan_echolocation
 name: Rowan et al. 2017 echolocation binaural IRs
 year: 2017
 type: measured
-status: catalogued
+status: active   # adopted on 4 Dec 2026 from Ilias's browser download (kept by scripts/storage/store_manual.py); plausibility checked the same day
 content: Binaural IRs recorded in four rooms at Southampton's ISVR, including a large anechoic chamber and a reverberation
   chamber, with and without a board 0.5-5 m away, for a human echolocation study.
-expected:
-  n_rooms: 4
 room_info:
   positions: partial
+  where: 'the README.docx in the zip (file names: room, distance, repeat); the rooms and the head are in the Hearing Research paper (section 6.3)'
 license:
   spdx: CC-BY-4.0
   note: CC BY 4.0 is set on the files in the ePrints record; the DataCite metadata lists no licence.
+access: manual
+source:
+  kind: manual
+  instructions: >-
+    Open the ePrints record in a browser (the server checks browsers first and refuses scripts) and download
+    BinauralIRs.zip; give the folder holding it to rirdb with --from.
+adapter: {name: wav_tree, params: {glob: 'ReverbIRs/*/IRs_room*/*.wav', pattern: '/R\d_(?P<room>[A-Za-z]+)/IRs_room\d/r\d_(?P<cond>\d(?:,5)?)_(?:(?P<cond_2>without_board)|[a-z]+)\.wav$', ir_kind_from_regex: {'/R1_LAC/': anechoic}, channel_formats: {2: binaural}, roles: {2: [L, R]}}}   # the room, then the board's distance in m (0 = no board; without_board = its pole only); a, b, c (d, abajo) are repeats
+ir_kinds: [room, anechoic]
+capture_formats: [binaural]
+fs_hz: [96000]
+expected:
+  n_irs: 136
+  n_rooms: 4
+  note: 'Binaural IRs with a board 0.5-5 m away (0 = no board; without_board = the pole without the board), each
+    repeated 3 times (a, b, c; a fourth, d, at 0 m in room 1 and 2 m in room 3, and one abajo take at 1 m in room 1).
+    Room 3 has fewer distances. One room is a large anechoic chamber, one a reverberation chamber.'
+paper: {title: 'The detection of virtual objects using echoes by humans: spectral cues', url: 'https://doi.org/10.1016/j.heares.2017.04.008'}
 homepage: https://eprints.soton.ac.uk/407762/
 doi: 10.5258/SOTON/D0070
 web_check:

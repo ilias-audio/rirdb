@@ -1,0 +1,8 @@
+space,label,space_type,ir_kind,volume_m3,dims_m,same_as,licence,redistribute,licence_source,note,licence_note
+hl,HL listening laboratory (ITU-R BS.1116),laboratory,room,,7.54 x 8.43 x 2.78,,,,,Table 2 (Zenodo 19809790): RT 0.21 s (NTI XL2).,
+h1539b,H1539b test laboratory,laboratory,room,,5.71 x 4.81 x 2.85,,,,,Table 2: RT 0.28 s.,
+lr001,LR001 living room,domestic,room,,,,,,,Table 2: RT 0.46 s.,
+ml2-102,ML2-102 conference room,office_meeting,room,,5.25 x 6.06 x 2.65,,,,,Table 2: RT 0.52 s.,
+hu103,HU103 Audimax lecture hall,lecture_classroom,room,,,,,,,"Table 2: RT 0.65 s. RIRDB reads 0.9 s: T30 at 2 m from the loudspeakers, where the direct sound dominates (EDT 0.1 s) and the slower late decay of the large hall sets T30.",
+h2505,H2505 seminar room,lecture_classroom,room,,9.95 x 4.71 x 3.15,,,,,Table 2: RT 1.20 s.,
+h1562,H1562 Helmholtz foyer,circulation,room,,12.17 x 14.73 x 3.34,,,,,"Table 2: RT 3.47 s; 3.34 m high, 10.46 m over three floors. The 2 s SRIRs are shorter than the decay, so they give T20 and most are graded B or C.",

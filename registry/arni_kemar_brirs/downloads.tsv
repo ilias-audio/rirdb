@@ -1,0 +1,7 @@
+relpath	url	size	algo	checksum	provider_version	resolved_at	extract_to
+arni_medium_ls_reversed.sofa	https://zenodo.org/api/records/15517621/files/arni_medium_ls_reversed.sofa/content	15949616	md5	2c98b5b91710198fb03ec76cadf4d451	zenodo:15517621	2026-12-02T17:57:52Z	-
+arni_absorbing_corner.sofa	https://zenodo.org/api/records/15517621/files/arni_absorbing_corner.sofa/content	16005189	md5	2118d5a939261900e594904b42ffd56e	zenodo:15517621	2026-12-02T17:57:52Z	-
+arni_dry.sofa	https://zenodo.org/api/records/15517621/files/arni_dry.sofa/content	16060602	md5	49c3daa398287c2353f352ab7d63e50d	zenodo:15517621	2026-12-02T17:57:52Z	-
+arni_medium.sofa	https://zenodo.org/api/records/15517621/files/arni_medium.sofa/content	15934972	md5	4135a0dd7f736c705b0cf0a167e5611b	zenodo:15517621	2026-12-02T17:57:52Z	-
+arni_reverberant.sofa	https://zenodo.org/api/records/15517621/files/arni_reverberant.sofa/content	15834523	md5	a6faa7dacfa91a3a4e04c10e492642e5	zenodo:15517621	2026-12-02T17:57:52Z	-
+kemarDiffEq.mat	https://zenodo.org/api/records/15517621/files/kemarDiffEq.mat/content	2243	md5	afcb886d61c7cc8f480c8aad705e8c79	zenodo:15517621	2026-12-02T17:57:52Z	-

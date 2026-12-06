@@ -1,5 +1,5 @@
 space,label,space_type,ir_kind,volume_m3,dims_m,same_as,licence,redistribute,licence_source,note,licence_note
-cr1,CR1 coupled rooms (laboratory + reverberation chamber),laboratory,room,,,,,,,coupled-volume scene,
-cr2,CR2 small room (seminar room),lecture_classroom,room,,,,,,,,
-cr3,CR3 medium room (chamber music hall),concert_hall,room,,,,,,,,
-cr4,CR4 large room (auditorium),theatre_auditorium,room,,,,,,,,
+cr1,CR1 coupled rooms (laboratory + reverberation chamber),laboratory,room,226,,,,,,"coupled-volume scene. Documentation.pdf: laboratory 122 m3 coupled to a reverberation chamber of 104 m3. LS1's IRs decay like the reverberation chamber (3.6-4.5 s); LS2 gives a double slope (EDT about 0.75 s, late T30 1.3-1.7 s with the door open 4.1 degrees, 2.8-3.0 s at 30.4 degrees), so the spread is the coupling.",
+cr2,CR2 small room (seminar room),lecture_classroom,room,145,,,,,,Documentation.pdf: 145 m3.,
+cr3,CR3 medium room (chamber music hall),concert_hall,room,2350,,,,,,"Documentation.pdf: 2,350 m3 without the attic.",
+cr4,CR4 large room (auditorium),theatre_auditorium,room,8650,,,,,,"Documentation.pdf: 8,650 m3.",

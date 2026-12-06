@@ -1,3 +1,3 @@
 space,label,space_type,ir_kind,volume_m3,dims_m,same_as,licence,redistribute,licence_source,note,licence_note
-ail,Alamire Interactive Laboratory (Park Abbey),laboratory,room,,,,,,,RT about 0.5 s,
-sal,SONORA Audio Laboratory (KU Leuven),laboratory,room,,,,,,,RT about 2.1 s,
+ail,Alamire Interactive Laboratory (Park Abbey),laboratory,room,208,6.4 x 6.9 x 4.7,,,,,"RT about 0.5 s. The paper: about 208 m3, roughly a shoebox; the stated RT is a full-band T20.",
+sal,SONORA Audio Laboratory (KU Leuven),laboratory,room,102,,,,,,"RT about 2.1 s. The paper: L-shaped, 3.75 m high, about 102 m3; the stated RT is a full-band T20.",

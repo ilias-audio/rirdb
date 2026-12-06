@@ -3,15 +3,39 @@ id: s3a
 name: S3A room impulse responses (Surrey)
 year: 2015
 type: measured
-ir_kinds: [room]
-capture_formats: [binaural, array_raw, foa_fuma]
-content: RIRs and BRIRs recorded in several rooms at the University of Surrey (S3A programme) with two dummy heads and arrays.
+content: Multichannel RIRs of five rooms at the University of Surrey and in Emmanuel Church, Guildford (S3A programme), from 10-30 loudspeakers to a 48-channel dual-circular microphone array, in SOFA files at 48 kHz (MainChurch 44.1 kHz).
 license: {spdx: LicenseRef-S3A-academic, redistribute_audio: no, note: "Academic use only; registered users; must not be redistributed."}
 access: registration
-source: {kind: manual, instructions: "Register at http://cvssp.org/data/s3a/ and place the downloaded files in $RIRDB_ROOT/raw/_inbox/s3a/, then `sbatch jobs/download.sh fetch/adopt_manual.sh s3a`."}
+source:
+  kind: manual
+  instructions: >-
+    Register at http://cvssp.org/data/s3a/ (free, academic use), open the RIR page and download "All data (.zip)" of
+    the five rooms with array data: AudioBooth, Studio1, Vislab, VML and MainChurch (OldChurch has none). Each is
+    called all_data.zip: keep each in a folder named as its room on the page (AudioBooth, Studio1, Vislab_UCA, VML,
+    MainChurch) and give the parent folder to rirdb with --from.
+adapter:   # one record per loudspeaker, its 48 microphones as channels; positions from the array centre
+  name: sofa
+  params:
+    groups:
+      - {glob: '*/all_data/**/*.sofa', pattern: '^(?P<room>AudioBooth|Studio1|Vislab_UCA|VML)/', pattern_on: path, capture_format: array_raw, emitter_positions: true, emitter_is_m: true}
+      # MainChurch was recorded at 44.1 kHz (its PDF; its example_RIR.wav is channel 6 of measurement 0 at 44100 Hz), but its SOFA file says 48000
+      - {glob: '*/all_data/**/*.sofa', pattern: '^(?P<room>MainChurch)/', pattern_on: path, capture_format: array_raw, emitter_positions: true, emitter_is_m: true, fs: 44100}
+ir_kinds: [room]
+capture_formats: [array_raw]
+fs_hz: [44100, 48000]
+expected:
+  n_irs: 96
+  n_rooms: 5
+  note: 'One SOFA file per room, one 48-channel IR per loudspeaker: AudioBooth 17, Studio1 15, Vislab 30, VML 24,
+    MainChurch 10. Not read: the SoundField B-format IRs that two zips hold in inner zips (AudioBooth, MainChurch;
+    the page offers those of Studio1 and Vislab as separate downloads) and each room''s example_RIR.wav. OldChurch has
+    no array data on the page. MainChurch''s SOFA file states 48 kHz, but its IRs are at 44.1 kHz (its PDF and
+    example WAV): rirdb reads them at 44.1 kHz.'
+room_info:
+  where: 'the SOFA files (RoomDescription: size and RT60; EmitterPosition and ReceiverPosition), the PDF in each zip and the S3A RIR page (room sizes, loudspeaker layouts)'
 homepage: http://cvssp.org/data/s3a/
 doi: 10.15126/surreydata.00808465
-status: manual
+status: active   # adopted on 4 Dec 2026 from Ilias's browser download (kept by scripts/storage/store_manual.py); plausibility checked the same day
 web_check:
   checked: '2026-10-14'
   institution: University of Surrey (CVSSP)

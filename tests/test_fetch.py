@@ -194,6 +194,20 @@ def test_an_upper_case_zip_is_unpacked(tmp_path):
     assert (tmp_path / "out" / "ir.flac").read_bytes() == b"x" * 10
 
 
+def test_a_host_that_refuses_rirdb_is_asked_once_and_the_user_told_what_to_do(toy_site, tmp_path):
+    from rirdb.fetch import download
+
+    folder, url, site = toy_site
+    before = site.hits.get("/toy.zip", 0)
+    site.refuse = 403
+    try:
+        with pytest.raises(FetchError, match="only to a browser.*--from"):
+            download(url + "toy.zip", tmp_path / "toy.zip")
+    finally:
+        site.refuse = None
+    assert site.hits["/toy.zip"] == before + 1
+
+
 def test_a_download_cut_short_without_an_error_resumes(toy_site, tmp_path):
     from rirdb.fetch import download
 

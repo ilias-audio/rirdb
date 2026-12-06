@@ -1,2 +1,2 @@
 space,label,space_type,ir_kind,volume_m3,dims_m,same_as,licence,redistribute,licence_source,note,licence_note
-meshrir-room,,laboratory,,,,,,,,,
+meshrir-room,,laboratory,,121,7.0 x 6.4 x 2.7,,,,,"One room in two states: S1-M3969 as found (authors' T60 0.38 s; RIRDB 0.39 s at 500 Hz-1 kHz) and S32-M441 with absorption panels added (authors' T60 0.19 s, which equals RIRDB's broadband value; 0.31 s at 500 Hz-1 kHz).",

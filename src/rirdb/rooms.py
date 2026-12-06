@@ -21,7 +21,7 @@ RULES: list[tuple[str, str, str | None]] = [
     (r"auraliz|virtual|reconstruction|waveguide|simulat", "virtual", "virtual"),
     (r"scale[-_ ]?model", "scale_model", "scale_model"),
     (r"(?<!sound-sculpture-iceland-)-model$|_model$", "virtual", "virtual"),
-    (r"slinky|spring|plate reverb|telephone|speaker", "device", "device"),
+    (r"slinky|spring(?![-_ ]lane)|plate reverb|telephone|speaker", "device", "device"),   # not Spring Lane (York)
     (r"anechoic|(^|[-_ ])ane($|[-_ ])", "anechoic", "anechoic"),
     (r"(^|[-_ ])(car|train|bus)([-_ ]|$)|vehicle", "vehicle", "vehicle"),
     (r"cave|crag|mine|dungeon|tomb|crypt|cistern|bunker|cellar|maes-howe|newgrange|underground", "underground", None),
@@ -39,7 +39,7 @@ RULES: list[tuple[str, str, str | None]] = [
     (r"living|bedroom|kitchen|bathroom|shower|dining[-_ ]?room|diningroom|home|house|apartment|hotel|garage|"
      r"laundry|closet|toilet", "domestic", None),
     (r"restaurant|bar|pub|cafe|coffee|pizzeria|ice[-_ ]?cream|fast[-_ ]?food|supermarket|supermerket|store|shop|"
-     r"mall|dininghall|diner|wine", "hospitality_retail", None),
+     r"(?<!s)mall|dininghall|diner|wine", "hospitality_retail", None),   # not "small"
     (r"gym|sports|pool|swimming|tennis|yoga|rink|bowling|recreation|court", "sports_leisure", None),
     (r"station|terminal|airport|subway|platform", "transport_hub", None),
     (r"factory|warehouse|reactor|kiln|parking|workshop|hangar|industrial", "industrial", None),

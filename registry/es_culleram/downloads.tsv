@@ -1,0 +1,4 @@
+relpath	url	size	algo	checksum	provider_version	resolved_at	extract_to
+EC_Excitation signals.zip	https://zenodo.org/api/records/22272277/files/EC_Excitation%20signals.zip/content	20759872	md5	ed54ad20ddb6743d28278de5b16c0117	zenodo:22272277	2026-12-02T17:57:52Z	EC_Excitation signals
+EC_IR_Meas.zip	https://zenodo.org/api/records/22272277/files/EC_IR_Meas.zip/content	1215977265	md5	593afae75d75f2d35defce868ebd1c59	zenodo:22272277	2026-12-02T17:57:52Z	EC_IR_Meas
+READ ME_ES CULLERAM.txt	https://zenodo.org/api/records/22272277/files/READ%20ME_ES%20CULLERAM.txt/content	6542	md5	8d91757d44163b1c128acaff26e16269	zenodo:22272277	2026-12-02T17:57:52Z	-

@@ -80,3 +80,15 @@ def test_no_lock_says_so(monkeypatch, tmp_path):
     monkeypatch.setenv("RIRDB_RELEASE_LOCK", str(tmp_path / "missing.json"))
     with pytest.raises(client.ReleaseError, match="no release lock"):
         client.lock()
+
+
+def test_a_release_keeps_its_lock_beside_the_earlier_ones(release):
+    _, lock = release
+    assert (lock.with_name("locks") / "0.9.json").read_text() == lock.read_text()
+
+
+def test_the_package_reads_the_release_it_names():
+    from pathlib import Path
+
+    named = json.loads(client.LOCK.read_text())
+    assert Path(client.LOCKS / f"{named['version']}.json").read_text() == client.LOCK.read_text()

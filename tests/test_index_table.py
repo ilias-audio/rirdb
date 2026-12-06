@@ -62,6 +62,8 @@ def test_every_ir_keeps_the_hex_of_its_old_id(dataset_id):
     old = pd.read_parquet(paths.data_root() / "index" / "irs" / f"dataset={dataset_id}" / "part-0.parquet",
                           columns=["ir_id"])["ir_id"]
     new = pd.read_parquet(paths.tables_dir(dataset_id) / "index.parquet", columns=["ir_id", "file", "item"])
-    assert set(new["ir_id"].str.split("-", n=1).str[1]) == set(old.str.split(":", n=1).str[1])
+    old_hex, new_hex = set(old.str.split(":", n=1).str[1]), set(new["ir_id"].str.split("-", n=1).str[1])
+    # A reader may later read more (dechorate's 020002, 2 Dec 2026), but every IR it read before keeps its hex.
+    assert old_hex <= new_hex
     recomputed = [ir_id(dataset_id, f, i) for f, i in zip(new["file"], new["item"])]
     assert recomputed == new["ir_id"].tolist()

@@ -11,12 +11,12 @@ room_info: {positions: "yes", images: "yes", where: "robot positions in file nam
 license:
   spdx: CC-BY-NC-SA-4.0
   statements:
-  - licence: CC-BY-4.0
-    where: Zenodo record
+  - licence: CC-BY-NC-SA-4.0
+    where: Zenodo record 13987509 (API, read 2 Dec 2026; it gave CC BY 4.0 when first catalogued)
   - licence: CC-BY-NC-SA-4.0
     where: SOFA file headers (also for the office record 22702503)
   redistribute_audio: "yes"
-  note: 'Conflicting statements: the strictest is used. Ask the authors to confirm.'
+  note: 'The record and the SOFA headers now agree.'
 access: open
 source: {kind: zenodo, records: ["13987509", "22702503"], include: ["*.zip", "*.jpg", "*.png"]}
 keep_archive: false
@@ -31,14 +31,15 @@ homepage: https://zenodo.org/records/13987509
 paper: {title: "Spatial Room Impulse Response Dataset: A Robot's Journey Through Coupled Rooms (DAGA 2024)", url: "https://pub.dega-akustik.de/DAGA_2024/files/upload/paper/453.pdf"}
 doi: 10.5281/zenodo.13987509
 status: active
+notes: "Two-slope decays: rt_mid is T30, which includes the stairwells' late slope (bare stone, 3-4 s); the authors' reverberation-time plot is closer to RIRDB's T20."
 web_check:
   checked: '2026-10-14'
   institution: TU Ilmenau
   country: Germany
-  licence_note: The Zenodo records say CC BY 4.0, but every SOFA file says CC BY-NC-SA 4.0. Until TU Ilmenau clarifies,
-    use it non-commercially, credit the authors and share under the same terms.
+  licence_note: The Zenodo record and every SOFA file give CC BY-NC-SA 4.0 (the record said CC BY 4.0 in October; read
+    again on 2 Dec 2026).
   caveats:
-  - Zenodo says CC BY 4.0 but the SOFA files say CC BY-NC-SA 4.0; treat it as non-commercial when in doubt.
+  - Non-commercial (CC BY-NC-SA 4.0, in the record and in the SOFA files).
   - An earlier Zenodo record was superseded in October 2024.
   - 'Coupled rooms: the decay has two slopes, so T30 (about 2.6 s) and EDT (about 0.9 s) differ widely, and no single
     reverberation time describes these IRs.'

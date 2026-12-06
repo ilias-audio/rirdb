@@ -1,2 +1,2 @@
 space,label,space_type,ir_kind,volume_m3,dims_m,same_as,licence,redistribute,licence_source,note,licence_note
-arni,Arni variable-acoustics room (Aalto),laboratory,room,201.9,8.9 x 6.3 x 3.6,,,,,Readme_Arni_em32.pdf: rectangular; approx. 200 m3,
+arni,Arni variable-acoustics room (Aalto),laboratory,room,201.9,8.9 x 6.3 x 3.6,,,,,"Readme_Arni_em32.pdf: rectangular; approx. 200 m3. Combinations 2-31 open or close whole walls or the ceiling. Where panels 1-8 and 17-24 are both closed and much of the rest is open (combinations 8, 18, 19, 22, 28), T30 at mid frequencies reaches 1.6-2.3 s, above the 1.31 s of all panels closed: a flutter between two reflective walls, kept as published.",

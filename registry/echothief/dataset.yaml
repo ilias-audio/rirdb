@@ -26,6 +26,7 @@ source: {kind: http, urls: ["https://www.echothief.com/wp-content/uploads/2024/0
 wave: 0
 homepage: https://www.echothief.com/
 status: active
+notes: "Every file ends in the author's fade (edited for music use), so no noise floor is seen; for spaces longer than about 1.5 s (46 files are shorter than their rt_mid), rt_mid may read up to about 10 % short."
 web_check:
   checked: '2026-10-14'
   institution: San Diego State University (Chris Warren)

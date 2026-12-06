@@ -14,6 +14,9 @@ Params, at the top level or per entry of a list `groups`:
                        elements  `var` is a struct array, one record per element (item k); src_field names the
                                  field holding the source's name, pos_fields [az, el, r] the fields of its direction
                                  (degrees) and distance (m) from the receiver, which is then at the origin
+                       fields    the field (or `var` itself) is a struct with one field per record, named after its
+                                 source; each holds one vector per channel, in the subfields `channel_fields`;
+                                 field_regex: only the fields whose name it matches
   time_axis          axis of the matrix holding samples (default 0); the other axis holds the channels
   fs                 sampling rate, or fs_field: dotted path to it inside `var` (or inside each element)
   roles              channel roles: a list, or {n_channels: list}; roles_var: a cell variable naming the channels
@@ -80,7 +83,12 @@ class MatStructAdapter:
             src = g.get("src_field")
             return [(None if src is None else str(_get(e, src)).strip(), e, np.asarray(_get(e, g["field"])))
                     for e in np.atleast_1d(top)]
-        raise ValueError(f"records {how!r}: expected file, cells or elements")
+        if how == "fields":     # DTU DOA: RIRs.cm150_deg30.IR1 ... IR3, one field per source, a vector per channel
+            parent = _get(top, g.get("field", ""))
+            names = [n for n in parent._fieldnames if re.search(g.get("field_regex", ""), n)]   # DTU: not noise, param
+            return [(name, top, np.column_stack([np.ravel(_get(getattr(parent, name), c)) for c in g["channel_fields"]]))
+                    for name in names]
+        raise ValueError(f"records {how!r}: expected file, cells, elements or fields")
 
     @staticmethod
     def _fs(g: dict, struct) -> int:

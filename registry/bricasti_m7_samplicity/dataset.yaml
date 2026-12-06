@@ -4,7 +4,7 @@ name: Samplicity Bricasti M7 IR Library
 year: 2010
 type: production
 status: active   # onboarded by scripts/onboard; reviewed on 16-17 Nov 2026 (tier B review, reports/onboarding/notes.tsv)
-access: open
+access: manual   # 4 Dec 2026: the CDN and its downloads page answer scripts with HTTP 403; a browser download, given with --from
 wave: 3   # onboarded by scripts/onboard
 source: {"kind":"http","urls":["https://cdn.samplicity.com/downloads/Samplicity%20-%20Bricasti%20IRs%20version%202023-10.zip"]}
 adapter: {name: wav_tree, params: {glob: 'Samplicity - Bricasti IRs version 2023-10, left-right files, 48 Khz/*.wav', pattern: '/(?P<room>[1-6] (?:Halls|Plates|Rooms|Chambers|Ambiences|Spaces) \d\d [^/]+?), 48K (?P<src>[LR])\.wav$', room_from: pattern}}

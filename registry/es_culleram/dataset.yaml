@@ -1,0 +1,33 @@
+# Dataset file (docs/decisions/data-model.md, section 7). Fields and allowed values: src/rirdb/registry.py.
+id: es_culleram
+name: Es Culleram cave IRs (Ibiza)
+year: 2026
+type: measured
+status: active   # added from the scan of 2 Dec 2026 (reports/onboarding/scan-decisions.tsv); checked on 2 Dec 2026 (reports/onboarding/plausibility_new_2026-12-02.json)
+access: open
+wave: 3   # onboarded by scripts/onboard
+source: {kind: zenodo, records: ["22272277"], exclude: ["EC_Instruments.zip", "EC_SLM.zip"]}
+adapter: {name: wav_tree, params: {glob: 'EC_IR_Meas/**/*.wav', pattern: '/EC_T\d_(?P<src>S\d+)_(?P<rcv>R\d+)_(?:W_take1_rec|(?:ZM|W)_take1_1AMBI_1AMBI_Raw|(?:ZM|W)_take1_SIMOIR)\.wav$', room_from: dataset, room_from_regex: {'_S03_': exterior, '_S0[12]_': interior}, channel_formats: {1: mono_omni, 4: foa_ambix, 19: sma_raw}, roles: {4: [W, Y, Z, X]}, sh_norm: SN3D, orientation_known: false, preferred_regex: '_W_take1_rec'}}   # omni (n201), first-order Ambisonics and the Zylia's 19 capsules from SIMO; T1-T3 are test numbers (each source-receiver pair is measured once); S03 is outside the cave (R05-R07), S01-S02 inside; the omni is the preferred IR; take1 only; the InterSala files have no T and are left out
+content: IRs measured in October 2023 in the rooms and spaces of the cave of Es Culleram, a Punic sanctuary on Ibiza, for
+  an archaeoacoustic study (Artsoundscapes project); the record also holds sound levels and instrument recordings.
+expected:
+  n_rooms: 2
+  note: the inside of the cave (sources S01-S02) and outside it (S03)
+room_info:
+  where: "READ ME_ES CULLERAM.txt (instruments, formats, dates); Zylia folders Interior/Exterior/InterSala and their Output/acoupar_pu_*.txt (the authors' ISO 3382 parameters per IR); no paper or room size yet"
+  positions: partial
+license:
+  spdx: CC-BY-NC-SA-4.0
+homepage: https://zenodo.org/records/22272277
+doi: 10.5281/zenodo.22272277
+web_check:
+  checked: '2026-12-02'
+  found_as: Acoustic measurements in the Cave of Es Culleram (Ibiza)
+  availability: open
+  host: Zenodo
+  size: 1.2 GB of IRs (2.8 GB with the instrument recordings, which are left out)
+  file_formats: zips (IR measurements, excitation signals, sound levels, instrument recordings), README
+  institution: Institut d'Arqueologia, Universitat de Barcelona
+  country: Spain
+  evidence_urls: [https://zenodo.org/api/records/22272277]
+  confidence: high

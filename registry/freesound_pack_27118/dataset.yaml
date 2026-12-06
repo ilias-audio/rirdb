@@ -3,13 +3,11 @@ id: freesound_pack_27118
 name: Impulse_Response_collection (Freesound pack 27118)
 year: 2019
 type: production
-status: catalogued
+status: active   # adopted on 4 Dec 2026 from Ilias's browser download (kept by scripts/storage/store_manual.py); plausibility checked the same day
 content: 21 balloon-pop recordings (one a hammer hit) shared as IRs of staircases, rooms, a bathroom, Montpellier's
   Saint-Pierre cathedral, a fort cave, a tunnel and outdoor sites, mainly in southern France.
 fs_hz:
 - 44100
-expected:
-  n_irs: 21
 room_info:
   dimensions: 'no'
   volume: 'no'
@@ -19,10 +17,28 @@ room_info:
   images: 'no'
   reference_acoustics: 'no'
   conditions: 'no'
+  where: 'the file names (the place, take 1 or 2) and the Freesound pack description ("obtained by popping balloons"); _readme_and_license.txt (licences)'
 license:
   spdx: CC-BY-4.0
   note: Freesound licenses each sound separately; the uploader's 21 Attribution-licensed sounds are the 21 in this
     pack, and every sound page checked says Attribution 4.0.
+access: registration
+source:
+  kind: manual
+  instructions: >-
+    Log in to Freesound (a free account), open the pack page and press "Download pack" (one zip); give the folder
+    holding the zip to rirdb with --from.
+adapter: {name: wav_tree, params: {glob: '*.wav', pattern: '__allistersandwich__(?P<room>[a-z_]+?)(?:_(?P<rcv>[12]))?(?:_mono)?\.wav$', room_from_regex: {'__stairway_very_reverberant': staircase_very_reverberant, '__small_stair(?:case|way)_carpeted_walls': small_staircase_carpeted_walls}, ir_kind_from_regex: {'large_clearing|circular_cliff|niolon_valley|under_bridge': outdoor}, preferred_regex: '(?<!_mono)\.wav$'}}   # the place, then take 1 or 2; the 3 mono files are copies of stereo ones (same length), not preferred
+ir_kinds: [room, outdoor]
+capture_formats: [stereo]
+expected:
+  n_irs: 21
+  n_rooms: 15
+  note: '18 stereo recordings of 15 places (the Niolon valley, the very reverberant staircase and the small carpeted
+    staircase twice each, numbered 1 and 2) and 3 mono copies of three of them (large room 1, staircase 1 and 2: the
+    same lengths; the stereo file is preferred). Balloon pops (the pack description), so every IR carries the
+    balloon''s own spectrum and a weak low end.'
+notes: "At the outdoor sites (clearing, cliff, valley, under a bridge) the decay is a train of echoes from rock faces or the bridge, not a reverberant field: the decay times describe those echoes."
 homepage: https://freesound.org/people/allistersandwich/packs/27118/
 web_check:
   checked: '2026-10-14'

@@ -7,7 +7,7 @@ ir_kinds: [room, outdoor, vehicle]
 capture_formats: [mono_omni]
 fs_hz: [32000]
 content: 271 mono RIRs, each recorded in a distinct everyday place (surveyed from daily-life locations of volunteers); the public archive holds 270 (32 kHz, 24-bit).
-expected: {n_irs: 270, n_rooms: 270, note: "paper reports 271; Audio.zip contains 270"}
+expected: {n_irs: 268, n_rooms: 268, note: "paper reports 271; Audio.zip contains 270, two of them copies (h250 = h064, h147 = h138)"}
 room_info: {dimensions: "no", volume: "no", geometry: "no", materials: "no", positions: "no", reference_acoustics: "no", conditions: "no", where: "audio only; the place is named in the file name"}
 license:
   spdx: LicenseRef-assumed-free
@@ -21,12 +21,20 @@ access: open
 source: {kind: http, urls: ["https://mcdermottlab.mit.edu/Reverb/IRMAudio/Audio.zip"]}
 adapter:
   name: wav_tree
-  params: {pattern: 'Audio/h\d+_(?P<label>.+?)(_\w*tx\w*)?\.wav$', room_from: file}
+  # h250 and h147 are copies of h064 and h138 (the same samples), so they are not read
+  params: {pattern: 'Audio/h\d+_(?P<label>.+?)(_\w*tx\w*)?\.wav$', room_from: file,
+           exclude: '(^|/)(__MACOSX|\._)|/\.DS_Store$|^Audio/h(250|147)_'}
 wave: 0
 homepage: https://mcdermottlab.mit.edu/Reverb/IR_Survey.html
 paper: {title: "Statistics of natural reverberation enable perceptual separation of sound and space", url: "https://www.pnas.org/content/113/48/E7856"}
 doi: 10.1073/pnas.1612524113
 status: active
+notes: "The IRs are published de-noised: the authors replaced the noise floor with the fitted exponential decay, so the files decay 60-140 dB. Decay times follow the authors' fits; peak-to-noise is not a measured value. h250 and h147 are copies of h064 and h138 and are not read."
+defects:
+- what: 'No usable reverberant tail. In h003, h164 and h165 the tail lies 35-55 dB below the direct sound; h097, h121 and
+    h267 (the MIT atrium) end after 0.19-0.45 s, long before the decay does. Their decay times read the drop after the
+    direct sound (0.06-0.09 s) or are empty.'
+  files: 'Audio/h(003|097|121|164|165|267)_'
 web_check:
   checked: '2026-10-14'
   institution: MIT (McDermott lab)

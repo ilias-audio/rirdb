@@ -20,6 +20,7 @@ wave: 1
 homepage: https://github.com/IoSR-Surrey/IoSR_ListeningRoom_BRIRs
 doi: 10.15126/surreydata.00813511
 status: active
+notes: "Channels 4 and 10 (LFE1, LFE2) are full-range responses that match FL and FR (same ITD at every head angle, correlation 0.93-0.999, level within 0.13 dB): they are repeat measurements of the FL and FR loudspeakers, not responses from the LFE positions in Table 2."
 web_check:
   checked: '2026-10-14'
   institution: University of Surrey (IoSR)

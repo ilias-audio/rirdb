@@ -1,6 +1,6 @@
 {
- "version": "0.9.7",
- "base_url": "https://github.com/ilias-audio/rirdb/releases/download/tables-0.9.7/",
+ "version": "0.9.8",
+ "base_url": "https://github.com/ilias-audio/rirdb/releases/download/tables-0.9.8/",
  "files": {
   "all_irs.acousticrooms.parquet": {
    "sha256": "2d4626f7b6189f2d8811a31b38c3d324532cd92e683c0043def965b56b45f8a1",
@@ -41,6 +41,10 @@
   "all_irs.soundcam.parquet": {
    "sha256": "e0221ffcc73467729d1a73811543f40a443e0d8317bbd10ca9f00bb291bbd3e6",
    "size": 370859
+  },
+  "all_irs.soundspaces.parquet": {
+   "sha256": "9e4e9e38e28cd9c81c04ca5d0fa129fb07dc6b41189041d036b7f0f7b6b4d5ca",
+   "size": 35876376
   },
   "all_irs.spadenrir.parquet": {
    "sha256": "908d4b39b8cfebe80c53844f619e283b2056b7152d8707f83a12e71e65f41081",
@@ -126,6 +130,10 @@
    "sha256": "0af2f3746a6862e3a2fe57716c6fdadc3d3961e6111db13024797b97535b1f2f",
    "size": 154221
   },
+  "bands.arni_kemar_brirs.parquet": {
+   "sha256": "c3be18824d2b935ea221261079dfb2a43c86a9b6cb38b4500aab4aa3ddd71393",
+   "size": 29373
+  },
   "bands.artsoundscapes_altai.parquet": {
    "sha256": "337f27daeaddc777891cb0242cb6517a3412a31dd730b2e924a8606b0a378865",
    "size": 18383
@@ -161,6 +169,10 @@
   "bands.barefoot_irs.parquet": {
    "sha256": "731302aad69c05094db767259b13e5185f46f22043798ddeb8fa6b16bbb24a74",
    "size": 25570
+  },
+  "bands.bayreuth_festspielhaus.parquet": {
+   "sha256": "46e2caed463ecdea989e599d5274af3adf7d04f0a4ddc71c39fc7fbe3ca2f34d",
+   "size": 83203
   },
   "bands.bbc_brirs.parquet": {
    "sha256": "21bf5c5f585afa06c967eaf51322e5b71e88476026923e5d8843d765fb1ecea1",
@@ -239,12 +251,12 @@
    "size": 731483
   },
   "bands.dechorate.parquet": {
-   "sha256": "603821cdc5987d1dbc8c5c7c47b2eef82983e7a63dd33731a73bb1db94246898",
-   "size": 1507096
+   "sha256": "27f43fd343ad7cbebd9a5361fd1815b7ab8e203abcdaa2aa1b5e445158186489",
+   "size": 1660064
   },
   "bands.detmold_srir.parquet": {
-   "sha256": "8481ddb849537a3f626ffc481450c8d5d16548e7cfaf5de7eb3c382e6620976b",
-   "size": 473650
+   "sha256": "60701a22fe0fd1cf286e06163f3c60d4126c7b0b70347e2acbfe9c620f370cea",
+   "size": 477613
   },
   "bands.dirha_wsj.parquet": {
    "sha256": "93d100a205d86059599be26d6a58c744ead2d43df082459822bee7789356b0a1",
@@ -254,13 +266,17 @@
    "sha256": "56481985bb0839bce369ec0efe96e07b08ebb3c451bac0293c4f19ee36cde8f7",
    "size": 869584
   },
+  "bands.drone_audition.parquet": {
+   "sha256": "cd73462bc36e309ef51512f2b9a4e334397a84fe776d452cc205753268350aa8",
+   "size": 13652
+  },
   "bands.dtu_frequency_responses.parquet": {
    "sha256": "940a7532d74f5111fad8fd28da0c3a6fca2e6991156965520f4fa28ae7cddf9e",
    "size": 2673577
   },
   "bands.dtu_planar_355.parquet": {
-   "sha256": "9e5512a74027ba76ccbfb9924c75be72597762446ffd17da3a041500b1834c48",
-   "size": 637895
+   "sha256": "31b1081839b19a95726ac48bda2b650f3daae894647a99de0570f5e18bcef2a1",
+   "size": 1278318
   },
   "bands.dtu_room_011.parquet": {
    "sha256": "0d66065dbfd92adde92ea6aa8072639ff4de562cbfe5f69c1482cc2bfd620529",
@@ -269,6 +285,10 @@
   "bands.dtu_room_019.parquet": {
    "sha256": "0881375da2c0f02792e3358255284883694a54631f4c0bf20b968ad00ce77c42",
    "size": 1970798
+  },
+  "bands.dtu_three_channel_doa.parquet": {
+   "sha256": "e627c62166b7bb65cf09e9de65a8409c0596fd9710336acd318b8bcbd2954c35",
+   "size": 39066
   },
   "bands.echothief.parquet": {
    "sha256": "2f198357d3f874f0539ac730b8cf90c1a76371ca6fba2d6aca0182edbd1179f5",
@@ -281,6 +301,10 @@
   "bands.edura.parquet": {
    "sha256": "bb782841850c4f61a4c6384bfe376e7c0f38d521e32aac86885e6c774732a328",
    "size": 76359
+  },
+  "bands.edv3rb_lite.parquet": {
+   "sha256": "26fef2816ee38ba1fb8cbaf0fb3f664cc86542e60a31f3af361a562b5349ef05",
+   "size": 28093
   },
   "bands.el_cantalar.parquet": {
    "sha256": "829da525b052ec50b480702ce0c209dbc0f9670950ef7750a2e2e9398bc97821",
@@ -305,6 +329,10 @@
   "bands.ertd.parquet": {
    "sha256": "ff088b28375211f3b7b73e713751d4359b47c59836de4bbb7e36e81129addded",
    "size": 3716601
+  },
+  "bands.es_culleram.parquet": {
+   "sha256": "5e1ec658e8cf3afbbe59eea2d154d2c7ddd4f45d97d10e9352e586e249fc72fa",
+   "size": 25929
   },
   "bands.eurecat_arir.parquet": {
    "sha256": "0101ec307fa4186604719ed97365d4a64ba7cf0ebf07caf37fe0d83d31a38500",
@@ -338,6 +366,22 @@
    "sha256": "f9e747cfbdf2de01136f33f0f0a7b05b3d223edc41710bd564541d5165339ec3",
    "size": 46593
   },
+  "bands.freesound_korg_d888.parquet": {
+   "sha256": "223fc291fc4900155e392bf3621060b82f312ab5eb51198859233d2cf4f5cdea",
+   "size": 12147
+  },
+  "bands.freesound_pack_27118.parquet": {
+   "sha256": "20371a524fb20a33ccf28f23c9d9a4fccf8e360e29647bf40f91e76ecbd0ef92",
+   "size": 22054
+  },
+  "bands.freesound_quadraverb.parquet": {
+   "sha256": "8a4ffee47b5769709cb50b15ac193f05c4b012415c79ad618fee61d01e4abffa",
+   "size": 29227
+  },
+  "bands.freesound_recordinghopkins.parquet": {
+   "sha256": "a3ce83405bcd5024f84ab12fbef7d36e25cadf9c0de14e63f35cf4ccb45f5f7f",
+   "size": 29111
+  },
   "bands.fuss_rirs.parquet": {
    "sha256": "0e00eee4f1337172b701df10494e463a81444d2cce95b59162e3bc1545d3349f",
    "size": 93441893
@@ -362,9 +406,17 @@
    "sha256": "72e132b57abd7dc2a667a706376dfd1c6ad687816945029151191445a2bc999d",
    "size": 109560
   },
+  "bands.hearable_noise_tfs.parquet": {
+   "sha256": "b0993078ee18094614b45c014f54d0aff379336e6c00ee8a8bce8d8c1b04c492",
+   "size": 111929
+  },
   "bands.hearing_anything_anywhere.parquet": {
    "sha256": "8a79fada57e31cfc77c259454a80ab289671a1eed5e95e7a2efe65d14096d41c",
    "size": 2354499
+  },
+  "bands.hearpiece_kemar.parquet": {
+   "sha256": "a05c630396d90df00c0c6f125867b38d47730fe598a5f0de83269620a6f628c7",
+   "size": 159202
   },
   "bands.hidvas.parquet": {
    "sha256": "b097918f616f9901670510c9c3c0c275290522174d898d58edb611b24ce73117",
@@ -495,8 +547,12 @@
    "size": 162466
   },
   "bands.mit_survey.parquet": {
-   "sha256": "2a7f2620630b5ae38b1e38deef9818532dcc99a8acdebf38634fbfbc0abd4a8a",
-   "size": 189658
+   "sha256": "794296bbfd6cc42bc869b8f13d9380ccae96e67831e9a36ed5bfe78f788d361f",
+   "size": 188430
+  },
+  "bands.morevox_free_pack.parquet": {
+   "sha256": "62a035433b40640cfe704d4e0b07832ee1601e8cbcac0a6212876e3156909a43",
+   "size": 240105
   },
   "bands.motus.parquet": {
    "sha256": "6d47ebec40ee90bd51d11d53fa373c98b996ae36018e31e17fa1dc0adc1f4145",
@@ -626,6 +682,10 @@
    "sha256": "9bcad66fb50ab5c6f941fe5c93d6fccc9da34a254e20e2fecb5ef0793a07f0e7",
    "size": 24099907
   },
+  "bands.rir_bench_hard.parquet": {
+   "sha256": "d7b924e2c43ce2db9540ae232ed2b53c3f360c9a838fd94561bade0a55dc20f1",
+   "size": 1315494
+  },
   "bands.rir_former.parquet": {
    "sha256": "c53ac812514689fd75a646dbbb87f715342a20a9a00787b3abd928a4750a0fc7",
    "size": 2290236
@@ -642,6 +702,14 @@
    "sha256": "e890645e25c6d1c7077ab3f31f8dd184c0ffb7fd53ae42a613fdb9c4867c64bb",
    "size": 67786
   },
+  "bands.romms.parquet": {
+   "sha256": "069ba2ea95002ad7d20c3c8a6c6a4d4fb86d8442708139f9c5b1d2778e814689",
+   "size": 302753
+  },
+  "bands.rowan_echolocation.parquet": {
+   "sha256": "af19eea71d4ebef4de7234ba476387ce3dd9f64c8a94bf20ab51f99d55f72972",
+   "size": 103755
+  },
   "bands.rsoanu.parquet": {
    "sha256": "7c5191f84e093b84154e6250262cd53da489daa09fcc8353a0b2def8582da121",
    "size": 509022
@@ -653,6 +721,10 @@
   "bands.rwth_em64.parquet": {
    "sha256": "f2fd7fc452a8f7cef95899c17114754276be0aaeb4c3cea15ffc5d4810a895b2",
    "size": 1665380
+  },
+  "bands.s3a.parquet": {
+   "sha256": "83818e9864d58b08d2710d27e3621e98e30ce62019518c81d17991b13d73c7ee",
+   "size": 73512
   },
   "bands.sadie_ii.parquet": {
    "sha256": "cbe9b3fa9dd273d83255a6fe12c75ee6f3b7305e5bc2659f11b955bbd3e142b2",
@@ -682,6 +754,10 @@
    "sha256": "fb3e770a64b269eb25b73a15b295daacf514802ef82de545121cf5868faebc93",
    "size": 28497
   },
+  "bands.shenyang_design_studio.parquet": {
+   "sha256": "6ea522c9210ad2e9bdc5da77c7171de42faed3499b0bcfec790c0a5dd692ef22",
+   "size": 82644
+  },
   "bands.smard.parquet": {
    "sha256": "51628db7a8dd55c6fc963c793a1c91f8d82c6fd5cd434ea645f864bdfc3f2607",
    "size": 91332
@@ -697,6 +773,10 @@
   "bands.soundcam.parquet": {
    "sha256": "a68d1702f756c5ff1ed684d7db91c4aff6784e2ab9f9e33c14fed22c7c0bb6e5",
    "size": 126915
+  },
+  "bands.soundspaces.parquet": {
+   "sha256": "f223c23dfdf0346cf3c4e4f883b9255250aaf7dfb0f728668804cfab629f4c90",
+   "size": 16480710
   },
   "bands.spadenrir.parquet": {
    "sha256": "72c6e5cd82575997dde3f384a82924a1ca5c677cb9b1fbb731176942e3133150",
@@ -891,12 +971,12 @@
    "size": 30042
   },
   "datasets.parquet": {
-   "sha256": "c5773a173f27a5c5c290c03bf19a72cf112ae333c39e715acc0d60320a848e66",
-   "size": 224464
+   "sha256": "4d2cfa833fdb39b94b4caaee2e5ce67b372c607642c534483b1910cad8c5088a",
+   "size": 240783
   },
   "downloads.parquet": {
-   "sha256": "8cba4e26fd368760fddd6a83c1d2cb04e27ba17210e02782adf1b6cd059c2fa7",
-   "size": 523981
+   "sha256": "d6c031f375d426dd8526bbdb196c8ad37c82489f7a4f6251c08116f2ab268990",
+   "size": 789684
   },
   "files.3d3a_brir.parquet": {
    "sha256": "83510c988d26beddfbd5c84aba71960f092c62846061eebc8be05b15fa23e320",
@@ -970,6 +1050,10 @@
    "sha256": "e8d900634f2c4633857a222ce56381a652408c232ed7d31b5935a3f7fbb6f226",
    "size": 8066
   },
+  "files.arni_kemar_brirs.parquet": {
+   "sha256": "38102621a9534e78bcef0668caadf771a5f3a3a1742f69d35e6e168bbc78102d",
+   "size": 5832
+  },
   "files.artsoundscapes_altai.parquet": {
    "sha256": "80145d7fe3ee1b3915f571e006807a3bc61a8b7261e1056fe796f4089b31583f",
    "size": 6989
@@ -1005,6 +1089,10 @@
   "files.barefoot_irs.parquet": {
    "sha256": "7ab5c86d29dd28747af7c3bad582ccd392ea44cbe782b886aaece6b7842bd3bc",
    "size": 12384
+  },
+  "files.bayreuth_festspielhaus.parquet": {
+   "sha256": "9aae57aefebfe0ba2e20cb7222640556f9904158115138f3bca092e34b093aa4",
+   "size": 39422
   },
   "files.bbc_brirs.parquet": {
    "sha256": "be06f2999e80ee54c46b828e2c3ed438d3b0320e02a984cfc8df35f153ed6f25",
@@ -1083,7 +1171,7 @@
    "size": 610358
   },
   "files.dechorate.parquet": {
-   "sha256": "0311600287d21f88a47af1d91f66f46ab805775add470278f2cb53ced57e7682",
+   "sha256": "f39e8c53a94ff8c798eedd028dd4230efaa6f2b2a6d230becefc78b813857112",
    "size": 5448
   },
   "files.detmold_srir.parquet": {
@@ -1098,13 +1186,17 @@
    "sha256": "d4d2dd997bc05cb2f5cce97fcc10b8cd3cb8bb1e5669d51505433fcd0627344c",
    "size": 429029
   },
+  "files.drone_audition.parquet": {
+   "sha256": "b1f1d02c3e56c747a7c0a273dd7a304f24b690ec7acf916363b4835232837320",
+   "size": 6145
+  },
   "files.dtu_frequency_responses.parquet": {
    "sha256": "bc4ce53a56ba3d713f4940f8683eae3cd09f78eb8734a33854e65718d7ce92b6",
    "size": 5703
   },
   "files.dtu_planar_355.parquet": {
-   "sha256": "5c925ae442a0761598ece365d6844f095cc2fcf661f77f95448fbcf4d1264c8a",
-   "size": 5909
+   "sha256": "7ac872b426efb2bf8032a1e253a026ce6373f152e4e871f984f3d376ac7c990d",
+   "size": 6610
   },
   "files.dtu_room_011.parquet": {
    "sha256": "3aa9c86dabdd88e44330338ca6cf043d2f4da9a7900c7d448a6206db8c3fd396",
@@ -1113,6 +1205,10 @@
   "files.dtu_room_019.parquet": {
    "sha256": "d62cb3dac1d353a3b2984e441526ac37a2b32758ebddcee6717b0befcb69cf58",
    "size": 6178
+  },
+  "files.dtu_three_channel_doa.parquet": {
+   "sha256": "ecc7eb2170d62a24ce9544eb72cdabc83dae4bac9ca16866cb69fb9d4ccbf9b8",
+   "size": 7454
   },
   "files.echothief.parquet": {
    "sha256": "0daee5cbb71b91bd75c51a5de7c35c01bef7c3969816b929d05ad61daf490be7",
@@ -1125,6 +1221,10 @@
   "files.edura.parquet": {
    "sha256": "2ba8280b7ec6555ae1d3095711afd56472be24d3d0a1f8bc0b9aaecf11e0f3b8",
    "size": 15411
+  },
+  "files.edv3rb_lite.parquet": {
+   "sha256": "d1cb42f2ad89f4c874c60a84ae7f58a3686aeb48d48267c77303c1bfd92fbaee",
+   "size": 12673
   },
   "files.el_cantalar.parquet": {
    "sha256": "3756709dfa1aec32c1cbd9ac51768d2aa6e7e2d5b0f1d8b9e0a3adbae0cdbf14",
@@ -1149,6 +1249,10 @@
   "files.ertd.parquet": {
    "sha256": "562b1efcf25bebea9c60c11a52e1f8336b46f425bc4caa019122803c9ca87544",
    "size": 5339
+  },
+  "files.es_culleram.parquet": {
+   "sha256": "bbae4742c63395d075aaca22a49e626c6561ab7d7c6372ca4fd37710afc4141c",
+   "size": 19041
   },
   "files.eurecat_arir.parquet": {
    "sha256": "e4f054855dc2de758f73ffae2339567822407f18c939fd65a63bc711419e2682",
@@ -1182,6 +1286,22 @@
    "sha256": "64c9e2b37eba7682e93c1ed5582433c20a2ce7a7f1c7a8d2c3f84007402cea44",
    "size": 19263
   },
+  "files.freesound_korg_d888.parquet": {
+   "sha256": "739ed5c4d51f4340476df414fa06ade76e52df2494fa926ada160eef2b5a6666",
+   "size": 6104
+  },
+  "files.freesound_pack_27118.parquet": {
+   "sha256": "6503dbf8c0ee0cde4301508011fa450b081ed10146af03fa3cda8db0e5c31857",
+   "size": 7618
+  },
+  "files.freesound_quadraverb.parquet": {
+   "sha256": "cac08432aad304a83ae1a64841745a08c6799daacaac6bbf84cd1bcb56825a1e",
+   "size": 8648
+  },
+  "files.freesound_recordinghopkins.parquet": {
+   "sha256": "069645fb233d10c23d30b092c4b79fbbfbc927092e2c408ffb7f3461adba4b53",
+   "size": 8295
+  },
   "files.fuss_rirs.parquet": {
    "sha256": "3bac62f82418cfa8ffda4d30e29c4cd6b80ff1d6521c4528ceb3901a4da4f794",
    "size": 32252379
@@ -1206,9 +1326,17 @@
    "sha256": "0c0989e1f0d39fdbc44b5673373c72c3b2a1d3c62aa2cfe419bbb6a327f7f383",
    "size": 53430
   },
+  "files.hearable_noise_tfs.parquet": {
+   "sha256": "0fe898187c0b0efef662eb1e1efb3a4bb059f9fd271041261f712b901881cd22",
+   "size": 16190
+  },
   "files.hearing_anything_anywhere.parquet": {
    "sha256": "4ad97e215d44911028924d8345259a7db72e0cc5292406a9fe8f579f46ecfc30",
    "size": 16948
+  },
+  "files.hearpiece_kemar.parquet": {
+   "sha256": "8642ba29714e06e9b4cb0f8ff3797ab19cb5adf12ec05a87eb6b786a2c4c2185",
+   "size": 7964
   },
   "files.hidvas.parquet": {
    "sha256": "1cef91b80bcad51b55d1d4bbedf4a36a5fedd4f2408ddcde1103ead954244630",
@@ -1339,8 +1467,12 @@
    "size": 26456
   },
   "files.mit_survey.parquet": {
-   "sha256": "e88bf432bc06bd55e460acca221857680df4e12a772f8bf939f046f613cc5b4e",
-   "size": 29785
+   "sha256": "d68c1b524f26fe2eba7b48cc22c584c42cebd0d34f63336254d97de4a303195f",
+   "size": 29862
+  },
+  "files.morevox_free_pack.parquet": {
+   "sha256": "6e3bf22cf505028168fc89791470eb1fac8481ad1e20d1fb2804537297c60438",
+   "size": 120471
   },
   "files.motus.parquet": {
    "sha256": "f697690ec9f0b165b1b95e990a153f060302dce711d007c5729e847a21899d10",
@@ -1470,6 +1602,10 @@
    "sha256": "dbd50da4a63f16ccaf30b00fdd94de51883ad5a997554af91b6df90de20e48e9",
    "size": 5365102
   },
+  "files.rir_bench_hard.parquet": {
+   "sha256": "fe32772c5bbf7f717297d7406fc6c49bf5628715972192e87179f34460a2fd5b",
+   "size": 217585
+  },
   "files.rir_former.parquet": {
    "sha256": "5af2acbcda187d001f265a141f88a7b74f53abcfc25d10ce79943b0cf5874549",
    "size": 6966
@@ -1486,6 +1622,14 @@
    "sha256": "816a62c9eb9cfbeaae93d53b0bbaeb87a8830b520758c8a31e96bae479f37e49",
    "size": 26844
   },
+  "files.romms.parquet": {
+   "sha256": "c89417b13846bafbce278fac1af927f46c9c58735e0a9e68b1d38aff8551046f",
+   "size": 42917
+  },
+  "files.rowan_echolocation.parquet": {
+   "sha256": "f6ff27ee4410b4bc5048223ee33692481761283f14d4656ddebd05167d9d19d7",
+   "size": 28537
+  },
   "files.rsoanu.parquet": {
    "sha256": "ecc7d610f03dcc62ead9f9ec5800174b681c640998b4202ba5934e5e7a099d97",
    "size": 131915
@@ -1497,6 +1641,10 @@
   "files.rwth_em64.parquet": {
    "sha256": "2224ad90cb2f5843d0aba74dd428ec5406735a20f56816e0ca053e5730c04572",
    "size": 182291
+  },
+  "files.s3a.parquet": {
+   "sha256": "64efd39a11340776eed69f4c5a256fd848942a3ef66854222fd193dbc78c5d33",
+   "size": 7266
   },
   "files.sadie_ii.parquet": {
    "sha256": "4ebd8bfe44ac20933a1bcf1b4bf5806fa874b1d2fcfb12fd1b0d01a57100e7ad",
@@ -1526,6 +1674,10 @@
    "sha256": "9589e5f4c80208e1572740feb19191bb6466d9e3abfe9c322164b067a2446f58",
    "size": 15873
   },
+  "files.shenyang_design_studio.parquet": {
+   "sha256": "f767404bd72021b2cbcf9ce8aa79ebb4b009f6ec803330b6b644bf0903529781",
+   "size": 16004
+  },
   "files.smard.parquet": {
    "sha256": "04325e712500a94549ef0fbfaf8a6e8c7a104bec8e775dfd59bacc3600bd03d2",
    "size": 92027
@@ -1541,6 +1693,10 @@
   "files.soundcam.parquet": {
    "sha256": "877dda127c8cdb107ae722f23fad26757d66c1105511d1b2480f0dfa113e8453",
    "size": 6743
+  },
+  "files.soundspaces.parquet": {
+   "sha256": "8ac723a1f7389d6a591646d75cafa911524e5d8e731f61f731bef70b9928a08e",
+   "size": 76374883
   },
   "files.spadenrir.parquet": {
    "sha256": "5796722f432f3af15d9463c42fdcffddbf73b8cd24507fd40d700cf96b24897f",
@@ -1731,8 +1887,8 @@
    "size": 14616
   },
   "irs.parquet": {
-   "sha256": "8f4c12e6f320bef31d25bc1e6071a7c9e811c8688d3a1afdd6d7fc1480a1eae0",
-   "size": 493405926
+   "sha256": "e05e1bc8cd91c217387def9003f006c500644cb1ca4295c5d5f30b0ef769bae1",
+   "size": 500985298
   },
   "readers.3d3a_brir.parquet": {
    "sha256": "2c8eb6245da8efc5089b6f911bfd8e6f8d5ee7cfc399c9a3254c08ce12d216fe",
@@ -1806,6 +1962,10 @@
    "sha256": "f9397f7a2354f41d8998f952b1d2d5c2c102b1459332e4ad5718fa9c91ab04f4",
    "size": 11376
   },
+  "readers.arni_kemar_brirs.parquet": {
+   "sha256": "0e00258e740ae45860240ab522abf3dc5200447b1b1ec00b7a895ba31a36f10c",
+   "size": 4563
+  },
   "readers.artsoundscapes_altai.parquet": {
    "sha256": "f7ad54432bdb5cba29fda1afb8deecc9c1df11bb600558d4d836d6cdf7cb1577",
    "size": 4322
@@ -1841,6 +2001,10 @@
   "readers.barefoot_irs.parquet": {
    "sha256": "e4e93d36c3d9c17c1e85a4df0e4bc7157b9e28f1b281e9e8cfcfa76574ff7086",
    "size": 5070
+  },
+  "readers.bayreuth_festspielhaus.parquet": {
+   "sha256": "01f709db424e95b5901738c62b1c1710cb189f82abe1369c80ee06de8291ce6a",
+   "size": 7614
   },
   "readers.bbc_brirs.parquet": {
    "sha256": "1e194de2e1f59511eb13e879c53850ae74350d8bd25fbdac872eaa09eb5fdf1f",
@@ -1919,12 +2083,12 @@
    "size": 43197
   },
   "readers.dechorate.parquet": {
-   "sha256": "9011cdeaf53a8862d23ec8f8766ea6c95a12f587fb041c83fdee76d2f40edf79",
-   "size": 67655
+   "sha256": "cb17f5d4c782f9a9107ada29a5086938e2c9f0565dea966a5e6e90882ffcd6f8",
+   "size": 73912
   },
   "readers.detmold_srir.parquet": {
-   "sha256": "754ecabd861f968920c5058b0bb18e7a860d01643ca6ca5668923382ca053c4c",
-   "size": 23694
+   "sha256": "fccbbc6918ebf42385cf1ee7f507eef9d518ce12339b2a1301d82c7fd12bcad0",
+   "size": 23827
   },
   "readers.dirha_wsj.parquet": {
    "sha256": "377e80f09a6a6db7a271db704eb6c887ffb545d80d54409b9800a5650af9df80",
@@ -1934,13 +2098,17 @@
    "sha256": "8e5f0a113b05ed46f34b0768023418906197f0d90e3ec9ccbcd3529d275bf3d4",
    "size": 85672
   },
+  "readers.drone_audition.parquet": {
+   "sha256": "d4c72056d78e303410f66129cdf2144e98c352162ff72a37da6618260e2fb1e8",
+   "size": 4953
+  },
   "readers.dtu_frequency_responses.parquet": {
    "sha256": "b4397a22e625054994248ae52ec62ed22c6fddfa44d5e472b7cb7de025fa537f",
    "size": 154768
   },
   "readers.dtu_planar_355.parquet": {
-   "sha256": "a2c99f2a8e59171a4ac0d1a10174e900c5a47dd76e933b656579e35c2c300426",
-   "size": 29595
+   "sha256": "c11324c9646ee9205d81f8137175d216eeeaa82d3dba28c69d6efab360e0a500",
+   "size": 60868
   },
   "readers.dtu_room_011.parquet": {
    "sha256": "4a8c3771ab2b4e3e8ecf7f92c87f36e3e76280c870f1a93f335538c91c211f3d",
@@ -1949,6 +2117,10 @@
   "readers.dtu_room_019.parquet": {
    "sha256": "68034038755504d9035d0ca1288ba7de2dcb6e1ccbbde1b610a3368b6e95cb15",
    "size": 89834
+  },
+  "readers.dtu_three_channel_doa.parquet": {
+   "sha256": "ecc06be60e68cd2bd2bfbd53c1685f0500a92d956f744b2ad298d54ed3fc5ec4",
+   "size": 5242
   },
   "readers.echothief.parquet": {
    "sha256": "2ebde2abbd39a65542e54a0b55b486d20772b4e61f6edae57fa1306131c05724",
@@ -1961,6 +2133,10 @@
   "readers.edura.parquet": {
    "sha256": "2717a41b566f639e783f83add57c50484e6564ee8ec81e1fbf602fcc563b0137",
    "size": 6859
+  },
+  "readers.edv3rb_lite.parquet": {
+   "sha256": "a694761efffb1b6ee8a829174eed13070438a95586e2fb25d3d685a56008f8e8",
+   "size": 4899
   },
   "readers.el_cantalar.parquet": {
    "sha256": "0ae7a8d1ab46792f427df8f4ca71f68a292f3b27ec35a8aaa39f4badbbef8f45",
@@ -1985,6 +2161,10 @@
   "readers.ertd.parquet": {
    "sha256": "5194f4874e53e3ddd0267959795222debdb62011229080ef279234289faeb199",
    "size": 173091
+  },
+  "readers.es_culleram.parquet": {
+   "sha256": "d92185f538c4b89575dba93a3c949c858d2c22c53682527b64d9d07f1ffb490f",
+   "size": 5081
   },
   "readers.eurecat_arir.parquet": {
    "sha256": "341a2d5f7c59bdbf0502a6dc05010805a669d1ac10ec96625fc97b99cf402bdb",
@@ -2018,6 +2198,22 @@
    "sha256": "2cd976d3564948d5b3a1068c9adeba631f3ee41e9417fd458632f7b3e3c01046",
    "size": 6703
   },
+  "readers.freesound_korg_d888.parquet": {
+   "sha256": "b3af22d6503bde771c6056e0195da7c7144c3acfe018c95cbc03425756908e59",
+   "size": 3907
+  },
+  "readers.freesound_pack_27118.parquet": {
+   "sha256": "35990e3791e2eeb7dda8cb94ef695f7ac94b69de0364dc38f3ce6d4245e2a578",
+   "size": 4621
+  },
+  "readers.freesound_quadraverb.parquet": {
+   "sha256": "e2c80062e69491f70aac7d1c1c4fc14319e89a5bd53237f2a7ccc5d0c28a281f",
+   "size": 4756
+  },
+  "readers.freesound_recordinghopkins.parquet": {
+   "sha256": "8491a83a9035cb922c524d46b852883d5095f26bfa30fe6a69b9e995b52dd0b6",
+   "size": 4798
+  },
   "readers.fuss_rirs.parquet": {
    "sha256": "1aa9f4172b7500baee55d182e1de347c9609f110fd575ecf4fa378b2c7747aba",
    "size": 7074499
@@ -2042,9 +2238,17 @@
    "sha256": "e44005cdcd221443738e008a801719010d5131709b10a1500bc2cee7d22a4322",
    "size": 7968
   },
+  "readers.hearable_noise_tfs.parquet": {
+   "sha256": "0508dac3083449527c617ebf57315cc65b21acd0ed76b917fca30d6007e91827",
+   "size": 8016
+  },
   "readers.hearing_anything_anywhere.parquet": {
    "sha256": "13016ca56eddf1a222521d46764d025497e401fbf32b8afb11546f377f79def4",
    "size": 113239
+  },
+  "readers.hearpiece_kemar.parquet": {
+   "sha256": "96ff3295fc435e859308274c7f433390c1a11370cf86e13ef1d79e1e0269795b",
+   "size": 11011
   },
   "readers.hidvas.parquet": {
    "sha256": "e1156c151f3fa6b1a2a7051cd0f005959bf4b3a8f3586f3f4240bb758db98f58",
@@ -2175,8 +2379,12 @@
    "size": 14120
   },
   "readers.mit_survey.parquet": {
-   "sha256": "0352f80ed3886c23cedca1942063fe9ee0c7ba99df9cc343594d252eca0ecf49",
-   "size": 13392
+   "sha256": "179bbc546ef7a148951a3e41e2f0ed1acfbb3a96567051866a7c3030a75c18ef",
+   "size": 13338
+  },
+  "readers.morevox_free_pack.parquet": {
+   "sha256": "89cb10395b8aeea7820906f47ae5e96193db962fc5b132e2784b9680f5e043c0",
+   "size": 20524
   },
   "readers.motus.parquet": {
    "sha256": "2f0a434c8fbcdb30b48422c7b832292608765fa244e8f37c30425e71979679ec",
@@ -2306,6 +2514,10 @@
    "sha256": "b41acfee9a9434df90cac4c522af31f4433b4adda050e658a5e5cf2b4f612d38",
    "size": 3314531
   },
+  "readers.rir_bench_hard.parquet": {
+   "sha256": "e60887531f2b136c56e15e20386c30c6d1057fda0d0d28ce6739a953c0a3d64e",
+   "size": 79364
+  },
   "readers.rir_former.parquet": {
    "sha256": "c133c5d66eb56469d8bbbec222a06105095c04595ac7a76c6aab5d5b6008cfd9",
    "size": 259701
@@ -2322,6 +2534,14 @@
    "sha256": "60b2aa6fac2855bf1a74eabee66005ff0482ed40aea16009f18cef0128dca72c",
    "size": 6452
   },
+  "readers.romms.parquet": {
+   "sha256": "1617fe778ad64216d0d9b7b2d62dc6333366a1cbc935febf99aca14e0b44e5ea",
+   "size": 16320
+  },
+  "readers.rowan_echolocation.parquet": {
+   "sha256": "51746734cd801faf68d3a17c254f0b8bdff8cdf22533e20097d99f3673073a2c",
+   "size": 7690
+  },
   "readers.rsoanu.parquet": {
    "sha256": "8c0755a4c2a911c85e9e797db7be063699d03f131c8b55238e9f1e70072784c4",
    "size": 30080
@@ -2333,6 +2553,10 @@
   "readers.rwth_em64.parquet": {
    "sha256": "5473c56470377b9f492a8e510aeb122f989f21331cadbc7ee05b9e78419a7c88",
    "size": 76649
+  },
+  "readers.s3a.parquet": {
+   "sha256": "7719db193eed63617041a9ddfe0cf17c2432962a5e20faa7560837e0d511e300",
+   "size": 8034
   },
   "readers.sadie_ii.parquet": {
    "sha256": "91f539df0f2f0fb903defeebbb8f3eb10bea49c76355c1521998f32fa432e38b",
@@ -2362,6 +2586,10 @@
    "sha256": "ce64d485057c8bb829d06f2164f140842cae886f3f815f7e9601f1027a726ffa",
    "size": 4866
   },
+  "readers.shenyang_design_studio.parquet": {
+   "sha256": "b4790818b01855fe12900dd2186fc97c2d5aeb5e7c3f8340a15d9a970d6b1154",
+   "size": 6526
+  },
   "readers.smard.parquet": {
    "sha256": "e4d11b99f26ace17446b98c01b29505e094950b1d9acc676729c1b382c60a171",
    "size": 15301
@@ -2377,6 +2605,10 @@
   "readers.soundcam.parquet": {
    "sha256": "9f4445a25b46b8733c0f8d6041b2a1a01bf82588024e38895f06f99d4cdabd07",
    "size": 9156
+  },
+  "readers.soundspaces.parquet": {
+   "sha256": "cffe787b6304d899105145cff840d32004aa9f3cd161333f989c4b0c3ece19c8",
+   "size": 1027962
   },
   "readers.spadenrir.parquet": {
    "sha256": "938094c4c6f2b6e10dabaf75837363855dbf8b0a0e83cccca0f75ef71cdd0000",
@@ -2567,8 +2799,8 @@
    "size": 7601
   },
   "release.json": {
-   "sha256": "72d80e36479bc5ded5cee2e3f1ba917858c67e48f968fe92d5fee718edc48e12",
-   "size": 72138
+   "sha256": "e62a45f2780e55db84709483c0af7c8651f54a169011e04b9cfd97eabcfd150b",
+   "size": 78409
   },
   "source_meta.3d3a_brir.parquet": {
    "sha256": "8177d871ae20d67ceaf8d4c48a2e859e22402fd2fceff58d4a19db474199feb4",
@@ -2601,6 +2833,10 @@
   "source_meta.arni_6dof_srir.parquet": {
    "sha256": "bab6c52920c1bc3289ed56d17010a6b7ec9332b19a4657af87e97f202c756882",
    "size": 5936
+  },
+  "source_meta.arni_kemar_brirs.parquet": {
+   "sha256": "37a1eb262d212d526d8e1bfaf28f979606ce8bfe61c566ac86e76e51231d9c23",
+   "size": 2451
   },
   "source_meta.asn_database.parquet": {
    "sha256": "ed1655123a2bd9e3b4156614680ed49ec1d4d1749821f921ecbf24e538a2d51d",
@@ -2738,6 +2974,10 @@
    "sha256": "31a5f1b9051c0bcfea6949d802616d65708147b9595de6db82f5bf0c8e041bb5",
    "size": 3036
   },
+  "source_meta.s3a.parquet": {
+   "sha256": "82cdc626bbc56754c5261fdf16d4ed1873434ad582ea3f52eb3e1346d0101d8b",
+   "size": 3558
+  },
   "source_meta.sadie_ii.parquet": {
    "sha256": "afb1df02396a449952eebf3d1d374a5889c4511592ff182991363c2fcdbef3ce",
    "size": 20693
@@ -2835,8 +3075,8 @@
    "size": 163307
   },
   "spaces.parquet": {
-   "sha256": "39ef6d3a37a5afd452130329bda2ec3aa5494c8b6897ab7add90faf5f216fad4",
-   "size": 11431029
+   "sha256": "6d28a696632e4345649bd39bc304e50dbcc331a3712ad5af1384295441557908",
+   "size": 11869548
   }
  }
 }

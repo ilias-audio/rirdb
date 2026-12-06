@@ -365,14 +365,21 @@ def select(use: str | None = None, format: str | None = None, origin: str = "any
 
 
 
+def use_tables_of(lock: dict, path: str | Path) -> None:
+    """Read the tables a selection.lock was made with: this rirdb's own, or an earlier release it reads."""
+    try:
+        client.use(lock["tables"])
+    except client.ReleaseError as e:
+        raise ValueError(f"{path} was made with tables {lock['tables']}, and {e}: use the rirdb that made it, e.g. "
+                         f"`pipx run rirdb=={lock.get('rirdb', '<version>')} get --lock {path}`") from None
+
+
 def from_lock(path: str | Path) -> Selection:
     """The selection a selection.lock records: the same ids, from the same tables, checked by audio_hash."""
     import json
 
     lock = json.loads(Path(path).read_text())
-    if lock["tables"] != client.version():
-        raise ValueError(f"{path} was made with tables {lock['tables']}, and this rirdb reads {client.version()}: "
-                         f"install the rirdb that reads tables {lock['tables']}")
+    use_tables_of(lock, path)
     weighted = bool(lock["irs"]) and "weight" in lock["irs"][0]          # a draw with a balance
     ids = pd.DataFrame(lock["irs"], columns=["ir_id", "audio_hash", *(["weight"] if weighted else [])])
     rows = ids.merge(client.table("irs"), on="ir_id", how="left", suffixes=("_lock", ""))

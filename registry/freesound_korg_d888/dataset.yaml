@@ -3,13 +3,11 @@ id: freesound_korg_d888
 name: Korg D888 Reverbs (jesterdyne, Freesound)
 year: 2011
 type: production
-status: catalogued
+status: active   # adopted on 4 Dec 2026 from Ilias's browser download (kept by scripts/storage/store_manual.py); plausibility checked the same day
 content: 7 stereo 44.1 kHz IRs (Room, Studio, Cathedral, Club, Garage, Hall, Arena) of the built-in reverb of a
   Korg D888 multitrack recorder. These are hardware presets, not real spaces.
 fs_hz:
 - 44100
-expected:
-  n_irs: 7
 room_info:
   dimensions: 'no'
   volume: 'no'
@@ -19,8 +17,24 @@ room_info:
   images: 'no'
   reference_acoustics: 'no'
   conditions: 'no'
+  where: 'the file names (the program); _readme_and_license.txt in the zip (the licence only)'
 license:
   spdx: CC0-1.0
+access: registration
+source:
+  kind: manual
+  instructions: >-
+    Log in to Freesound (a free account), open the pack page and press "Download pack" (one zip); give the folder
+    holding the zip to rirdb with --from.
+adapter: {name: wav_tree, params: {glob: '*.wav', pattern: '__korg-d888-(?P<room>[a-z]+)\.wav$'}}   # one stereo IR per program
+ir_kinds: [digital_reverb]
+capture_formats: [stereo]
+space_type: device
+expected:
+  n_irs: 7
+  n_rooms: 7
+  note: seven programs of the recorder's built-in reverb, one stereo IR each; the file names spell Cathedral 'cathetral'.
+notes: "The files end before the decay does (0.7-2.4 s long, 35-44 dB of mid-band decay), so the decay times come from T20 and T30 is empty at 1 and 2 kHz."
 homepage: https://freesound.org/people/jesterdyne/packs/8103/
 web_check:
   checked: '2026-10-14'

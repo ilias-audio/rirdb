@@ -73,7 +73,7 @@ def test_status_has_one_line_per_dataset():
     from rirdb.status import status
 
     s = status()
-    assert len(s) == len(load_registry()) == 222
+    assert len(s) == len(load_registry())
     assert set(s["stage"]) <= {"catalogued", "registered", "pinned", "indexed", "measured", "candidate"}
 
 

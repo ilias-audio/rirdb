@@ -6,6 +6,7 @@ type: measured
 ir_kinds: [room]
 capture_formats: [array_raw]
 content: Multichannel church impulse responses for spatial audio applications.
+expected: {n_irs: 180, n_rooms: 1, note: "90 positions (3 sources x 30 receivers), each with an omni and an em32; the record's 30 IRs count the receivers of one source"}
 room_info: {positions: "yes", where: "pos.csv"}
 license: {spdx: CC-BY-4.0, redistribute_audio: yes}
 access: open
@@ -24,6 +25,7 @@ adapter:
 wave: 1
 homepage: https://zenodo.org/records/14901751
 doi: 10.5281/zenodo.14901751
+paper: {title: "Improving the Acoustics of the Church of Saints Marcellino and Pietro in Cremona (Italy) for Musical Performances", url: "https://doi.org/10.3390/acoustics7030042"}
 status: active
 notes: "The single space is the church of Santi Marcellino e Pietro in Cremona (its name in spaces.csv). Until tables 0.9.1 it showed as \"5\": the adapter took the number at the end of the file names as the room label."
 web_check:

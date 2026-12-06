@@ -28,7 +28,7 @@ wave: 2
 homepage: https://zenodo.org/records/10720345
 doi: 10.5281/zenodo.10720345
 status: active
-notes: "The NT-SF1 files are B-format with FuMa normalisation (RSoANU_Documentation_v2.pdf, section 3). Indexed as FuMa since 15 Nov 2026, so get delivers them as AmbiX with W raised by 3 dB. Analyser v1 measured them as AmbiX: its lateral fraction is about twice too high, and is not published (the orientation is unknown); decay, clarity and DRR use W alone and are not affected."
+notes: "The NT-SF1 files are B-format with FuMa normalisation (RSoANU_Documentation_v2.pdf, section 3). Indexed as FuMa since 15 Nov 2026, so get delivers them as AmbiX with W raised by 3 dB. Analyser v1 measured them as AmbiX: its lateral fraction is about twice too high, and is not published (the orientation is unknown); decay, clarity and DRR use W alone and are not affected. About 45 % of the IRs are graded C because the 16-bit files were recorded at a low level: their tails turn into runs of exact zeros, which the analyser counts as dropouts. The decay values agree with the paper."
 web_check:
   checked: '2026-10-14'
   institution: Australian National University

@@ -1,0 +1,35 @@
+# Dataset file (docs/decisions/data-model.md, section 7). Fields and allowed values: src/rirdb/registry.py.
+id: arni_kemar_brirs
+name: Arni KEMAR BRIRs (McKenzie et al. 2025)
+year: 2025
+type: measured
+status: active   # added from the scan of 2 Dec 2026 (reports/onboarding/scan-decisions.tsv); checked on 2 Dec 2026 (reports/onboarding/plausibility_new_2026-12-02.json)
+access: open
+wave: 3   # onboarded by scripts/onboard
+source: {kind: zenodo, records: ["15517621"], exclude: ["example_renderings.zip"]}
+adapter: {name: sofa, params: {glob: 'arni_*.sofa', pattern: '^arni_(?P<cond>.+)\.sofa$', room_from: dataset, room_default: arni, roles: [L, R], capture_format: binaural}}
+content: KEMAR BRIRs in five configurations of Aalto's variable-acoustics room Arni (dry, medium, reverberant, an absorbing
+  corner, the loudspeaker turned round), from a study of how speech similarity affects hearing room differences; SOFA.
+expected:
+  n_rooms: 1
+room_info:
+  where: "SOFA files (ListenerPosition and SourcePosition: 6 KEMAR positions 1.46-5.11 m from one loudspeaker; configuration in the file name); room size from Readme_Arni_em32.pdf (em32_line_arni); the JASA 2026 paper is not open yet"
+  conditions: 'yes'
+license:
+  spdx: CC-BY-4.0
+  note: The SOFA files' License attribute says "No license provided, ask the author for permission", the SOFA Toolbox's
+    default text; the Zenodo record states CC BY 4.0.
+homepage: https://zenodo.org/records/15517621
+doi: 10.5281/zenodo.15517621
+web_check:
+  checked: '2026-12-02'
+  found_as: Supporting data for "On the role of speech similarity in the detection of room acoustic differences"
+  availability: open
+  families: [binaural]
+  host: Zenodo
+  size: 84 MB
+  file_formats: five SOFA files, a diffuse-field equalisation filter (.mat), example renderings
+  institution: Aalto University; University of Edinburgh; FAU Erlangen-Nürnberg
+  country: Finland
+  evidence_urls: [https://zenodo.org/api/records/15517621]
+  confidence: high

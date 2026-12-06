@@ -31,7 +31,10 @@ curl_json() {
 # Content-Length of the final response after redirects ("-" if unknown).
 http_size() {
     local n
-    n=$(curl -sIL -b '' -m 60 -A "$UA" "$1" | tr -d '\r' | awk 'tolower($1)=="content-length:"{v=$2} END{print v}')
+    # the length of the last answer, and only if it is a success: a signed storage link (MOST Wiedzy) refuses HEAD
+    # with a 403 of 200 bytes, which is not the file's size
+    n=$(curl -sIL -b '' -m 60 -A "$UA" "$1" | tr -d '\r' \
+        | awk '/^HTTP\//{code=$2; v=""} tolower($1)=="content-length:"{v=$2} END{if (code ~ /^2/) print v}')
     echo "${n:--}"
 }
 

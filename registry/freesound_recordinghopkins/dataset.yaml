@@ -3,14 +3,11 @@ id: freesound_recordinghopkins
 name: Impulse Responses pack (recordinghopkins, Freesound)
 year: 2013
 type: production
-status: catalogued
+status: active   # adopted on 4 Dec 2026 from Ilias's browser download (kept by scripts/storage/store_manual.py); plausibility checked the same day
 content: '31 stereo 48 kHz IRs for convolution reverb: a long underground concrete tunnel (7), Studio B at Middle
   Tennessee State University (4 mic positions) and 20 vintage analog plate and spring reverbs.'
 fs_hz:
 - 48000
-expected:
-  n_irs: 31
-  n_rooms: 2
 room_info:
   dimensions: 'no'
   volume: 'no'
@@ -20,8 +17,24 @@ room_info:
   images: 'no'
   reference_acoustics: 'no'
   conditions: 'no'
+  where: 'the file names (unit or space, then a take or a microphone position) and the Freesound pack description (vintage analog plates and springs, real spaces)'
 license:
   spdx: CC-BY-4.0
+access: registration
+source:
+  kind: manual
+  instructions: >-
+    Log in to Freesound (a free account), open the pack page and press "Download pack" (one zip); give the folder
+    holding the zip to rirdb with --from.
+adapter: {name: wav_tree, params: {glob: '*.wav', pattern: '__(?:(?P<room>bx-spring|small-plate|large-bright-plate|large-dark-plate)-(?P<cond>\d\d)|(?P<room_2>studio-b|concrete-tunnel)-(?P<rcv>[a-z0-9-]+))\.wav$', ir_kind_from_regex: {'-spring-': spring, '-plate-': plate}}}   # a reverb unit and a take 01-05, or a space and a microphone position
+ir_kinds: [room, plate, spring]
+capture_formats: [stereo]
+expected:
+  n_irs: 31
+  n_rooms: 6
+  note: 'Four reverb units, 5 IRs each numbered 01-05 without saying what changes (a BX spring, a small plate, a large
+    plate bright and dark), Studio B of Middle Tennessee State University at 4 microphone positions (left, near, right,
+    far) and a long underground concrete tunnel at 7 (01-05, 06-right, 07-left).'
 homepage: https://freesound.org/people/recordinghopkins/packs/11031/
 web_check:
   checked: '2026-10-14'

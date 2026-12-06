@@ -1,0 +1,46 @@
+# Dataset file (docs/decisions/data-model.md, section 7). Fields and allowed values: src/rirdb/registry.py.
+id: bayreuth_festspielhaus
+name: Bayreuth Festspielhaus measured and virtual BRIRs
+year: 2024
+type: measured   # the simulated BRIRs (zips inside the zip) are not read yet
+status: active   # added from the scan of 2 Dec 2026 (reports/onboarding/scan-decisions.tsv); checked on 2 Dec 2026 (reports/onboarding/plausibility_new_2026-12-02.json)
+access: open
+wave: 3   # onboarded by scripts/onboard
+source: {kind: mendeley, records: ["d85cbd4d6y@5"]}
+adapter: {name: wav_tree, params: {glob: 'measured BRIRs/binaural/SS*.wav', pattern: '^measured BRIRs/binaural/SS(?P<src>\d+[do])_b_(?P<rcv>F\d+_\d+)[LR]\.wav$', join: '(?P<ch>[LR])\.wav$', room_from: dataset, room_default: festspielhaus, roles: {2: [L, R]}, channel_formats: {2: binaural}}}   # measured BRIRs only: the simulated ones are zips inside the zip
+content: BRIRs of the Bayreuth Festspielhaus measured in the empty hall in 2014 at 15 seats in the stalls from 7 source setups
+  (on stage and in the covered pit; Schoeps KFM 6), with ODEON simulations at 3 seats from a calibrated model (not read
+  yet), the SketchUp model and the material table.
+expected:
+  n_irs: 105
+  n_rooms: 1
+  note: 15 seats x 7 source setups (SS1, SS2 and SS3 on stage, directional d and/or omni o; SS5 and SS8 in the pit)
+room_info:
+  where: "readme.pdf (ODEON model and simulation settings, licence); sourcereceiver_calibration.jpg (plan with the measured seats and SS1, SS2, SS5, SS8); materials.xls, sources.xls, bayreuth.skp (model); hall values in Garai et al., ICSV22 2015 and D'Orazio et al., J. Cult. Herit. 34 (2018)"
+  geometry: 'yes'
+  materials: 'yes'
+  positions: partial
+  conditions: 'yes'
+license:
+  spdx: LicenseRef-research-only
+  statements:
+  - licence: CC-BY-4.0
+    where: Mendeley Data record
+  - licence: LicenseRef-research-only
+    where: readme.pdf, section 3 ("freely available for academic uses ... contact the authors for other kind of use")
+notes: "The Schoeps KFM 6 is a sphere microphone (two pressure capsules on a 20 cm sphere), so these binaural files carry head-shadow cues but no pinna or torso cues. The sources in the covered pit give DRRs of -25 to -27 dB."
+homepage: https://data.mendeley.com/datasets/d85cbd4d6y
+doi: 10.17632/d85cbd4d6y.5
+paper: {title: "The aesthetics of the Bayreuth Festspielhaus explained by means of acoustic measurements and simulations", url: "https://doi.org/10.1016/j.culher.2018.03.003"}
+web_check:
+  checked: '2026-12-02'
+  found_as: Bayreuth Festspielhaus measured and virtual BRIRs, Sketchup model
+  availability: open
+  families: [binaural]
+  host: Mendeley Data
+  size: 410 MB
+  file_formats: two zips of BRIRs (measured, virtual), SketchUp model, material and source tables (.xls), readme.pdf
+  institution: University of Bologna
+  country: Italy
+  evidence_urls: [https://data.mendeley.com/public-api/datasets/d85cbd4d6y, https://api.datacite.org/dois/10.17632/d85cbd4d6y]
+  confidence: high

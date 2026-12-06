@@ -3,13 +3,11 @@ id: freesound_quadraverb
 name: Quadraverb IRs (Freesound, mansardian)
 year: 2022
 type: production
-status: catalogued
+status: active   # adopted on 4 Dec 2026 from Ilias's browser download (kept by scripts/storage/store_manual.py); plausibility checked the same day; the 32nd sound added on 6 Dec
 content: 32 IRs captured from the uploader's 1989 Quadraverb hardware reverb (Hall, Plate, Room and Chamber programs
   at several decay and diffusion settings), shared as separate stereo WAV files on Freesound.
 fs_hz:
 - 44100
-expected:
-  n_irs: 32
 room_info:
   dimensions: 'no'
   volume: 'no'
@@ -19,8 +17,27 @@ room_info:
   images: 'no'
   reference_acoustics: 'no'
   conditions: partial
+  where: 'the file names (program, decay setting dec00-dec80, diffusion setting diff3-diff9)'
 license:
   spdx: CC-BY-4.0
+access: registration
+source:
+  kind: manual
+  instructions: >-
+    There is no pack: log in to Freesound (a free account) and download the user mansardian's sounds 645269 to 645296
+    and 645300 to 645303 one by one (https://freesound.org/people/mansardian/sounds/645269/ and so on, "Download" on
+    each page); give the folder of the 32 WAV files to rirdb with --from.
+adapter: {name: wav_tree, params: {glob: '*.wav', pattern: '__qv_(?P<room>chamber|hall|plate|room)_(?P<cond>dec\d\d_diff\d)\.wav$'}}   # the program, then its decay and diffusion settings
+ir_kinds: [digital_reverb]
+capture_formats: [stereo]
+space_type: device
+expected:
+  n_irs: 32
+  n_rooms: 4
+  note: 'Four programs of one Alesis Quadraverb (Chamber, Hall, Plate, Room) at several decay (dec00-dec80) and diffusion
+    (diff3-diff9) settings. 31 of the 32 files were downloaded on 4 Dec 2026, the last one (sound 645274,
+    QV_Chamber_dec50_diff5) on 6 Dec.'
+notes: "The four shortest settings (Chamber and Hall dec00_diff9, Room and Hall dec10_diff5) give no 1 kHz decay time, so no rt_mid."
 homepage: https://freesound.org/search/?q=quadraverb&f=username%3A%22mansardian%22
 web_check:
   checked: '2026-10-14'

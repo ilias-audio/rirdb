@@ -120,6 +120,11 @@ IRs left; <code>--balance space</code>, <code>dataset</code> or <code>t30</code>
 range of reverberation time equally likely, so a dataset with many IRs does not fill the draw. The seed and every
 IR drawn are written in <code>selection.lock</code>.</p>
 {copybox("rirdb get --use training --format mono --per-space 20 --max-archive 2GB --n 1000 --balance t30 --out my-irs")}
+<p><b>Share a selection</b> (<code>--save</code>, <code>--lock</code>). <code>rirdb search ... --save my.lock</code>
+writes the selection without downloading it: the tables it was made with, the options, and the id and audio hash of
+every IR. Whoever has the file gets the same IRs, byte for byte, with <code>rirdb get --lock my.lock</code>, also with
+a later rirdb, which reads the tables the lock names.</p>
+{copybox("rirdb search --format binaural --grade A --n 200 --balance space --save my.lock" + chr(10) + "rirdb get --lock my.lock --out my-irs")}
 <p><b>Recent datasets</b> (<code>--year</code>): <code>--year 2024-</code> keeps the datasets published in 2024 or
 later, <code>--year 2015-2020</code> those of these years.</p>
 </section>

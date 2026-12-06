@@ -1,2 +1,2 @@
 space,label,space_type,ir_kind,volume_m3,dims_m,same_as,licence,redistribute,licence_source,note,licence_note
-metu-classroom-s05,METU classroom S05,lecture_classroom,room,156.5,6.5 x 8.3 x 2.9,,,,,spargair documentation.pdf,
+metu-classroom-s05,METU classroom S05,lecture_classroom,room,156.5,6.5 x 8.3 x 2.9,,,,,spargair documentation.pdf. The authors give T60 of about 1.12 s for the empty room (Zenodo record); RIRDB measures 1.28 s at 500 Hz-1 kHz (T30) and 1.16 s broadband.,

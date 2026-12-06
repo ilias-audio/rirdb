@@ -1,0 +1,6 @@
+space,label,space_type,ir_kind,volume_m3,dims_m,same_as,licence,redistribute,licence_source,note,licence_note
+anechoic,"Pseudo-anechoic (17.04 x 14.53 x 6.5 m room, cut before the first reflection)",anechoic,anechoic,,,,,,,,
+room-a,Room A: office for 8,office_meeting,room,,6.64 x 5.72 x 2.31,,,,,"BRIR_measurements.pdf: RT60 0.32 s, DRR 6.09 dB; a notch of 1.49 x 0.66 m.",
+room-b,Room B: small classroom,lecture_classroom,room,,,,,,,"BRIR_measurements.pdf: RT60 0.47 s, DRR 5.31 dB; 4.65 m wide and 2.68 m high (the plan labels both sides 4650 but is drawn about twice as long).",
+room-c,Room C: lecture theatre (418 seats),lecture_classroom,room,,23.5 x 18.8,,,,,"BRIR_measurements.pdf: RT60 0.68 s, DRR 8.82 dB; 4.6 m high at the HATS; soft seating, low ceiling at the lectern.",
+room-d,Room D: seminar and presentation room,lecture_classroom,room,297,8.72 x 8.02 x 4.25,,,,,"BRIR_measurements.pdf: RT60 0.89 s, DRR 6.12 dB; very high ceiling.",

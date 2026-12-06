@@ -53,7 +53,8 @@ class NdArrayAdapter:
 
       array                HDF5 dataset path (h5) or MATLAB v5 variable (mat)
       array_pattern        regex: every matching top-level HDF5 array becomes a condition
-      container            h5 | npy | mat (MATLAB v5, loaded whole)
+      container            h5 | npy | npz (`array` names the array in the archive; loaded whole) | mat (MATLAB v5,
+                           loaded whole)
       time_axis            axis holding samples
       channel_axis         axis holding simultaneous channels of one record (optional)
       record_axes          axes enumerated into records (all remaining axes if omitted); [] when each file holds
@@ -101,6 +102,8 @@ class NdArrayAdapter:
         container = g.get("container", "h5")
         if container == "mat":                  # MATLAB v5: loaded whole (small files)
             return _remember(_V5_CACHE, (str(path), array), 1, lambda: self._read_v5(path, array)), None
+        if container == "npz":                  # one array of a NumPy archive, loaded whole
+            return _remember(_V5_CACHE, (str(path), array), 1, lambda: self._read_npz(path, array)), None
         if whole and g.get("cache_arrays"):
             return _remember(_ARRAY_CACHE, (str(path), array), int(g["cache_arrays"]),
                              lambda: self._read_array(path, container, array)), None
@@ -114,6 +117,11 @@ class NdArrayAdapter:
         import scipy.io
 
         return np.asarray(scipy.io.loadmat(str(path), variable_names=[name])[name])
+
+    @staticmethod
+    def _read_npz(path: Path, name: str) -> np.ndarray:
+        with np.load(path, allow_pickle=False) as z:
+            return np.asarray(z[name])
 
     @staticmethod
     def _read_array(path: Path, container: str, array: str | None) -> np.ndarray:

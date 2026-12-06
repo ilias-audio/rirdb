@@ -1,0 +1,38 @@
+# Dataset file (docs/decisions/data-model.md, section 7). Fields and allowed values: src/rirdb/registry.py.
+id: hearpiece_kemar
+name: Hearpiece KEMAR BRIR database
+year: 2026
+type: measured
+status: active   # added from the scan of 2 Dec 2026 (reports/onboarding/scan-decisions.tsv); checked on 2 Dec 2026 (reports/onboarding/plausibility_new_2026-12-02.json)
+access: open
+wave: 3   # onboarded by scripts/onboard
+source: {kind: zenodo, records: ["23667308"]}
+adapter: {name: ndarray, params: {groups: [{glob: 'Hearpiece_KEMAR_Room_Database/BRIRs_MAT/*_1.mat', container: h5, array: M_data, time_axis: 2, channel_axis: 0, channels: [0, 1], record_axes: [1], fs: 48000, pattern: '^Hearpiece_KEMAR_Room_Database/BRIRs_MAT/BRIR_KEMAR_(?P<rcv>A[CV]\d+)_(?P<cond>reverb\d)_1\.mat$', axis_keys: {1: {as: src, names: [az000, az015, az030, az045, az060, az075, az090, az105, az120, az135, az150, az165, az180, az195, az210, az225, az240, az255, az270, az285, az300, az315, az330, az345]}}, capture_format: binaural, roles: [L, R], room_default: lab}, {glob: 'Hearpiece_KEMAR_Room_Database/CenterMic_MAT/*.mat', container: h5, array: M_data, time_axis: 1, record_axes: [0], fs: 48000, pattern: '^Hearpiece_KEMAR_Room_Database/CenterMic_MAT/CenterMic_(?P<cond>reverb\d)\.mat$', axis_keys: {0: {as: src, names: [az000, az015, az030, az045, az060, az075, az090, az105, az120, az135, az150, az165, az180, az195, az210, az225, az240, az255, az270, az285, az300, az315, az330, az345]}}, capture_format: mono_omni, roles: [omni], room_default: lab}]}}   # receiver = the hearpiece fitting (AC/AV, open or vented); eardrum pair of the 10 channels; insertion 1 of 3; Center Microphone at the array centre
+content: BRIRs measured on a KEMAR wearing the Hearpiece in-ear research device (several microphones and drivers per ear),
+  two device configurations, three room conditions, three insertions and 24 horizontal source directions, with the
+  driver responses and a reference microphone's RIRs; MATLAB files.
+expected:
+  n_rooms: 1
+  note: One room in three conditions (reverb1-3, least to most reverberant), 24 loudspeakers in a horizontal circle every
+    15 degrees, closed and vented fittings with three insertions each (the first is read), and a centre microphone.
+room_info:
+  where: "Documentation.pdf (in the download and on Zenodo 23667308): 2.1 room and conditions, 2.3 loudspeaker array, 2.4 channel order, 3.3 centre-microphone T30 per condition"
+  positions: partial
+  conditions: 'yes'
+license:
+  spdx: CC-BY-SA-4.0
+homepage: https://zenodo.org/records/23667308
+doi: 10.5281/zenodo.23667308
+paper: {title: "The Hearpiece Database of Binaural Room Impulse Responses and Driver Responses on KEMAR", url: "https://arxiv.org/abs/2611.06345"}
+web_check:
+  checked: '2026-12-02'
+  found_as: The Hearpiece Database of Binaural Room Impulse Responses and Driver Responses on KEMAR
+  availability: open
+  families: [binaural, array]
+  host: Zenodo
+  size: 1.7 GB
+  file_formats: MATLAB .mat in one zip, with a PDF documentation
+  institution: Carl von Ossietzky Universität Oldenburg; Jade University of Applied Sciences
+  country: Germany
+  evidence_urls: [https://zenodo.org/api/records/23667308, https://arxiv.org/abs/2611.06345]
+  confidence: high

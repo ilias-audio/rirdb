@@ -1,2 +1,2 @@
 space,label,space_type,ir_kind,volume_m3,dims_m,same_as,licence,redistribute,licence_source,note,licence_note
-motus-room,,laboratory,,,,,,,,,
+motus-room,,lecture_classroom,,60,4.9 x 4.4 x 2.9,,,,,The paper calls it a seminar room. The 830 furniture configurations run from 0.35 to 2.1 s at 1 kHz (configuration 0001 is the longest); loudspeaker 4 reads about 7 dB lower DRR than loudspeakers 1-3 in every configuration.,

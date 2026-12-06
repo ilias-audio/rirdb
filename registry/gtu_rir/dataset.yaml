@@ -4,7 +4,7 @@ name: GTU-RIR
 year: 2024
 type: measured
 status: active   # onboarded by scripts/onboard; reviewed on 16-17 Nov 2026 (tier B review, reports/onboarding/notes.tsv)
-access: open
+access: manual   # 4 Dec 2026: the SharePoint link answers scripts with HTTP 403; a browser download, given with --from
 wave: 3
 source: {"kind": "http", "urls": ["https://gtu-my.sharepoint.com/:u:/g/personal/mpekmezci_gtu_edu_tr/Ec9dwMtiymlOuu_NSv5yT0YBeLwiFk8lwdhBpWrSCtPcZg?download=1#RIR.pickle.dat"]}
 adapter: {name: gtu_rir_pickle, params: {file: RIR.pickle.dat, fs: 44100}}

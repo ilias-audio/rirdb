@@ -19,7 +19,7 @@ wave: 0
 homepage: https://rochester.figshare.com/articles/dataset/University_of_Rochester_room_impulse_response_dataset/26801089
 doi: 10.60593/ur.d.26801089
 status: active
-notes: "Room 13: the three Speak2 files are byte-identical copies of the Speak1 files (publishing error, found by content hash on 2026-09-30); the corpus_dedup view marks them."
+notes: "Room 13: the three Speak2 files are byte-identical copies of the Speak1 files (publishing error, found by content hash on 2026-09-30); the corpus_dedup view marks them. RoomSummary.pdf's Table I RT60 is a broadband value. It is close to RIRDB's broadband decay time, while rt_mid (500 Hz-1 kHz) is lower in the small treated rooms, where the bass decays longer (Room 6: 0.65 s stated, rt_mid 0.29 s, 0.79 s at 125 Hz). The authors' per-room RT60.jpg plots show the same mid-band values as RIRDB. Each file holds about 2 s after its 1 s lead-in, shorter than the rotunda's (Room 14) 3.5 s decay, so its rt_mid is T20."
 web_check:
   checked: '2026-10-14'
   institution: University of Rochester

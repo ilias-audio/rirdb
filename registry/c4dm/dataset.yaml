@@ -30,6 +30,8 @@ web_check:
   country: UK
   host: Isophonics website (QMUL)
   caveats:
-  - The files are 2 s long for a 2.4 s hall, so the decays end before the noise floor.
+  - Every file's tail holds a noise peak near 140 Hz, so T30 at 125 Hz is empty in all 468 IRs and 187 IRs are graded C
+    for tonal interference (rt_mid is not affected). The Octagon's 3.2 s decay meets the noise floor about 43 dB down,
+    so 120 of its 169 IRs use T20.
   - 96 kHz files with content up to about 22 kHz.
   - Steady hum or tones in 187 of 468 IRs.

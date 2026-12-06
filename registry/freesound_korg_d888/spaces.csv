@@ -1,0 +1,8 @@
+space,label,space_type,ir_kind,volume_m3,dims_m,same_as,licence,redistribute,licence_source,note,licence_note
+arena,"Korg D888 reverb program Arena (jesterdyne's recorder)",device,digital_reverb,,,,,,,,
+cathetral,"Korg D888 reverb program Cathedral (jesterdyne's recorder)",device,digital_reverb,,,,,,,"spelled cathetral in the file name",
+club,"Korg D888 reverb program Club (jesterdyne's recorder)",device,digital_reverb,,,,,,,,
+garage,"Korg D888 reverb program Garage (jesterdyne's recorder)",device,digital_reverb,,,,,,,,
+hall,"Korg D888 reverb program Hall (jesterdyne's recorder)",device,digital_reverb,,,,,,,,
+room,"Korg D888 reverb program Room (jesterdyne's recorder)",device,digital_reverb,,,,,,,,
+studio,"Korg D888 reverb program Studio (jesterdyne's recorder)",device,digital_reverb,,,,,,,,

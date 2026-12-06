@@ -13,11 +13,18 @@ access: open
 source: {kind: zenodo, records: ["4116247"]}
 adapter:
   name: wav_tree
+  # Set A names C<stand>S<source>R<receiver>[_RevC<n>]: C1 = no stand on stage, C2-C6 = the stand set-ups
+  # (BS_MeasurementInfo.txt); RevC1 = the natural hall, RevC2-7 = the SIAP electronic reverberation presets 1.8, 2.0,
+  # 2.3, 2.6, 3.2 and 5 s (KH_Measurement_Info.txt). Set B: lps or wfs orchestra, receiver R1-R3, sources S1-S8. The
+  # receiver key keeps the device: in the Sommertheater OpenArray R1-R2 are on stage and DummyHead R1 is in row 2.
+  # The open array is analysed on capsule 2: capsule 1 carries a steady 1.37 kHz tone at Set B R2 and R3.
   params:
-    pattern: 'Set(?P<set>[ABC])_[^/]+/Data/(?:(?P<room>Brahmssaal|KonzertHaus|SommerTheater)/)?(?P<mic>DummyHead|OpenArray|Omni)/(?:(?P<cond>[^/]+)/)?(?P<rcv>[^/]+)\.wav$'
+    pattern: 'Set[ABC]_[^/]+/Data/(?:(?P<room>Brahmssaal|KonzertHaus|SommerTheater)/)?(?P<rcv>DummyHead|OpenArray|Omni)/(?:(?:StandOnStage|ArtificialReverb)/)?(?:(?P<cond>C\d)(?P<src>S\d+)(?P<rcv_2>R\d+)(?:_(?P<cond_2>RevC\d))?|(?P<src_2>lps|wfs)_(?P<rcv_3>R\d)/(?P<src_3>S\d+)|(?P<src_4>S\d+)(?P<rcv_4>R\d+))\.wav$'
     room_default: KonzertHaus
     roles: {1: [omni], 2: [L, R], 6: [mic_0, mic_1, mic_2, mic_3, mic_4, mic_5]}
+    reference_roles: {6: mic_1}
     channel_formats: {1: mono_omni, 2: binaural, 6: sdm_array}
+analysis: {keep_s: 4.0}   # Set A's 5.46 s files end in sweep residue (the 125 Hz band rises over the last 0.75 s)
 wave: 1
 homepage: https://zenodo.org/records/4116247
 doi: 10.5281/zenodo.4116247

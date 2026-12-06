@@ -26,6 +26,7 @@ homepage: https://zenodo.org/records/6257551
 paper: {title: "Estimation of room acoustic parameters: The ACE challenge", url: "https://ieeexplore.ieee.org/document/7336912"}
 doi: 10.5281/zenodo.6257551
 status: active
+notes: "The EM32 IRs have lower peak-to-noise (72-82 dB) and most of the B and C grades; the authors' own ISO T30 for the EM32 is off at the same positions (Office_1 position 2: 0.91 s against 0.39 s for the cruciform). Prefer the other arrays for decay times. The lobby decay has two slopes: the authors' ground truth (AHM) is 0.71 s, T30 about 1.0 s."
 web_check:
   checked: '2026-10-14'
   institution: Imperial College London

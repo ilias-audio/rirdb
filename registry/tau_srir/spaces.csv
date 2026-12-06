@@ -1,0 +1,10 @@
+space,label,space_type,ir_kind,volume_m3,dims_m,same_as,licence,redistribute,licence_source,note,licence_note
+bomb-shelter,"Sports hall in an underground bomb shelter (rock walls, plastic-coated floor)",sports_leisure,room,,,,,,,,
+gym,Large gym,sports_leisure,room,,,,,,,,
+pb132,"PB132 small classroom (carpet, group tables)",lecture_classroom,room,,,,,,,,
+pc226,"PC226 meeting room (hard floor, partly glass walls)",office_meeting,room,,,,,,,,
+sa203,SA203 lecture hall (inclined floor),lecture_classroom,room,,,,,,,,
+sc203,SC203 small classroom (carpet),lecture_classroom,room,,,,,,,,
+se203,SE203 large classroom (hard floor),lecture_classroom,room,,,,,,,,
+tb103,TB103 lecture hall (inclined floor),lecture_classroom,room,,,,,,,,
+tc352,"TC352 meeting room (hard floor, partly glass walls)",office_meeting,room,,,,,,,Its two trajectory groups are the same range measured with different furniture and the doors open or closed (README).,

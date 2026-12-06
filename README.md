@@ -9,7 +9,7 @@ verify IRs by licence, format, origin, quality and room.
 
 **Website:** https://ilias-audio.github.io/rirdb/ (every dataset, and every column of the tables).
 
-**Status: 0.9 preview.** Tables 0.9.7 cover the 208 datasets measured so far, of the 222 catalogued (1,921,535
+**Status: 0.9 preview.** Tables 0.9.8 cover the 227 datasets measured so far, of the 233 catalogued (1,956,548
 IRs in the table). Ids, rows and columns may still change before 1.0.
 
 ## Use it
@@ -43,6 +43,10 @@ LICENSES.md                   the licence of every dataset used, and what it all
 references.bib                one entry per dataset, and one for RIRDB
 selection.lock                rebuilds the same IRs anywhere: rirdb get --lock selection.lock
 ```
+
+To share a selection without downloading it, `rirdb search ... --save my.lock` writes the same lock. Anyone with
+the file runs `rirdb get --lock my.lock` and gets the same IRs, byte for byte, read from the tables the lock was
+made with: a later rirdb keeps the lock of every earlier release it can still read (`src/rirdb/locks/`).
 
 The same selection in Python:
 

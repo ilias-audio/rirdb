@@ -3,7 +3,13 @@ id: alien_living_room
 name: A.LI.EN living-room IR dataset
 year: 2023
 type: measured
-status: catalogued
+access: broken
+source:
+  kind: manual
+  instructions: >-
+    Download the zip of .mat files from https://resdata.tu-ilmenau.de/public/ei/emt/a_li_en/ (the photos are not
+    needed) and give its folder to rirdb with --from.
+status: broken   # the host does not answer (2 and 4 Dec 2026)
 content: Raw IRs measured at five positions in a TU Ilmenau living room with a KEMAR dummy head (BRIRs every 4°),
   an omni mic, a 7-mic SDM array and an Eigenmike, with 360° photos; MATLAB .mat files.
 expected:
@@ -15,6 +21,7 @@ room_info:
 license:
   spdx: CC-BY-NC-SA-4.0
   note: Only meta.json states a licence, as 'CC BY-NC-SA' without a version (4.0 assumed); the README states none.
+notes: "The host refused connections from Apocrita on 2 Dec 2026 and the files could not be downloaded in a browser on 4 Dec."
 homepage: https://resdata.tu-ilmenau.de/public/ei/emt/a_li_en/
 web_check:
   checked: '2026-10-14'

@@ -3,7 +3,13 @@ id: ebrird
 name: eBrIRD
 year: 2021
 type: measured
-status: catalogued
+access: broken
+source:
+  kind: manual
+  instructions: >-
+    Download the BRIR files from https://www.phon.ucl.ac.uk/resource/ebrird/ and give their folder to rirdb with
+    --from.
+status: broken   # the host does not answer (2 and 4 Dec 2026)
 content: Hearing-aid BRIRs from a KEMAR (eardrum mics plus front/back mics of two behind-the-ear aids) in an anechoic
   chamber, a kitchen and a restaurant in Marseille and a car, with head turns from -90 to 90 degrees.
 fs_hz:
@@ -22,6 +28,7 @@ room_info:
 license:
   spdx: LicenseRef-unspecified
   note: The archived page states no licence or terms of use and gives only an e-mail contact for enquiries.
+notes: "The host timed out from Apocrita on 2 Dec 2026 and the files could not be downloaded in a browser on 4 Dec."
 homepage: https://www.phon.ucl.ac.uk/resource/ebrird/
 web_check:
   checked: '2026-10-14'

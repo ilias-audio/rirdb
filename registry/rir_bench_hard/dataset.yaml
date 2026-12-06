@@ -1,0 +1,41 @@
+# Dataset file (docs/decisions/data-model.md, section 7). Fields and allowed values: src/rirdb/registry.py.
+id: rir_bench_hard
+name: RIR-Bench-Hard
+year: 2026
+type: simulated
+status: active   # added from the scan of 2 Dec 2026 (reports/onboarding/scan-decisions.tsv); checked on 2 Dec 2026 (reports/onboarding/plausibility_new_2026-12-02.json)
+access: open
+wave: 3   # onboarded by scripts/onboard
+source: {kind: hf, records: ["mandipgoswami/RIR-Bench-Hard@main"], exclude: [".gitattributes"]}
+adapter: {name: wav_tree, params: {glob: 'data/rirs/*/*.wav', pattern: '^data/rirs/(?P<label>[a-z0-9_]+)/(?P=label)_\d{4}\.wav$', room_from: file, capture_format: mono_omni, roles: {1: [omni]}}}   # every file is its own simulated room (metadata.csv: its dimensions, source and microphone); the folder is the category
+content: 2,600 RIRs simulated with pyroomacoustics (image sources and ray tracing) for acoustically extreme cases (coupled
+  rooms, near-field captures, very reverberant halls), with descriptors measured from the audio, as a benchmark.
+expected:
+  n_irs: 2600
+  n_rooms: 2600
+  note: five categories of 520 (coupled_rooms, long_t60, low_drr, near_field, non_shoebox), one room per file; 16 kHz.
+space_type: virtual
+defects:
+- what: Simulated with image sources only (order 6 for the coupled rooms, 8 for the non-shoebox rooms, no ray
+    tracing), so each response stops 0.11-0.30 s after the direct sound, still 40-50 dB above silence. Decay times are
+    cut short (about 0.2-0.3 s, where Sabine's formula with the stated absorption gives about 1 s) and the coupled
+    rooms show no double-slope decay.
+  files: /(coupled_rooms|non_shoebox)/
+notes: "The near_field rooms also stop at image-source order 12 (about 0.19 s). The low_drr files are cut at 4 s while the stated T60 reaches 8.4 s. The 5 files the authors mark valid=False are kept."
+room_info:
+  where: "README.md (categories, metric definitions, QC flags); metadata.csv / metadata.parquet (per file: room_type, room_dims, absorption, source and microphone positions, the authors' T60, DRR, C50, EDT); scripts/generate_rirs.py (pyroomacoustics settings per category)"
+  dimensions: 'yes'
+  positions: 'yes'
+license:
+  spdx: CC-BY-4.0
+homepage: https://huggingface.co/datasets/mandipgoswami/RIR-Bench-Hard
+web_check:
+  checked: '2026-12-02'
+  found_as: 'RIR-Bench-Hard: An Adversarial Room Impulse Response Benchmark'
+  availability: open
+  families: [mono]
+  host: Hugging Face
+  size: 114 MB
+  file_formats: WAV per category, metadata.parquet
+  evidence_urls: [https://huggingface.co/api/datasets/mandipgoswami/RIR-Bench-Hard]
+  confidence: high

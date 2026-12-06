@@ -1,0 +1,6 @@
+relpath	url	size	algo	checksum	provider_version	resolved_at	extract_to
+AudioBooth/all_data.zip	manual:	184684032	sha256	615a42735e8cb068fe8cce6a4c914113259e98b9ceb153e0c3aced6835181d0d	manual	2026-12-04T14:15:30Z	AudioBooth/all_data
+MainChurch/all_data.zip	manual:	111062073	sha256	23736a630cc23abda870e5ca2178b00e48b5cc930012a24bb5ef696cf39ddeaa	manual	2026-12-04T14:15:30Z	MainChurch/all_data
+Studio1/all_data.zip	manual:	163776095	sha256	2a5033c00aa8182df4c64e406e150fc3d220a06f42fe8cb9d9e380c804617e69	manual	2026-12-04T14:15:30Z	Studio1/all_data
+VML/all_data.zip	manual:	255464758	sha256	0d18e594edf649f4b9f7367ffa76f877b7483e0f0d9d0764d0d940874dece0e2	manual	2026-12-04T14:15:30Z	VML/all_data
+Vislab_UCA/all_data.zip	manual:	324817069	sha256	031ace609ed328cb82f4f4004c658d86f744f54edbbd661a280e12374823a844	manual	2026-12-04T14:15:30Z	Vislab_UCA/all_data

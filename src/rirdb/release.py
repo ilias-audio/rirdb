@@ -2,6 +2,12 @@
 
     rirdb dev release 0.9   ->  $RIRDB_ROOT/release/0.9/        the files of the GitHub release `tables-0.9`
                                 src/rirdb/release.lock.json      the version, the base URL, every file's sha256
+                                src/rirdb/locks/0.9.json         the same lock, kept beside those of earlier releases
+                                                                 (a selection.lock made with them is replayed on them)
+
+A lock in locks/ stays as long as this code reads that release's tables: delete it when a change of the tables
+makes an earlier release unreadable. (Checked by hand: on 4 Dec 2026 this code ran search, info, get and get --lock
+on tables 0.9.7, .scratch/manual/lock_compat.sh.)
 
 Refused unless the working tree is clean, the candidate was built from this commit, and every check passes.
 A release folder that exists is never overwritten.
@@ -73,5 +79,8 @@ def freeze(version: str, candidate: Path, releases: Path, url: str, lock: Path =
     (partial / "release.json").write_text(json.dumps({**meta, "version": version}, indent=1) + "\n")
     files = {p.name: {"sha256": sha256_of(p), "size": p.stat().st_size} for p in sorted(partial.iterdir())}
     partial.rename(out)
-    lock.write_text(json.dumps({"version": version, "base_url": url, "files": files}, indent=1) + "\n")
+    text = json.dumps({"version": version, "base_url": url, "files": files}, indent=1) + "\n"
+    lock.write_text(text)
+    lock.with_name("locks").mkdir(exist_ok=True)
+    lock.with_name("locks").joinpath(f"{version}.json").write_text(text)
     return out

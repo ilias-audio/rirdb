@@ -1,0 +1,5 @@
+space,label,space_type,ir_kind,volume_m3,dims_m,same_as,licence,redistribute,licence_source,note,licence_note
+chamber,"Alesis Quadraverb Chamber program (mansardian's unit)",device,digital_reverb,,,,,,,"decay and diffusion settings in the file names; dec50_diff5 not downloaded",
+hall,"Alesis Quadraverb Hall program (mansardian's unit)",device,digital_reverb,,,,,,,"decay and diffusion settings in the file names",
+plate,"Alesis Quadraverb Plate program (mansardian's unit)",device,digital_reverb,,,,,,,"an algorithm, not a plate; decay and diffusion settings in the file names",
+room,"Alesis Quadraverb Room program (mansardian's unit)",device,digital_reverb,,,,,,,"decay and diffusion settings in the file names",

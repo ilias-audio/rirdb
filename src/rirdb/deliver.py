@@ -200,12 +200,18 @@ def write_common(rows: pd.DataFrame, out: Path, q, command: list[str] | None, as
     datasets = client.table("datasets").set_index("dataset").loc[used]
     (out / "LICENSES.md").write_text(licences_md(rows, datasets))
     (out / "references.bib").write_text(references_bib(datasets))
-    keep = ["ir_id", "audio_hash", *(["weight"] if "weight" in rows else [])]
+    write_lock(out / "selection.lock", rows, q, command, as_published)
+
+
+def write_lock(path: Path, rows: pd.DataFrame, q, command: list[str] | None, as_published: bool = False) -> None:
+    """selection.lock: the tables, the query, and each IR's id and audio hash (and weight, for a draw), so that
+    `rirdb get --lock` gives the same IRs, byte for byte. `rirdb search --save` writes it without downloading."""
+    keep = ["ir_id", "audio_hash", *(["weight"] if "weight" in rows and q.balance != "none" else [])]
     unset = vars(type(q)())                     # only the options used: an older rirdb reads the lock if it can
     query = {k: v for k, v in vars(q).items() if v != unset[k]}
     lock = {"rirdb": __version__, "tables": client.version(), "command": command or sys.argv,
             "as_published": as_published, "query": query, "irs": rows[keep].to_dict("records")}
-    (out / "selection.lock").write_text(json.dumps(lock, indent=1) + "\n")
+    path.write_text(json.dumps(lock, indent=1) + "\n")
 
 
 def licences_md(rows: pd.DataFrame, datasets: pd.DataFrame) -> str:

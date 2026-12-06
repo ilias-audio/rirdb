@@ -96,6 +96,10 @@ def download(url: str, dest: Path, attempts: int = 3) -> Path:
                     raise ConnectionError(f"the connection closed after {human(part.stat().st_size)} of {human(total)}")
             break
         except OSError as e:                       # urllib's errors, timeouts and cut connections are OSErrors
+            if getattr(e, "code", None) in (401, 403):        # asking again does not help
+                raise FetchError(f"{url} refused rirdb (HTTP {e.code}): its host may serve it only to a browser. "
+                                 "Download it in a browser, then run again with --from <the folder that holds "
+                                 "it>.") from e
             if attempt == attempts:
                 raise FetchError(f"could not download {url}: {e}. Run the command again to resume.") from e
             say(f"  {e}; trying again ({attempt} of {attempts - 1})")

@@ -1,0 +1,2 @@
+space,label,space_type,ir_kind,volume_m3,dims_m,same_as,licence,redistribute,licence_source,note,licence_note
+room-019,"Classroom 019, DTU Elektro (building 352)",lecture_classroom,room,,,dtu_room_019/room-019,,,,"the classroom of dtu_room_019 and dtu_frequency_responses, measured on 12 June 2020; furnished, a non-planar side wall; array at 1.15 m height, about 3 m from the side walls and 2.7 m from the back wall; loudspeakers at 1.10 m between the array and the back wall; T 0.4 s (the documentation, which gives the room as 9 x 6 x 3 m and as 6 x 6 x 3 m)",

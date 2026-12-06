@@ -1,0 +1,34 @@
+# Dataset file (docs/decisions/data-model.md, section 7). Fields and allowed values: src/rirdb/registry.py.
+id: drone_audition
+name: Drone audition measured IRs (ANU)
+year: 2022
+type: measured
+status: active   # added from the scan of 2 Dec 2026 (reports/onboarding/scan-decisions.tsv); checked on 2 Dec 2026 (reports/onboarding/plausibility_new_2026-12-02.json)
+access: open
+wave: 3   # onboarded by scripts/onboard
+source: {kind: zenodo, records: ["16197912"]}
+adapter: {name: mat_struct, params: {glob: 'recording_S*.mat', pattern: '^recording_(?P<src>S\d+)\.mat$', var: IR, field: windIR, records: cells, cell_column: 0, time_axis: 0, fs_field: Fs, capture_format: array_raw, room_default: lab}}   # windIR holds 3 repetitions: the first is read
+content: IRs measured from 12 source positions to the on-board microphone array of a drone, for sound source localisation
+  with on-board microphones (Manamperi and Abhayapala, IEEE/ACM TASLP 2022); MATLAB files.
+expected:
+  n_rooms: 1
+room_info:
+  where: "Manamperi's PhD thesis (ANU Open Research, Oct 2023), section 4.4.1, the experiment of the TASLP 2022 paper (chamber size, T20, 12 sources, 30 microphones, 48 kHz); repetitions, the 0.2 s window, the 32 channels and the two silent ones from the .mat files."
+  positions: partial
+license:
+  spdx: CC-BY-4.0
+homepage: https://zenodo.org/records/16197912
+doi: 10.5281/zenodo.16197912
+paper: {title: "Drone Audition: Sound Source Localization Using On-Board Microphones", url: "https://doi.org/10.1109/TASLP.2022.3140550"}
+web_check:
+  checked: '2026-12-02'
+  found_as: Drone Acoustic Dataset using Measured Impulse Responses
+  availability: open
+  families: [array]
+  host: Zenodo
+  size: 80 MB
+  file_formats: 12 MATLAB .mat files, one per source
+  institution: Australian National University
+  country: Australia
+  evidence_urls: [https://zenodo.org/api/records/16197912]
+  confidence: medium

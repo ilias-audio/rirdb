@@ -1,0 +1,4 @@
+space,label,space_type,ir_kind,volume_m3,dims_m,same_as,licence,redistribute,licence_source,note,licence_note
+carlsberg-no-19,"Carlsberg hall No 19, Cologne (a multi-purpose hall)",public_interior,room,,,,,,,"used for theatre, film productions and storage (the location PDF); positions at 3, 6 and 9 m",
+factory-furnace,"Furnace area of a derelict factory hall (Cologne area)",industrial,room,,,,,,,"the darkest part of a huge factory, meant to be the furnace area (the location PDF); one position",
+staircase,"Staircase of the Kulturbunker Mülheim, Cologne",stairwell,room,,,,,,,"3 floors and a basement; positions on two decks, up and down (the location PDF)",

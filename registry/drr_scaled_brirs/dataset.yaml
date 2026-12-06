@@ -13,7 +13,7 @@ wave: 1
 homepage: https://zenodo.org/records/61072
 doi: 10.5281/zenodo.61072
 status: broken
-notes: "Zenodo file BRIRs_DRR-scaled.zip (md5 matches the record) is truncated upstream: 386 MB present (386,164,988 bytes), the zip directory references ~1.4 GB (checked 2026-09-30 with unzip, 7z and Python zipfile). Report to the authors."
+notes: "Zenodo file BRIRs_DRR-scaled.zip (md5 matches the record) is truncated upstream: 386 MB present (386,164,988 bytes), the zip directory references ~1.4 GB (checked 2026-09-30 with unzip, 7z and Python zipfile). Report to the authors. Checked again on 2 Dec 2026: the record (last updated January 2020) still holds the same 386 MB zip."
 web_check:
   checked: '2026-10-14'
   institution: TU Ilmenau

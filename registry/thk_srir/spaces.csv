@@ -1,0 +1,4 @@
+space,label,space_type,ir_kind,volume_m3,dims_m,same_as,licence,redistribute,licence_source,note,licence_note
+audimax,Audimax,lecture_classroom,room,2560,,,,,,The authors give RT60 (mean 500 Hz-8 kHz) of 1.02 s.,
+classroom,Classroom,lecture_classroom,room,459,,,,,,The authors give RT60 (mean 500 Hz-8 kHz) of 0.90 s. T30 is longer at 2-4 kHz (1.0-1.1 s) than at mid frequencies (0.75 s) in every file.,
+audiolab,Audiolab,laboratory,room,84,,,,,,84 m3 in the paper (the floor plan says 74 m3). The authors give RT60 (mean 500 Hz-8 kHz) of 0.70 s.,

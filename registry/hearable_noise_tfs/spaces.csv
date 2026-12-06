@@ -1,0 +1,2 @@
+space,label,space_type,ir_kind,volume_m3,dims_m,same_as,licence,redistribute,licence_source,note,licence_note
+listening-room,Sound-proof listening room (Fraunhofer IDMT),studio_booth,room,,,,,,,"Zenodo 11196867: 8 loudspeakers on a circle of about 1.5 m radius at 45-degree steps from 22.5 degrees right (source k = 22.5 + 45k degrees, clockwise); receivers VP_xx are the 18 wearers of closed-vent Hearpieces, concha microphones read as L/R. Sweeps start at 80 Hz, so the 63 Hz band is not excited. No size or reverberation time stated.",

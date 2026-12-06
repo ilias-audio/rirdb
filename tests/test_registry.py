@@ -22,8 +22,8 @@ def allowed_space_types() -> set[str]:
     return set(row["allowed"].split("|"))
 
 
-def test_all_222_datasets_are_in_the_registry():
-    assert len(DATASETS) == 222
+def test_all_233_datasets_are_in_the_registry():
+    assert len(DATASETS) == 233   # 222, and 11 found by the scan of 2 December 2026
     # 160 were only catalogued on 14 November 2026; step 3 registers them one by one, so the number only falls.
     assert sum(d.status == "catalogued" for d in DATASETS) <= 160
 
@@ -49,7 +49,8 @@ def test_conflicting_licences_list_every_statement_and_use_the_strictest():
     conflicts = {d.id: d.license for d in DATASETS if d.license.statements}
     # 12 at step 1; tier B adds 4 whose SOFA headers state another licence than the record: tuil_highres_srirs,
     # tuil_translation_seminar, tuil_translation_two_rooms, wdr_studios; clarity_cec1 (Zenodo CC BY, its LICENCE.md CC BY-SA)
-    assert len(conflicts) == 17
+    # The scan of 2 December adds bayreuth_festspielhaus (the Mendeley record CC BY, its readme academic use only).
+    assert len(conflicts) == 18
     for i, lic in conflicts.items():
         assert len(lic.statements) >= 2, i
         assert lic.spdx == strictest([s.licence for s in lic.statements]), i
@@ -75,7 +76,8 @@ def test_only_very_dense_datasets_have_a_cap():
     assert set(caps) == {"sriracha", "miracle", "meshgrid3d", "mp_rir", "meshrir", "soundcam",
                          "uts_multizone",   # tier B: 104,160 IRs in 7 spaces, about 14,880 each (decision 4)
                          # simulated, over 100,000 IRs (data-model.md section 3): cap 1, 50 or 500 by rooms
-                         "rir_former", "bird", "cnam_shoebox", "acousticrooms", "sms_wsj", "spadenrir"}
+                         "rir_former", "bird", "cnam_shoebox", "acousticrooms", "sms_wsj", "spadenrir",
+                         "soundspaces"}   # 2 December: rendered binaural RIRs of Matterport scenes, hundreds of thousands
 
 
 @pytest.mark.parametrize("dataset_id", sorted(p.parent.name for p in paths.DATASETS_DIR.glob("*/spaces.csv")))

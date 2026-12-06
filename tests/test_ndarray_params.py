@@ -64,6 +64,20 @@ def test_one_ir_per_file_has_an_empty_item(tmp_path):
     np.testing.assert_array_equal(x, a.T)
 
 
+def test_one_array_of_an_npz_archive_with_chosen_channels(tmp_path):
+    """container npz (hearable_noise_tfs): `array` names the IRs among the archive's other arrays; `channels` keeps
+    the ear pair of six microphones."""
+    ir = np.random.default_rng(1).standard_normal((50, 6))
+    np.savez(tmp_path / "data_0.npz", ir_mic=ir, sweep=np.zeros(10), samplerate=np.int32(44100))
+    ad, recs = _read({"glob": "*.npz", "container": "npz", "array": "ir_mic", "time_axis": 0, "channel_axis": 1,
+                      "channels": [3, 5], "record_axes": [], "fs": 44100, "pattern": r"data_(?P<src>\d)\.npz$"},
+                     tmp_path)
+    assert len(recs) == 1 and recs[0].src_key == "0" and len(recs[0].channel_roles) == 2
+    x, fs = ad.load(recs[0].locator, tmp_path)
+    assert fs == 44100
+    np.testing.assert_array_equal(x, ir[:, [3, 5]].T)
+
+
 def test_one_ir_per_v5_variable_has_an_empty_item(tmp_path):
     """rwth_em64: h[samples, 64 microphones] in each file, one IR per file."""
     import scipy.io

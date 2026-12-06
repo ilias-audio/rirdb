@@ -59,12 +59,16 @@ def search(use: str = USE, format: str = FORMAT, origin: str = ORIGIN, grade: st
            dataset: list[str] = DATASET, exclude_dataset: list[str] = EXCLUDE, include_unknown: bool = UNKNOWN,
            fs: int = FS, space_type: list[str] = SPACE_TYPE, t30: str = T30, provides: list[str] = PROVIDES,
            kind: list[str] = KIND, per_space: int = PER_SPACE, max_archive: str = MAX_ARCHIVE, n: int = N,
-           balance: str = BALANCE, seed: int = SEED, year: str = YEAR) -> None:
+           balance: str = BALANCE, seed: int = SEED, year: str = YEAR,
+           save: Path = typer.Option(None, "--save", help="Write the selection to this file (a selection.lock): "
+                                                          "`rirdb get --lock FILE` gets the same IRs.")) -> None:
     """What a selection holds: IRs, spaces, datasets, licences, grades, and its download size. Nothing is downloaded.
 
     The same options as `get`, so `search` shows what `get` would fetch, except `get --dataset X` alone, which gives
-    every file of X as published (`rirdb info X` gives its size)."""
+    every file of X as published (`rirdb info X` gives its size). With --save, the selection is written to a file
+    that anyone can give to `rirdb get --lock` to get the same IRs, byte for byte."""
     from rirdb import client
+    from rirdb.deliver import write_lock
     from rirdb.select import by_dataset, cap_of, grade_split, human, plural, size_text, select
 
     sel = select(use, format, origin, grade, dataset, exclude_dataset, include_unknown, fs, n, balance, seed,
@@ -93,6 +97,9 @@ def search(use: str = USE, format: str = FORMAT, origin: str = ORIGIN, grade: st
         cap = cap_of(d)
         if cap:
             console.print("\n".join(cap.lines()))
+    if save:
+        write_lock(save, t, sel.query, None)
+        console.print(f"Wrote {save}: `rirdb get --lock {save}` gets these {len(t):,} IRs.")
 
 
 @app.command()
@@ -188,9 +195,11 @@ def get(use: str = USE, format: str = FORMAT, origin: str = ORIGIN, grade: str =
 
     from rirdb.deliver import write_published, write_selection
     from rirdb.select import (Query, cap_of, dataset_download_bytes, from_lock, human, parse_size, plural, size_text,
-                               select)
+                               select, use_tables_of)
 
     recorded = json.loads(lock.read_text()) if lock else {}
+    if lock:
+        use_tables_of(recorded, lock)                        # the release it was made with
     if recorded.get("as_published"):                            # a lock of `get --dataset X` alone
         dataset = recorded["query"]["dataset"]
     whole = recorded.get("as_published") or (

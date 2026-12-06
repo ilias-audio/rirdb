@@ -1,0 +1,3 @@
+space,label,space_type,ir_kind,volume_m3,dims_m,same_as,licence,redistribute,licence_source,note,licence_note
+interior,"Cave of Es Culleram, interior (Punic sanctuary, Ibiza)",underground,room,,,,,,,"Zylia folder Interior: sources S01-S02, receivers R01-R04 (micW n201 omni, Zylia ZM-1; IAG DD4 dodecahedron per the Artsoundscapes blog). The authors' T30 of the Zylia W channel (Output/acoupar_pu_Raw.txt) is 0.78-0.83 s at 500 Hz and 0.70-0.76 s at 1 kHz. No size stated.",
+exterior,"Cave of Es Culleram, exterior (Ibiza)",outdoor,outdoor,,,,,,,"Zylia folder Exterior: source S03, receivers R05-R07; IRs cut to 0.5 s by the authors. Their T30 (Output/acoupar_pu_Raw.txt) is 0.27-0.34 s at 500 Hz and 0.25-0.33 s at 1 kHz.",

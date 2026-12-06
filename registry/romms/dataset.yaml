@@ -1,0 +1,38 @@
+# Dataset file (docs/decisions/data-model.md, section 7). Fields and allowed values: src/rirdb/registry.py.
+id: romms
+name: RoMMS rotating and stationary microphone sound fields
+year: 2025
+type: measured
+status: active   # added from the scan of 2 Dec 2026 (reports/onboarding/scan-decisions.tsv); checked on 2 Dec 2026 (reports/onboarding/plausibility_new_2026-12-02.json)
+access: open
+wave: 3   # onboarded by scripts/onboard
+source: {kind: zenodo, records: ["15124906"]}
+adapter: {name: ndarray, params: {glob: 'romms_dataset/room_*/4000Hz_1000ms/array_rir*.npy', container: npy, time_axis: 1, record_axes: [0], axis_keys: {0: {as: rcv, names: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59]}}, fs: 48000, pattern: '^romms_dataset/(?P<cond>room_[a-d])/4000Hz_1000ms/array_rir(?:_(?P<rcv>alt))?\.npy$', capture_format: mono_omni, roles: [omni], room_default: lab}}   # the 60 stationary microphones (receivers 0-59), and in rooms B-D the same array moved 1 m along -x (alt_0-alt_59), from the widest excitation (periodic sweep up to 4 kHz, 1 s period); room_a-d = four panel settings
+content: Sound-field measurements in one room at four reverberation times, with 60 stationary microphones and two
+  microphones rotating on concentric circles, all positions known, for sound-field estimation with moving microphones.
+expected:
+  n_irs: 420
+  n_rooms: 1
+  note: 60 stationary microphones in four conditions (room_a-d), and the same array moved 1 m in rooms B-D (180 more), read from the 4000Hz_1000ms measurement (the eight
+    excitations per condition measure the same microphones); the moving-microphone recordings are not IRs.
+room_info:
+  where: "README of github.com/pvjesper/romms (conditions, excitations, alt array); positions.npz and positions_alt.npz (microphone and loudspeaker coordinates), rec_info.json; Brunnström et al., Forum Acusticum 2025 (doi 10.61782/fa.2025.0379), Sec. 2 and Fig. 3 (RT60 per third octave and condition)"
+  positions: 'yes'
+  conditions: 'yes'
+license:
+  spdx: CC-BY-4.0
+homepage: https://zenodo.org/records/15124906
+doi: 10.5281/zenodo.15124906
+notes: "The IRs come from a periodic sweep up to 4 kHz (1 s period): nothing above 4 kHz, so the 8 kHz octave values (about 0.00 s) and the proc_resampled flag are artefacts, and the 4 kHz octave is half empty. RIRDB's T30 (0.35-0.40 s at 500 Hz-1 kHz) is about 30 % above the authors' Fig. 3 (T20-based RT60, about 0.25-0.35 s); a T20 taken from the files agrees with RIRDB."
+web_check:
+  checked: '2026-12-02'
+  found_as: Rotating Moving Microphone Sound field (RoMMS) dataset
+  availability: open
+  families: [array]
+  host: Zenodo (code on GitHub, pvjesper/romms)
+  size: 5.3 GB
+  file_formats: one zip
+  institution: KU Leuven; Bang & Olufsen
+  country: Belgium
+  evidence_urls: [https://zenodo.org/api/records/15124906, https://pvjesper.github.io/software/romms]
+  confidence: medium

@@ -3,10 +3,40 @@ id: morevox_free_pack
 name: MoReVoX Free Pack (IR libraries)
 year: 2025
 type: production
-status: catalogued
+status: active   # adopted on 4 Dec 2026 from Ilias's browser download (kept by scripts/storage/store_manual.py); reader written, measured and plausibility checked the same day
 content: 'Free reverb IR packs from sound-design brand MoReVoX (Sabino Cannone): captures of classic studio hardware
   reverbs and analog chains, plus real spaces (a Tuscan studio complex, Madrid Metro), in a 4 GB bundle.'
+space_type: device   # the presets; the 9 real spaces have rows in spaces.csv
+ir_kinds: [digital_reverb, room]
+capture_formats: [stereo, mono_omni, array_raw]
+# One IR per WAV file, or per set of files that differ only in the channel (.C .L .Ls .R .Rs: the quad and 5.0
+# layouts, and some stereo ones). Presets: each its own space, named <pack>_<preset>; the real spaces (Groville,
+# Poggio Loft, Metro) by room_from_regex, their SET and close/far folder as the receiver. Left out: 10 - Vintage Soul
+# (its file names hold "|", which RIRDB uses between the files of one IR) and the extensionless .L/.R files of
+# 08 - Legacy (headerless 24-bit PCM at an unstated rate).
+adapter:
+  name: wav_tree
+  params:
+    glob: 'MoReVoX - FREE PACK 2026/MoReVoX - Free IRs Pack/**/*.wav'
+    exclude: '(^|/)(__MACOSX|\._)|/\.DS_Store$|/10 - MoReVoX - Vintage Soul/'
+    join: '\.(?P<ch>C|L|Ls|R|Rs)\.wav$'
+    pattern: '/\d+ (?:\[m-\w+\]|- m-\w+) (?:(?P<rcv>SET\d) ?)?(?P<rcv_2>[Cc]lose|[Ff]ar|near)?[^/]*/[^/]+$|Pack/(?!0[567] )\d+ - (?:MoReVoX - )?(?P<room>[^/]+?) *(?:\[Free\])?/(?:.*/)?(?:\d+ ?- ?)?(?:MRV_RV_|RYi[ _]|MRV-AL-\[SC\]-- )?(?P<room_2>[^/]+?) *(?:\[[\d.]+Sec\])?(?:\.(?:C|L|Ls|R|Rs))?\.wav$'
+    room_from_regex:
+      'Groville/House Room 1/': Groville House Room 1
+      'Groville/House Room 2/': Groville House Room 2
+      'Groville/House Room 3/': Groville House Room 3
+      '/Control Room/': Groville Studio Control Room
+      '/Recording Room \[A\]/': Groville Studio Recording Room A
+      '/Recording Room \[B\]/': Groville Studio Recording Room B
+      '/Vocal Boot/': Groville Studio Vocal Booth
+      '/06 - Poggio Loft/': Poggio Loft
+      '/07 - Metro/': Metro Station
+    ir_kind_from_regex: {'/0[567] - ': room}
+    roles: {1: [omni], 2: [L, R]}
+    channel_formats: {1: mono_omni, 2: stereo}
 room_info:
+  where: 'the folder and file names (pack, preset; space, layout m-m m-st m-q m-5, SET and close or far); the Groville
+    pack note on rekkerd.org (an Italian country house complex with a recording studio in Tuscany)'
   dimensions: 'no'
   volume: 'no'
   geometry: 'no'
@@ -17,7 +47,14 @@ room_info:
 license:
   spdx: LicenseRef-unspecified
   note: No licence or EULA text on the free-pack, IR, download or terms pages; the terms page covers only purchases
-    and refunds.
+    and refunds. The credits images in the packs say "All rights reserved".
+access: manual
+source:
+  kind: manual
+  instructions: >-
+    Fill in the name and e-mail form on the free-pack page and download the Free Pack (MRV_FREE_PACK_2026.zip, 3.3
+    GB); give the folder holding it to rirdb with --from.
+notes: "The Free Pack 2026 holds 14 IR packs (475 WAV files and 72 pairs of extensionless .L/.R files) beside sample packs and soundscapes: about 400 hardware and plug-in reverb presets, and 9 real spaces (house rooms and a studio at Groville, Poggio Loft, a Madrid Metro station) recorded with mono, stereo, quad and 5.0 microphone layouts. RIRDB reads 336 IRs of 13 packs (4 Dec 2026): every preset is its own space; the real spaces keep their SET and close or far set-up as the receiver. Left out: 10 - Vintage Soul (its file names hold \"|\") and the extensionless pairs of 08 - Legacy (headerless audio, rate not stated)."
 homepage: https://www.morevox.com/web/freebbie.html
 web_check:
   checked: '2026-10-14'

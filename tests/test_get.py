@@ -194,3 +194,35 @@ def test_per_space_0_is_refused_even_with_one_dataset(user, tmp_path):
 def test_a_lock_records_only_the_options_used(user, tmp_path):
     get("--n", "2", "--out", str(tmp_path / "a"))
     assert json.loads((tmp_path / "a" / "selection.lock").read_text())["query"] == {"n": 2}
+
+
+def test_search_save_writes_the_lock_that_get_writes(user, tmp_path):
+    out = CliRunner().invoke(app, ["search", "--n", "3", "--balance", "space", "--seed", "1",
+                                   "--save", str(tmp_path / "my.lock")])
+    assert out.exit_code == 0, out.output
+    assert not (tmp_path / "audio").exists()                      # nothing downloaded
+    saved = json.loads((tmp_path / "my.lock").read_text())
+    get("--n", "3", "--balance", "space", "--seed", "1", "--out", str(tmp_path / "a"))
+    assert json.loads((tmp_path / "a" / "selection.lock").read_text())["irs"] == saved["irs"]
+    get("--lock", str(tmp_path / "my.lock"), "--out", str(tmp_path / "b"))
+    assert json.loads((tmp_path / "b" / "selection.lock").read_text())["irs"] == saved["irs"]
+
+
+def test_a_lock_of_an_earlier_release_is_replayed_on_its_tables(user, tmp_path, monkeypatch):
+    """A later rirdb ships the lock of each earlier release it reads (client.LOCKS): here the toy release, as 0.8."""
+    url = f"http://127.0.0.1:{user.server_port}/"
+    earlier = {**client.lock(), "version": "0.8", "base_url": url}
+    (tmp_path / "locks").mkdir()
+    (tmp_path / "locks" / "0.8.json").write_text(json.dumps(earlier))
+    monkeypatch.setattr(client, "LOCKS", tmp_path / "locks")
+    monkeypatch.setattr(client, "_chosen", None)
+    get("--n", "2", "--out", str(tmp_path / "a"))
+    lock = json.loads((tmp_path / "a" / "selection.lock").read_text())
+    (tmp_path / "old.lock").write_text(json.dumps({**lock, "tables": "0.8"}))
+    get("--lock", str(tmp_path / "old.lock"), "--out", str(tmp_path / "b"))
+    replayed = json.loads((tmp_path / "b" / "selection.lock").read_text())
+    assert replayed["tables"] == "0.8" and replayed["irs"] == lock["irs"]
+    assert (client.cache_dir() / "tables" / "0.8" / "irs.parquet").exists()       # read from 0.8's own copy
+    (tmp_path / "older.lock").write_text(json.dumps({**lock, "tables": "0.1", "rirdb": "0.9.2"}))
+    out = CliRunner().invoke(app, ["get", "--lock", str(tmp_path / "older.lock"), "--out", str(tmp_path / "c")])
+    assert out.exit_code != 0 and "pipx run rirdb==0.9.2" in str(out.exception)

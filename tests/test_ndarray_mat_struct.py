@@ -112,3 +112,19 @@ def test_roles_and_formats_by_channel_count(tmp_path):
     assert x.shape == (4, 50)
     with pytest.raises(ValueError, match="roles"):
         _read({**params, "roles": ["W", "X", "Y"]}, tmp_path)
+
+
+def test_one_field_per_source(tmp_path):
+    """dtu_three_channel_doa: RIRs.<source>.IR1 ... IR3, one field per source position, a vector per microphone."""
+    rng = np.random.default_rng(4)
+    irs = {name: [rng.standard_normal((40, 1)) for _ in range(3)] for name in ("cm150_deg0", "cm150_deg_minus10")}
+    noise = {f"IR{c + 1}": rng.standard_normal((40, 1)) for c in range(3)}     # not an IR: left out by field_regex
+    scipy.io.savemat(tmp_path / "RIRs.mat", {"Fs": np.uint16(48000), "RIRs": {
+        name: {f"IR{c + 1}": v for c, v in enumerate(chans)} for name, chans in irs.items()} | {"noise": noise}})
+    params = {"var": "RIRs", "records": "fields", "field_regex": "cm\\d", "channel_fields": ["IR1", "IR2", "IR3"], "fs": 48000,
+              "roles": ["mic1", "mic2", "mic3"], "capture_format": "array_raw"}
+    ad, recs = _read(params, tmp_path)
+    assert [r.src_key for r in recs] == ["cm150_deg0", "cm150_deg_minus10"]
+    assert {(r.fs, r.n_samples, r.channel_roles) for r in recs} == {(48000, 40, ("mic1", "mic2", "mic3"))}
+    x, fs = ad.load(recs[1].locator, tmp_path)
+    np.testing.assert_array_equal(x, np.hstack(irs["cm150_deg_minus10"]).T)

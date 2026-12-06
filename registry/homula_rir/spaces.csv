@@ -1,0 +1,2 @@
+space,label,space_type,ir_kind,volume_m3,dims_m,same_as,licence,redistribute,licence_source,note,licence_note
+polimi-seminar-room,"Schiavoni seminar room, Politecnico di Milano",lecture_classroom,room,268,14.52 x 5.46 x 3.38,,,,,"The paper's C50 and C80 (means 0.5 and 5.4 dB) are counted from the start of each file, which includes the 10-29 ms flight time; RIRDB counts from the direct sound (ISO 3382-1), so its C50 reads 4-9 dB higher. The paper's T60 is 0.56-0.93 s from 125 Hz to 4 kHz, as measured here, longest at 2-4 kHz.",

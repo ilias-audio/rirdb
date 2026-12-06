@@ -19,7 +19,7 @@ wave: 1
 homepage: https://speech.fit.vutbr.cz/software/but-speech-fit-reverb-database
 paper: {title: "Building and evaluation of a real room impulse response dataset", url: "https://ieeexplore.ieee.org/document/8717722"}
 status: active
-notes: "The nine spaces are named in spaces.csv: the BUT offices Q301, L207 and L212, the stairwell L227, the lecture rooms E112 and D105, the meeting room C236, and a hotel room (R112) and conference room (CR2) of Hotel Skalsky Dvur. Until tables 0.9.1 they showed as numbers: the adapter took a folder number as the room label."
+notes: "The nine spaces are named in spaces.csv: the BUT offices Q301, L207 and L212, the stairwell L227, the lecture rooms E112 and D105, the meeting room C236, and a hotel room (R112) and conference room (CR2) of Hotel Skalsky Dvur. Until tables 0.9.1 they showed as numbers: the adapter took a folder number as the room label. The published RIRs are 1 s long at 16 kHz, so the stairwell L227 (the authors' RT30 1.85 s) has no mid-band decay time in 309 of its 310 IRs, and the rooms over 1 s are mostly grade B. The paper's RT30 is broadband; the authors' broadband values per source agree with RIRDB's within 7 %."
 web_check:
   checked: '2026-10-14'
   institution: Brno University of Technology

@@ -112,3 +112,31 @@ def test_sofa_m_is_src_with_one_emitter(tmp_path):
     write_sofa(tmp_path / "moved.sofa", np.zeros((3, 2, 20, 2)), source=np.ones((3, 3)))
     with pytest.raises(ValueError, match="one emitter"):
         records(tmp_path, {"glob": "*.sofa", "m_is": "src"})
+
+
+def test_sofa_emitter_is_m(tmp_path):
+    """emitter_is_m (S3A): no emitter axis, Data.IR is loudspeakers x microphones x samples; loudspeaker m is at
+    EmitterPosition m, around a zero SourcePosition."""
+    ir = np.random.default_rng(3).standard_normal((3, 4, 20))
+    emitters = np.array([[0, 1.68, 0], [1.68, 0, 0], [0, -1.68, 0]])[:, :, None]          # (E, 3, 1)
+    write_sofa(tmp_path / "s3a.sofa", ir, source=[[0, 0, 0]], listener=[[0, 0, 0]], emitters=emitters)
+    recs = records(tmp_path, {"glob": "s3a.sofa", "emitter_positions": True, "emitter_is_m": True})
+    assert [r.src_key for r in recs] == ["m0", "m1", "m2"]
+    assert [r.src_pos for r in recs] == [(0, 1.68, 0), (1.68, 0, 0), (0, -1.68, 0)]
+    without = records(tmp_path, {"glob": "s3a.sofa", "emitter_positions": True})
+    assert [r.src_pos for r in without] == [(0, 1.68, 0)] * 3          # without it, every record gets emitter 0
+
+
+def test_sofa_fs_replaces_the_files_rate(tmp_path):
+    """fs (S3A MainChurch): the records and load take the rate given, not the file's Data.SamplingRate (48000)."""
+    write_sofa(tmp_path / "church.sofa", np.random.default_rng(4).standard_normal((2, 3, 20)))
+    params = {"glob": "*.sofa", "groups": [{"glob": "church.sofa", "fs": 44100}]}
+    ad = get_adapter("sofa", params)
+    ds = SimpleNamespace(id="toy", ir_kinds=["room"], adapter=SimpleNamespace(name="sofa", params=params),
+                         analysis=SimpleNamespace(reference_role=None))
+    recs = list(ad.iter_records(ds, tmp_path))
+    assert [r.fs for r in recs] == [44100, 44100]
+    x, fs = ad.load(recs[1].locator, tmp_path)
+    assert fs == 44100 and x.shape == (3, 20)
+    assert [r.fs for r in records(tmp_path, {"glob": "*.sofa"})] == [48000, 48000]
+    assert "fs" not in records(tmp_path, {"glob": "*.sofa"})[0].locator   # the locator stays as before

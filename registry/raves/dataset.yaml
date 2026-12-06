@@ -8,7 +8,7 @@ capture_formats: [sdm_array, binaural]
 content: SRIRs and BRIRs of a 5.0 loudspeaker layout (ITU-R BS.2159, r=2 m) in 7 rooms (RT 0.21-1.20 s plus a lecture hall and a foyer), at middle, wall and edge listening positions.
 expected: {n_rooms: 7, note: "19 positions in 7 rooms x 5 loudspeakers, as SRIRs and as BRIRs for 72 head orientations (6,840 BRIRs); rirdb indexes every SRIR and the frontal BRIR orientation only: 95 + 95 records"}
 room_info: {positions: "yes", images: "yes", reference_acoustics: "partial", where: "SOFA source and listener positions; floor plans; reverberation times per room in the description"}
-license: {spdx: CC-BY-4.0, redistribute_audio: yes}
+license: {spdx: CC-BY-NC-SA-4.0, redistribute_audio: yes, note: "The Zenodo record (19809790) gives cc-by-nc-sa-4.0 (API, read 2 Dec 2026); it was entered here as CC BY 4.0 before."}
 access: open
 source: {kind: zenodo, records: ["19809790"], include: ["SRIRs_*.zip", "BRIRs_*.zip", "Floor_plans.zip"]}
 adapter:

@@ -1,0 +1,28 @@
+# Dataset file (docs/decisions/data-model.md, section 7). Fields and allowed values: src/rirdb/registry.py.
+id: rostock_high_pnr_brir
+name: Rostock BRIR with a high peak-to-noise ratio
+year: 2021
+type: measured
+status: catalogued   # added from the scan of 2 Dec 2026; the host makes browsers pass a check first, and on 4 Dec it did not let Ilias through either
+access: manual
+source: {kind: manual, instructions: "Open https://rosdok.uni-rostock.de/resolve/id/rosdok_document_0000017452 in a browser (it runs a check first) and download the files of the record."}
+content: A BRIR measured many times and averaged to reach a high peak-to-noise ratio, for auralisation without audible
+  noise (University of Rostock).
+expected:
+  n_rooms: 1
+license:
+  spdx: LicenseRef-unspecified
+  note: Not read yet; the record page cannot be opened by a script.
+notes: "The host makes browsers pass a check before the record opens; on 4 Dec 2026 the files could not be downloaded in a browser either."
+homepage: https://rosdok.uni-rostock.de/resolve/id/rosdok_document_0000017452
+doi: 10.18453/rosdok_id00002986
+web_check:
+  checked: '2026-12-02'
+  found_as: Measurement of a Binaural Room Impulse Response with High Peak-to-Noise Ratio
+  availability: open
+  families: [binaural]
+  host: RosDok (University of Rostock)
+  institution: University of Rostock, Institute of Communications Engineering
+  country: Germany
+  evidence_urls: [https://api.datacite.org/dois/10.18453/rosdok_id00002986]
+  confidence: medium

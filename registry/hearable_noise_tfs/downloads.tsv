@@ -1,0 +1,2 @@
+relpath	url	size	algo	checksum	provider_version	resolved_at	extract_to
+measurements.zip	https://zenodo.org/api/records/11196867/files/measurements.zip/content	2419052149	md5	3364df6a930af10cc737e154adf173c0	zenodo:11196867	2026-12-02T17:57:52Z	.

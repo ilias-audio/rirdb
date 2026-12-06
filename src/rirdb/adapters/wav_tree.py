@@ -141,6 +141,8 @@ class WavTreeAdapter:
                 info = sf.info(str(root / rel))
             except RuntimeError:
                 continue
+            if info.frames == 0:          # an empty file holds no IR (508 in SoundSpaces, 2 Dec 2026)
+                continue
             if p.get("max_s") and info.duration > p["max_s"]:
                 continue
             m = pattern.search(rel) if pattern else None

@@ -3,7 +3,13 @@ id: svrd
 name: Surrey Vislab RIR Dataset (SVRD)
 year: 2014
 type: measured
-status: catalogued
+access: broken
+source:
+  kind: manual
+  instructions: >-
+    Register at https://cvssp.org/soundzone/resource/VislabRIR/index.html (accepting the POSZ Resource Licence
+    Agreement; the login comes by e-mail), download the three SOFA files and give their folder to rirdb with --from.
+status: broken   # the data pages are broken (4 Dec 2026)
 content: Measured RIRs from a 60-loudspeaker circular array to 864 microphone positions in densely sampled zones
   of the University of Surrey's Vislab, 48 kHz, in three SOFA files, from the POSZ sound-zone project.
 fs_hz:
@@ -23,6 +29,7 @@ license:
   spdx: BSD-3-Clause
   note: 'Registration requires accepting the POSZ Resource Licence Agreement, a BSD 3-clause text: keep the copyright
     notice and do not use Surrey or Bang & Olufsen names to endorse products.'
+notes: "On 4 Dec 2026 the data and registration pages (VislabRIR/Data/ and those of the sibling Studio 2 set, SS2RD) did not work in a browser either; the authors were asked for another link."
 homepage: https://cvssp.org/soundzone/resource/VislabRIR/index.html
 web_check:
   checked: '2026-10-14'

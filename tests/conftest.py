@@ -81,12 +81,16 @@ def toy(tmp_path_factory, toy_site):
 class RangeHandler(SimpleHTTPRequestHandler):
     """Serves the files of one folder, the part from a Range request's first byte when it asks for one.
     Records the requests per path in `server.hits`, and each Range header in `server.ranges`. With
-    `server.cut_after = n`, it sends n bytes of the file and closes the connection."""
+    `server.cut_after = n`, it sends n bytes of the file and closes the connection; with `server.refuse = 403`,
+    it answers every request with that error (a host that serves only browsers)."""
 
     def do_GET(self) -> None:
         path = Path(self.translate_path(self.path))
         self.server.hits[self.path] = self.server.hits.get(self.path, 0) + 1
         self.server.ranges.append(self.headers.get("Range", ""))
+        if getattr(self.server, "refuse", None):
+            self.send_error(self.server.refuse)
+            return
         if not path.is_file():
             self.send_error(404)
             return

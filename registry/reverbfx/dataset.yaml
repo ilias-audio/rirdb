@@ -32,7 +32,7 @@ homepage: https://sp-uhh.github.io/reverbfx/
 paper: {title: "ReverbFX: A Dataset of Room Impulse Responses Derived from Reverb Effect Plugins for Singing Voice Dereverberation", url: "https://arxiv.org/abs/2505.20533"}
 doi: 10.5281/zenodo.16186381
 status: active
-notes: "Algorithmic reverbs, used by rirdb's author for evaluation only; Valhalla Supermassive is itself a modulated feedback delay network. Each space is one preset (<plugin>_<preset>); the authors' train, valid and test split is the first folder of each file path."
+notes: "Algorithmic reverbs, used by rirdb's author for evaluation only; Valhalla Supermassive is itself a modulated feedback delay network. Each space is one preset (<plugin>_<preset>); the authors' train, valid and test split is the first folder of each file path. The IRs are cut at 10 s, so the longest presets (stated RT60 up to 52 s) have no decay time in RIRDB. The 90 'clipped' TAL-Reverb-4 IRs hold their peak at -20 to -7 dBFS: stepped plug-in output, not clipping."
 web_check:
   checked: '2026-10-14'
   institution: University of Hamburg

@@ -25,6 +25,7 @@ homepage: https://zenodo.org/records/6257551
 paper: {title: "Estimation of room acoustic parameters: The ACE challenge", url: "https://ieeexplore.ieee.org/document/7336912"}
 doi: 10.5281/zenodo.6257551
 status: active
+notes: "ACE's ground-truth T60 is the authors' AHM estimate (the lobby: 0.71 s at 400 Hz-1.25 kHz). Their own ISO T30 and T20 agree with RIRDB in all seven rooms; the lobby decay has two slopes (EDT 0.4-0.6 s, T30 1.0 s). The 14 Single IRs are channel 1 of the cruciform array in ace_arrays, cut to another length (same DRR and EDT), so the two datasets share these measurements."
 web_check:
   checked: '2026-10-14'
   institution: Imperial College London

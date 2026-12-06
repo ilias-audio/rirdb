@@ -1,0 +1,37 @@
+# Dataset file (docs/decisions/data-model.md, section 7). Fields and allowed values: src/rirdb/registry.py.
+id: gdynia_musical_theatre
+name: Musical Theatre in Gdynia spatial RIRs
+year: 2026
+type: measured
+status: deferred   # added from the scan of 2 Dec 2026; its recordings are sweeps, not IRs (docs/plans/deferred.md, item 36)
+access: open
+wave: 3   # onboarded by scripts/onboard
+source: {"kind": "http", "urls": ["https://mostwiedzy.pl/en/open-research-data/spatial-acoustic-impulse-response-dataset-of-the-main-auditorium-musical-theatre-in-gdynia,202602261328196558241-0/download#MusicalTheatreGdynia_acoustic_measurements_2026.zip"]}
+content: Spatial room responses at 33 positions in the main auditorium of the Musical Theatre in Gdynia (Teatr Muzyczny im. Danuty
+  Baduszkowej), measured with a 5th-order Ambisonic microphone array (spcmic, 84 capsules) and an omnidirectional
+  loudspeaker, as sweep recordings (raw 84-channel and encoded 36-channel, 5th-order WAV files); the omni IRs are in REW
+  databases.
+expected:
+  n_rooms: 1
+  note: 33 measurement positions (version 1.1 of the record; version 1.0 has DOI 10.34808/xchx-nq11).
+room_info:
+  positions: partial
+license:
+  spdx: CC-BY-4.0
+homepage: https://mostwiedzy.pl/en/open-research-data/spatial-acoustic-impulse-response-dataset-of-the-main-auditorium-musical-theatre-in-gdynia,202602261328196558241-0
+doi: 10.34808/3382-jv10
+notes: "The 33 spatial recordings (raw 84-channel and 5th-order 36-channel WAV, and the spcmic originals) hold the room's response to a sine sweep of about 3 s (20 Hz upward), not impulse responses, and the sweep itself is not published. The omnidirectional IRs measured with an NTI microphone and a dodecahedron are inside three Room EQ Wizard databases (.mdat). RIRDB lists the dataset but measures none of it (checked 2 Dec 2026 on pkt01 and pkt17)."
+web_check:
+  checked: '2026-12-02'
+  found_as: Spatial Acoustic Impulse Response Dataset of the Main Auditorium — Musical Theatre in Gdynia
+  availability: open
+  families: [ambisonic, array]
+  host: MOST Wiedzy (Gdańsk University of Technology)
+  size: 41 GB (one zip)
+  file_formats: WAV (raw 84-channel and 5th-order Ambisonic 36-channel), with the original spcmic recordings
+  institution: Gdańsk University of Technology, Department of Multimedia Systems
+  country: Poland
+  evidence_urls: [https://api.datacite.org/dois/10.34808/3382-jv10, https://api.datacite.org/dois/10.34808/33yg-pa52]
+  confidence: medium
+  caveats:
+  - Two record pages with two DOIs each (versions 1.0 and 1.1); this entry follows version 1.1.

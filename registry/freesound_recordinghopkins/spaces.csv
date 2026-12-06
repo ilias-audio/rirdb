@@ -1,0 +1,7 @@
+space,label,space_type,ir_kind,volume_m3,dims_m,same_as,licence,redistribute,licence_source,note,licence_note
+bx-spring,"BX spring reverb (recordinghopkins), takes 01-05",device,spring,,,,,,,"vintage analog spring reverb (the pack description); what changes between takes is not stated",
+concrete-tunnel,"Long underground concrete tunnel",tunnel_underpass,room,,,,,,,"7 positions: 01-05, 06-right, 07-left",
+large-bright-plate,"Large plate reverb, bright (recordinghopkins), takes 01-05",device,plate,,,,,,,"vintage analog plate (the pack description); bright and dark may be two damping settings of one plate",
+large-dark-plate,"Large plate reverb, dark (recordinghopkins), takes 01-05",device,plate,,,,,,,"vintage analog plate (the pack description); bright and dark may be two damping settings of one plate",
+small-plate,"Small plate reverb (recordinghopkins), takes 01-05",device,plate,,,,,,,"vintage analog plate (the pack description)",
+studio-b,"Studio B, Middle Tennessee State University",studio_booth,room,,,,,,,"4 microphone positions: left, near, right, far",

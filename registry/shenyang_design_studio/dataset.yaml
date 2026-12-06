@@ -1,0 +1,37 @@
+# Dataset file (docs/decisions/data-model.md, section 7). Fields and allowed values: src/rirdb/registry.py.
+id: shenyang_design_studio
+name: Shenyang open-plan design studio IRs
+year: 2025
+type: measured
+status: active   # added from the scan of 2 Dec 2026 (reports/onboarding/scan-decisions.tsv); checked on 2 Dec 2026 (reports/onboarding/plausibility_new_2026-12-02.json)
+access: open
+wave: 3   # onboarded by scripts/onboard
+source: {kind: mendeley, records: ["d4jyh6vkrz@1"]}
+adapter: {name: wav_tree, params: {glob: 'P*/*.wav', pattern: '^P(?P<src>\d+)/(?P<rcv>\d+)\.wav$', room_from: dataset, room_default: design_studio}}   # P<n> folders: one per source; STI measurement/ (stereo, 11 s) left out
+content: IRs measured (B&K Dirac) from 16 source positions to 55 receiver points in an open-plan design studio at Shenyang
+  Jianzhu University, with measured T30 and C80, ODEON-fitted values and ISO 3382-3 attenuation results.
+expected:
+  n_rooms: 1
+room_info:
+  where: "Mendeley record description; 'Field measurement and Odeon genetic algorithm calibration data/Measured data and Odeon genetic algorithm fitting data.xlsx' (measured T30 and C80 per source and receiver, ODEON-fitted values, STI with distances); no plan or room size"
+  positions: partial
+  reference_acoustics: 'yes'
+  images: partial
+license:
+  spdx: CC-BY-4.0
+homepage: https://data.mendeley.com/datasets/d4jyh6vkrz
+doi: 10.17632/d4jyh6vkrz.1
+web_check:
+  checked: '2026-12-02'
+  found_as: Dataset for "Evidence-based acoustic retrofit of open-plan design studios"
+  availability: open
+  families: [mono]
+  host: Mendeley Data
+  size: 105 MB
+  file_formats: 121 WAV files in folders, Excel tables
+  institution: Shenyang Jianzhu University
+  country: China
+  evidence_urls: [https://data.mendeley.com/public-api/datasets/d4jyh6vkrz, https://api.datacite.org/dois/10.17632/d4jyh6vkrz]
+  confidence: medium
+  caveats:
+  - The record states 16 sources and 55 receivers but holds 121 WAV files.

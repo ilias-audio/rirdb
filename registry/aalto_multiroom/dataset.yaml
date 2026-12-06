@@ -28,6 +28,7 @@ homepage: https://zenodo.org/records/13341566
 paper: {title: "A Multi-Room Transition Dataset for Blind Estimation of Energy Decay (IWAENC 2024)", url: "https://research.aalto.fi/en/publications/a-multi-room-transition-dataset-for-blind-estimation-of-energy-de"}
 doi: 10.5281/zenodo.13341566
 status: active
+notes: "The C grades and the 276 IRs without a decay time are positions where the loudspeaker is in another room (40-55 dB peak-to-noise); the decay times that pass vary smoothly along each path, and KEMAR and Zoom agree within 7 %."
 web_check:
   checked: '2026-10-14'
   institution: International Audio Laboratories Erlangen and Aalto University

@@ -29,7 +29,7 @@ homepage: https://sites.google.com/view/soundcam
 doi: 10.25740/xq364hd5023
 paper: {title: "SoundCam: A Dataset for Tasks in Tracking and Identifying Humans from Real Room Acoustics", url: "https://nips.cc/virtual/2023/poster/73471"}
 status: active
-notes: "Preprocessed archives total 413 GB (RIRs bundled with music recordings); Stanford serves ~2 MB/s. Only ConferenceRoom_preprocessed (51.7 GB) is fetched; LivingRoom (104 GB), TreatedRoom (211 GB) and TreatedRoomPanels (46 GB) are deferred until permanent storage."
+notes: "Preprocessed archives total 413 GB (RIRs bundled with music recordings); Stanford serves ~2 MB/s. Only ConferenceRoom_preprocessed (51.7 GB) is fetched; LivingRoom (104 GB), TreatedRoom (211 GB) and TreatedRoomPanels (46 GB) are deferred until permanent storage. Above 1 kHz the empty-room IRs decay about 0.08 s longer than those with a person in the room (T30 at 1 kHz: 0.56 against 0.47 s; the same at 500 Hz). That is more than one person's absorption explains, and the paper does not say whether the empty set was recorded in another session."
 web_check:
   checked: '2026-10-14'
   institution: Stanford University

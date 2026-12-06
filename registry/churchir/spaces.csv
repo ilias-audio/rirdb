@@ -1,2 +1,2 @@
 space,label,space_type,ir_kind,volume_m3,dims_m,same_as,licence,redistribute,licence_source,note,licence_note
-church-santi-marcellino-e-pietro-cremona,"Church of Santi Marcellino e Pietro, Cremona",worship,,,,,,,,,
+church-santi-marcellino-e-pietro-cremona,"Church of Santi Marcellino e Pietro, Cremona",worship,,18000,"49 x 16 x 23 (nave length, width, vault height)",,,,,"Parrinelli et al. 2025, Acoustics 7(3):42, same measurement, empty nave: averages over all positions T30 4.14 s, T20 3.97 s, EDT 3.76 s, C80 -4.6 dB; RIRDB rt_mid 4.0 s.",

@@ -1,0 +1,5 @@
+space,label,space_type,ir_kind,volume_m3,dims_m,same_as,licence,redistribute,licence_source,note,licence_note
+highrt,"Room with a long reverberation time, ISVR, University of Southampton (room 3)",laboratory,room,,,,,,,"called HighRT in the folder name; fewer board distances than the other rooms",
+lac,"Large anechoic chamber, ISVR, University of Southampton",anechoic,anechoic,,,,,,,,
+lowrt,"Room with a short reverberation time, ISVR, University of Southampton (room 2)",laboratory,room,,,,,,,"called LowRT in the folder name",
+revch,"Reverberation chamber, ISVR, University of Southampton",laboratory,room,,,,,,,,
