@@ -4760,8 +4760,8 @@ packages:
   timestamp: 1775991661559
 - pypi: ./
   name: rirdb
-  version: 0.9.0.dev0
-  sha256: fdeecbee8898af180ea51847c4b52287e523ea0c5f82443ba9b12aed7f4e77db
+  version: 0.9.11
+  sha256: d18307cf33bc6cf932388b821e9fc235d1b9c691fb8fe076a747729030cae7d0
   requires_dist:
   - h5py>=3.10
   - numpy>=1.26
