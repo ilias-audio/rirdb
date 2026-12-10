@@ -97,9 +97,8 @@ def download(url: str, dest: Path, attempts: int = 3) -> Path:
             break
         except OSError as e:                       # urllib's errors, timeouts and cut connections are OSErrors
             if getattr(e, "code", None) in (401, 403):        # asking again does not help
-                raise FetchError(f"{url} refused rirdb (HTTP {e.code}): its host may serve it only to a browser. "
-                                 "Download it in a browser, then run again with --from <the folder that holds "
-                                 "it>.") from e
+                raise FetchError(f"{url} refused rirdb (HTTP {e.code}): the site may need a browser. Download "
+                                 "it in a browser, then run the command again with --from <folder>.") from e
             if attempt == attempts:
                 raise FetchError(f"could not download {url}: {e}. Run the command again to resume.") from e
             say(f"  {e}; trying again ({attempt} of {attempts - 1})")
@@ -335,8 +334,8 @@ def fetch_dataset(dataset: str, needed: list[str] | None = None, from_dir: Path 
             if from_dir is not None and (not scripted(source["url"]) or holds(from_dir, source, group)):
                 archives = take_from(from_dir, dataset, source, group, downloads, root)
             elif not scripted(source["url"]):
-                raise FetchError(f"{dataset}: rirdb cannot download {name}. Fetch the dataset's files from its "
-                                 f"homepage (`rirdb info {dataset}`), then run again with --from <folder>.")
+                raise FetchError(f"{dataset}: rirdb can't download {name}. Download the files yourself "
+                                 f"(`rirdb info {dataset}` says where), then run the command again with --from <folder>.")
             else:
                 if not told and name in set(plain["download"]):
                     sizes = plain["size_bytes"]

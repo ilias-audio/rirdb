@@ -344,20 +344,46 @@ class Selection:
         return Sizes(int(p["size_bytes"].fillna(0).sum()), len(p), int(p["size_bytes"].isna().sum()),
                      int(wav_bytes(self.table, self.query.format, self.query.fs).sum()))
 
-    def download(self, out: str | Path, from_dir: str | Path | None = None, keep_archives: bool = False) -> Path:
-        """Fetch, verify, and write the output folder (deliver.py)."""
-        from rirdb.deliver import write_selection
+    def without_by_hand(self) -> tuple[Selection, list[str], int]:
+        """What `get` writes without --from: the selection less the IRs of the datasets rirdb cannot download.
+        Returns it, those datasets, and how many IRs were left out."""
+        hand = self.by_hand()
+        out = self.table["dataset"].isin(hand)
+        return Selection(self.query, self.table[~out].reset_index(drop=True)), hand, int(out.sum())
 
-        return write_selection(self, Path(out), Path(from_dir) if from_dir else None, keep_archives)
+    def download(self, out: str | Path, from_dir: str | Path | None = None, keep_archives: bool = False) -> Path:
+        """Fetch, verify, and write the output folder (deliver.py). Without `from_dir`, as `rirdb get`: the IRs
+        of a dataset rirdb cannot download are left out, and said so."""
+        from rirdb.deliver import write_selection
+        from rirdb.fetch import say
+
+        sel = self
+        if from_dir is None:
+            kept, hand, n = self.without_by_hand()
+            if hand and not kept.table.empty:
+                say(left_out_note(hand, n))
+                sel = kept
+        return write_selection(sel, Path(out), Path(from_dir) if from_dir else None, keep_archives)
 
 
 def by_hand_note(datasets: list[str]) -> str:
-    """What to do about the datasets of a selection that rirdb cannot download (Selection.by_hand)."""
-    one = len(datasets) == 1
-    return (f"rirdb cannot download {', '.join(datasets)}: {'its host serves' if one else 'their hosts serve'} the "
-            f"files only to a browser, or after a registration. Download {'it' if one else 'them'} by hand and add "
-            f"--from <the folder that holds {'it' if one else 'them'}>, or leave {'it' if one else 'them'} out: "
-            + " ".join(f"--exclude-dataset {d}" for d in datasets))
+    """The error when only such datasets are selected, or a selection.lock holds one: what to do."""
+    where = f"`rirdb info {datasets[0]}`" if len(datasets) == 1 else "`rirdb info` on each"
+    return (f"can't download {names_of(datasets)} (a browser or a login is needed). Download the files "
+            f"yourself ({where} says where), then run the command again with --from <folder>.")
+
+
+def left_out_note(datasets: list[str], n_irs: int) -> str:
+    """What `get` says when it leaves out the IRs of the datasets rirdb cannot download."""
+    return (f"Left out {plural(n_irs, 'IR')} of {names_of(datasets)}: rirdb can't download them (a browser or a "
+            "login is needed). To include them, download the files yourself and add --from <folder>.")
+
+
+def names_of(datasets: list[str]) -> str:
+    """'a', 'a and b', 'a, b and c', or '5 datasets (a, b, c, ...)'."""
+    if len(datasets) > 3:
+        return f"{len(datasets)} datasets ({', '.join(datasets[:3])}, ...)"
+    return " and ".join([", ".join(datasets[:-1]), datasets[-1]] if len(datasets) > 1 else datasets)
 
 
 def defect_lines(t: pd.DataFrame) -> list[str]:

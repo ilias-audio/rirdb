@@ -119,17 +119,18 @@ def notes(t: pd.DataFrame, full: bool, hand: list[str] = ()) -> list[tuple[str, 
     the table holds a sample of (a cap), the IRs with a known defect, the exact copies. A selection from one
     dataset, or --full, is told everything in full; for several datasets, each paragraph names the largest few."""
     from rirdb import client
-    from rirdb.select import by_hand_note, cap_of, defect_lines, plural
+    from rirdb.select import cap_of, defect_lines, plural
 
     whole = full or t["dataset"].nunique() == 1
     out = []
-    if hand and (full or len(hand) <= 3):
-        out.append(("[yellow]By hand[/yellow]", by_hand_note(hand)))
-    elif hand:
-        out.append(("[yellow]By hand[/yellow]", f"rirdb cannot download {len(hand)} of these datasets: "
-                    f"{largest(hand)}. Their hosts serve the files only to a browser, or after a registration: "
-                    "download them by hand and add --from <the folder that holds them>, or leave them out with "
-                    "--exclude-dataset (--full writes the options to copy)."))
+    if hand:
+        names = ", ".join(hand) if full else largest(hand)
+        n = int(t["dataset"].isin(hand).sum())
+        then = ("Download the files yourself, then add --from <folder> to `rirdb get`." if n == len(t) else
+                f"So `rirdb get` leaves out {plural(n, 'IR')}. To include them, download the files yourself and add "
+                "--from <folder>.")
+        out.append(("[yellow]By hand[/yellow]", f"rirdb can't download {names} (a browser or a login is needed). "
+                                                + then))
     datasets = client.table("datasets").set_index("dataset")
     here = datasets.loc[sorted(t["dataset"].unique())]
     capped = here[here["cap"].notna()].sort_values("n_irs_found", ascending=False)
@@ -244,9 +245,9 @@ def info(dataset: str = typer.Argument(..., help="A dataset id, e.g. sriracha (`
     if urls.map(scripted).all():
         facts.append(("Get it", f"rirdb get --dataset {dataset}   (every file as published)"))
     else:
-        facts.append(("Get it", f"rirdb cannot download it. Fetch the files from "
-                                f"{links[0] if links else 'the authors'}, then `rirdb get --dataset {dataset} "
-                                "--from <folder>` checks every file."))
+        facts.append(("Get it", f"rirdb can't download it (a browser or a login is needed). Download the files "
+                                f"yourself from {links[0] if links else 'the authors'}, then `rirdb get --dataset "
+                                f"{dataset} --from <folder>` checks every file."))
     console.print(fact_table(facts))
 
 
@@ -280,8 +281,8 @@ def get(use: str = USE, format: str = FORMAT, origin: str = ORIGIN, grade: str =
 
     from rirdb.deliver import check_by_hand, write_published, write_selection
     from rirdb.fetch import FetchError, scripted
-    from rirdb.select import (Query, cap_of, dataset_download_bytes, download_text, from_lock, human, parse_size,
-                              plural, size_text, select, use_tables_of)
+    from rirdb.select import (Query, by_hand_note, cap_of, dataset_download_bytes, download_text, from_lock, human,
+                              left_out_note, parse_size, plural, size_text, select, use_tables_of)
 
     recorded = json.loads(lock.read_text()) if lock else {}
     if lock:
@@ -299,9 +300,7 @@ def get(use: str = USE, format: str = FORMAT, origin: str = ORIGIN, grade: str =
         Query(dataset=dataset).check(client.table("datasets"))
         urls = client.table("downloads").query("dataset == @dataset[0]")["url"]
         if from_dir is None and not urls.map(scripted).all():          # before asking about the size
-            raise FetchError(f"rirdb cannot download {dataset[0]}: its host serves the files only to a browser, or "
-                             f"after a registration. Download them by hand (`rirdb info {dataset[0]}` says where), "
-                             "then run again with --from <the folder that holds them>.")
+            raise FetchError(by_hand_note(dataset))
         size, unknown = dataset_download_bytes(dataset[0])
         console.print(f"[bold]{dataset[0]}[/bold]: every file as published, {size_text(size, unknown)} to download.")
         facts = []
@@ -316,6 +315,11 @@ def get(use: str = USE, format: str = FORMAT, origin: str = ORIGIN, grade: str =
         sel = from_lock(lock) if lock else select(use, format, origin, grade, dataset, exclude_dataset,
                                                   include_unknown, fs, n, balance, seed, space_type, t30, provides, kind,
                                                   per_space, max_archive, year=year)
+        left_out = None
+        if not lock and from_dir is None:          # a lock gets exactly its IRs: it asks for --from instead
+            kept, hand, n_out = sel.without_by_hand()
+            if hand and not kept.table.empty:
+                sel, left_out = kept, left_out_note(hand, n_out)
         s = sel.sizes()
         size = s.download_bytes
         console.print(f"[bold]{plural(len(sel.table), 'IR')}[/bold] from "
@@ -324,7 +328,8 @@ def get(use: str = USE, format: str = FORMAT, origin: str = ORIGIN, grade: str =
         if sel.table.empty:
             return
         check_by_hand(sel, from_dir)                        # before any download, and before asking
-        facts = notes(sel.table, full=False)
+        facts = ([("[yellow]Left out[/yellow]", left_out.removeprefix("Left out "))] if left_out else []
+                 ) + notes(sel.table, full=False)
     if facts:
         console.print(fact_table(facts))
     if max_download and size > parse_size(max_download):

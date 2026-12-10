@@ -241,7 +241,7 @@ def test_a_host_that_refuses_rirdb_is_asked_once_and_the_user_told_what_to_do(to
     before = site.hits.get("/toy.zip", 0)
     site.refuse = 403
     try:
-        with pytest.raises(FetchError, match="only to a browser.*--from"):
+        with pytest.raises(FetchError, match="may need a browser.*--from"):
             download(url + "toy.zip", tmp_path / "toy.zip")
     finally:
         site.refuse = None

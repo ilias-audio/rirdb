@@ -193,13 +193,34 @@ def test_a_selection_names_the_datasets_rirdb_cannot_download(monkeypatch):
     rows = pd.DataFrame({"dataset": ["hand", "gh"], "download": ["h.zip", "gh-abc.tar.gz"], "file": ["h.wav", "a.wav"]})
     sel = s.Selection(s.Query(), rows)
     assert sel.by_hand() == ["hand"]
-    assert s.by_hand_note(["hand"]).endswith("leave it out: --exclude-dataset hand")
+    assert s.by_hand_note(["hand"]).startswith("can't download hand (a browser or a login is needed).")
+    assert s.names_of(["a", "b", "c"]) == "a, b and c" and s.names_of(list("abcd")) == "4 datasets (a, b, c, ...)"
     from rirdb.deliver import check_by_hand
     from rirdb.fetch import FetchError
 
-    with pytest.raises(FetchError, match="rirdb cannot download hand"):
+    with pytest.raises(FetchError, match="can't download hand"):
         check_by_hand(sel, None)
     check_by_hand(sel, Path("folder"))                                          # --from: no complaint
+
+
+def test_get_leaves_out_the_datasets_rirdb_cannot_download_unless_from(monkeypatch, capsys):
+    s = fake_release(monkeypatch)
+    rows = pd.DataFrame({"dataset": ["hand", "hand", "gh"], "download": ["h.zip", "h.zip", "gh-abc.tar.gz"],
+                         "file": ["h1.wav", "h2.wav", "a.wav"]})
+    sel = s.Selection(s.Query(), rows)
+    kept, hand, n = sel.without_by_hand()
+    assert kept.table["dataset"].tolist() == ["gh"] and hand == ["hand"] and n == 2
+    assert s.left_out_note(hand, n).startswith("Left out 2 IRs of hand: rirdb can't download them")
+    written = []
+    import rirdb.deliver
+    monkeypatch.setattr(rirdb.deliver, "write_selection", lambda sel, out, *a: written.append(sel.table) or out)
+    sel.download("out")                                                         # as get: the rest is written
+    assert written[-1]["dataset"].tolist() == ["gh"] and "Left out 2 IRs of hand" in capsys.readouterr().err
+    sel.download("out", from_dir="folder")                                      # --from: all of it
+    assert written[-1]["dataset"].tolist() == ["hand", "hand", "gh"]
+    only = s.Selection(s.Query(), rows.iloc[:2])
+    only.download("out")                                    # nothing else left: write_selection asks for --from
+    assert written[-1]["dataset"].tolist() == ["hand", "hand"]
 
 
 def test_search_sums_up_many_caps_and_defects_in_a_line_each(monkeypatch):

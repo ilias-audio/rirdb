@@ -775,15 +775,18 @@
     $("#cmd-get").textContent = "rirdb get" + line(c.o) + " --out rirdb-out";
     $("#cmd-py").textContent = python(c.o);
     $("#cmdsum").innerHTML = summary(st, t);
-    // the datasets of the selection that rirdb cannot download (as `rirdb search` notes and `rirdb get` stops)
-    const hand = [];
-    sel.sp.forEach(function (x) { if (x && D.datasets[x.s.d].by_hand && !hand.includes(x.s.d)) hand.push(x.s.d); });
+    // the datasets of the selection that rirdb cannot download: `rirdb get` leaves their IRs out, as search says
+    const hand = [], all = [];
+    sel.sp.forEach(function (x) {
+      if (x && !all.includes(x.s.d)) all.push(x.s.d);
+      if (x && D.datasets[x.s.d].by_hand && !hand.includes(x.s.d)) hand.push(x.s.d);
+    });
     if (hand.length && !none) {
       const names = hand.map(function (d) { return D.datasets[d].name; }).sort().join(", ");
-      c.notes.push("rirdb cannot download " + (hand.length === 1 ? "one of these datasets, " : hand.length + " of these datasets: ")
-        + names + ". " + (hand.length === 1 ? "Its host serves" : "Their hosts serve") + " the files only to a browser, or after "
-        + "a registration: download " + (hand.length === 1 ? "it" : "them") + " by hand and add --from <folder> to rirdb get, "
-        + "or leave " + (hand.length === 1 ? "it" : "them") + " out on " + (hand.length === 1 ? "its card." : "their cards."));
+      c.notes.push("rirdb can't download " + names + " (a browser or a login is needed). " + (hand.length === all.length
+        ? "Download the files yourself, then add --from <folder> to rirdb get."
+        : "So rirdb get leaves out " + (hand.length === 1 ? "its" : "their") + " IRs. To include them, download the files "
+          + "yourself and add --from <folder>."));
     }
     const note = $("#cmdnote");
     note.hidden = !c.notes.length;

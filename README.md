@@ -60,9 +60,9 @@ sel.download("irs/")
 ```
 
 The tables (about 500 MB, downloaded once, by the first search) and the datasets' files are kept in
-`~/.cache/rirdb` (or `$RIRDB_CACHE`). Every dataset is downloaded from its authors' site; a dataset behind a
-registration is taken from a folder you filled (`--from`). Every file is checked against its sha256, and every IR
-against the hash of its decoded samples.
+`~/.cache/rirdb` (or `$RIRDB_CACHE`). Every dataset is downloaded from its authors' site. A few need a browser or a
+login: `get` leaves them out and says so, or takes them from a folder you filled (`--from`). Every file is checked
+against its sha256, and every IR against the hash of its decoded samples.
 
 **Grades** S, A, B, C and D describe the decay of each IR: S and A need a valid T30 in every octave from
 125 Hz to 4 kHz, and a defect (clipping, dropouts, a sweep left in the response, ...) lowers the grade. An IR

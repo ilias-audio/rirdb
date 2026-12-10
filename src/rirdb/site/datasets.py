@@ -405,9 +405,9 @@ def dataset_page(d: pd.Series, c: dict, irs: pd.DataFrame, spaces: pd.DataFrame,
     # the side panel
     licence = (f'<div><h4>Licence</h4><p><b>{e(words.licence_short(d["licence"]))}</b></p>'
                f'<p class="quiet small">{e(words.licence_name(d["licence"]))}</p>{use_marks(c["uses"])}</div>')
-    by_hand = (f'<p class="small">Its host serves the files only to a browser, or after a registration: download them '
-               f'from <a href="{e(d["homepage"])}">{e(d["host"] or "its homepage")}</a> first, then give rirdb the folder '
-               f'that holds them.</p>') if c.get("by_hand") else ""
+    by_hand = (f'<p class="small">rirdb can\'t download it (a browser or a login is needed). Download the files '
+               f'yourself from <a href="{e(d["homepage"])}">{e(d["host"] or "its homepage")}</a>, then give rirdb their '
+               f'folder with --from.</p>') if c.get("by_hand") else ""
     get = (f'<div><h4>Get it</h4>{by_hand}{copybox(f"rirdb get --dataset {i}" + (" --from <folder>" if by_hand else ""))}'
            f'<p class="quiet small">{e(c["size"])}, every file as '
            f'published, checked against its checksum.</p><p class="small"><a href="../datasets.html?dataset={e(i)}&amp;tab=get">Choose IRs from it</a>: '
