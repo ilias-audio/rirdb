@@ -147,12 +147,18 @@ SPLIT_PIECES = [
 def split_part_of(download: str, archive: str) -> bool:
     """The parts fetched and counted with an archive: x.z01, x.z02, ... of the split zip x.zip (TAU-SRIR), and the
     later pieces of an archive cut into pieces (SPLIT_PIECES), e.g. x.tar.part.ab.gz of x.tar.part.aa.gz (MB-RIRs)."""
+    return archive_of(download) == archive
+
+
+def archive_of(download: str) -> str | None:
+    """The archive a download is a part of (split_part_of), or None: x.zip for x.z01, x.tar.part.aa.gz for
+    x.tar.part.ab.gz. One look at the name, so a dataset of 2,613 files costs 2,613 looks, not 2,613 squared."""
     for rx, first, _ in SPLIT_PIECES:
-        a = rx.fullmatch(archive)
-        if a:
-            d = rx.fullmatch(download)
-            return bool(a.group(2) == first and d and d.group(1) == a.group(1) and d.group(2) != first)
-    return bool(re.fullmatch(re.escape(archive.removesuffix(".zip")) + r"\.z\d\d", download))
+        m = rx.fullmatch(download)
+        if m:
+            return None if m.group(2) == first else download[:m.start(2)] + first + download[m.end(2):]
+    m = re.fullmatch(r"(.+)\.z\d\d", download)
+    return m.group(1) + ".zip" if m else None
 
 
 class Pieces(io.RawIOBase):
@@ -226,7 +232,7 @@ def unpack(archive: Path, into: Path, members: list[str] | None = None) -> None:
     split = any(archive.parent.glob(archive.name[:-4] + ".z[0-9][0-9]")) if name.endswith(".zip") else False
     if name.endswith(".zip") and not split:
         try:
-            with zipfile.ZipFile(archive) as z:
+            with open_zip(archive) as z:
                 z.extractall(into, members=members if members and set(members) <= set(z.namelist()) else None)
             return
         except (zipfile.BadZipFile, OSError) as e:
@@ -236,6 +242,17 @@ def unpack(archive: Path, into: Path, members: list[str] | None = None) -> None:
         return
     with tarfile.open(archive, "r|*") as t:
         write_tar(t, into, members, archive.name)
+
+
+def open_zip(archive: Path) -> zipfile.ZipFile:
+    """A zip, with its file names read as unzip and 7-Zip read them, so as the release lists them. A zip that does
+    not mark its names as UTF-8 (one made by macOS's Archive Utility) still writes them in UTF-8, and Python would read
+    them in the old DOS code page: Sonic Palimpsest's "ST540—Binaural" became "ST540ΓÇöBinaural". Names that are not
+    valid UTF-8 are DOS names, and are read as such."""
+    try:
+        return zipfile.ZipFile(archive, metadata_encoding="utf-8")
+    except UnicodeDecodeError:
+        return zipfile.ZipFile(archive)
 
 
 def unpack_with_system_tools(archive: Path, into: Path) -> None:
@@ -308,7 +325,12 @@ def fetch_dataset(dataset: str, needed: list[str] | None = None, from_dir: Path 
         if len(no_source):
             say(f"{dataset}: {len(no_source)} files are in no download (added by hand), and are left out: "
                 f"{no_source['file'].head(3).tolist()}")
-        for name, group in missing[missing["download"] != ""].groupby("download", sort=False):
+        todo = missing[missing["download"] != ""]
+        # files published one by one (rir_bench_hard has 2,613): one line for them all, not one per file
+        plain = downloads[downloads["download"].isin(todo["download"]) & (downloads["extract_to"] == "")
+                          & (downloads["download"] != "@mirror")]
+        told = len(plain) < 2
+        for name, group in todo.groupby("download", sort=False):
             source = downloads[downloads["download"] == name].iloc[0]
             if from_dir is not None and (not scripted(source["url"]) or holds(from_dir, source, group)):
                 archives = take_from(from_dir, dataset, source, group, downloads, root)
@@ -316,8 +338,16 @@ def fetch_dataset(dataset: str, needed: list[str] | None = None, from_dir: Path 
                 raise FetchError(f"{dataset}: rirdb cannot download {name}. Fetch the dataset's files from its "
                                  f"homepage (`rirdb info {dataset}`), then run again with --from <folder>.")
             else:
-                archives = fetch_download(dataset, source, group, downloads, root)
+                if not told and name in set(plain["download"]):
+                    sizes = plain["size_bytes"]
+                    say(f"{dataset}: downloading {len(plain):,} files"
+                        + (f" ({human(sizes.sum())})" if sizes.notna().all() else ""))
+                    told = True
+                archives = fetch_download(dataset, source, group, downloads, root, quiet=len(plain) > 1)
             for f, sha in zip(group["file"], group["sha256"]):
+                if not (root / f).is_file():
+                    raise FetchError(f"{dataset}: {f} is not in {name}, though the release lists it there: the "
+                                     "source may have changed since the release was made")
                 if not verified(root / f, sha):
                     (root / f).unlink(missing_ok=True)
                     raise FetchError(f"{dataset}: {f} does not match its sha256, so it was deleted.")
@@ -328,16 +358,18 @@ def fetch_dataset(dataset: str, needed: list[str] | None = None, from_dir: Path 
 
 
 def fetch_download(dataset: str, source: pd.Series, group: pd.DataFrame, downloads: pd.DataFrame,
-                   root: Path) -> list[Path]:
+                   root: Path, quiet: bool = False) -> list[Path]:
     """One download of the release, for the files of `group` (rows of files.<dataset>). Returns the archives
-    it unpacked, to delete once the files verify."""
+    it unpacked, to delete once the files verify. `quiet`: a file published as it is, one of many, is not told."""
     name, url = source["download"], source["url"]
     if name == "@mirror":                                       # a web folder (OpenAIR): file by file
+        say(f"{dataset}: downloading {len(group):,} files of its web folder")
         for f in group["file"]:
             download(url + urllib.parse.quote(f), root / f)
         return []
     if not source["extract_to"]:                                # a file, published as it is
-        say(f"{dataset}: downloading {name} ({size_of(source)})")
+        if not quiet:
+            say(f"{dataset}: downloading {name} ({size_of(source)})")
         download(url, root / name)
         check_download(root / name, source["algo"], source["checksum"])
         return []
@@ -375,9 +407,9 @@ def take_from(folder: Path, dataset: str, source: pd.Series, group: pd.DataFrame
         raise FetchError(f"{dataset}: neither the files of {source['download']} (e.g. {group['file'].iloc[0]}) nor "
                          f"{source['download']} itself are in {folder}")
     archives = cache_dir() / "downloads" / dataset
-    archives.mkdir(parents=True, exist_ok=True)
     for name in downloads["download"]:
         if (name == source["download"] or split_part_of(name, source["download"])) and (folder / name).is_file():
+            (archives / name).parent.mkdir(parents=True, exist_ok=True)     # a download in a folder: s3a's VML/
             shutil.copy2(folder / name, archives / name)
     return fetch_download(dataset, source, group, downloads, root)
 

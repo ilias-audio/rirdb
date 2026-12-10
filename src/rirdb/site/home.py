@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections import Counter
 
 from rirdb import client
-from rirdb.select import by_dataset, human, plural, select, size_text
+from rirdb.select import by_dataset, download_text, human, plural, select
 from rirdb.site import words
 from rirdb.site.guide import about_sections, guide_sections
 from rirdb.site.layout import e, page
@@ -32,7 +32,8 @@ def terminal() -> str:
     lines += [f'{e(d.ljust(width))}  {r["irs"]:>5,} IRs  {r["spaces"]:>2} spaces  {e(r["licence"])}' for d, r in rows.iterrows()]
     if len(t["dataset"].unique()) > len(rows):
         lines.append(f'<span class="faint">… and {t["dataset"].nunique() - len(rows)} more datasets</span>')
-    lines += ["", f'Download: {e(size_text(s.download_bytes, s.unknown_size))}. The IRs as WAV: {human(s.output_bytes)}.', "",
+    lines += ["", f'<b>Download</b>  {e(download_text(plan["size_bytes"]))}, each download taken whole',
+              f'<b>As WAV</b>    {human(s.output_bytes)}', "",
               '<span class="prompt">$</span> rirdb get --format binaural --grade A --balance space --n 200',
               '<span class="faint">200 IRs, every room equally likely, in one folder with irs.csv, LICENSES.md,</span>',
               '<span class="faint">references.bib and selection.lock</span>']

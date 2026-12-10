@@ -405,7 +405,11 @@ def dataset_page(d: pd.Series, c: dict, irs: pd.DataFrame, spaces: pd.DataFrame,
     # the side panel
     licence = (f'<div><h4>Licence</h4><p><b>{e(words.licence_short(d["licence"]))}</b></p>'
                f'<p class="quiet small">{e(words.licence_name(d["licence"]))}</p>{use_marks(c["uses"])}</div>')
-    get = (f'<div><h4>Get it</h4>{copybox(f"rirdb get --dataset {i}")}<p class="quiet small">{e(c["size"])}, every file as '
+    by_hand = (f'<p class="small">Its host serves the files only to a browser, or after a registration: download them '
+               f'from <a href="{e(d["homepage"])}">{e(d["host"] or "its homepage")}</a> first, then give rirdb the folder '
+               f'that holds them.</p>') if c.get("by_hand") else ""
+    get = (f'<div><h4>Get it</h4>{by_hand}{copybox(f"rirdb get --dataset {i}" + (" --from <folder>" if by_hand else ""))}'
+           f'<p class="quiet small">{e(c["size"])}, every file as '
            f'published, checked against its checksum.</p><p class="small"><a href="../datasets.html?dataset={e(i)}&amp;tab=get">Choose IRs from it</a>: '
            f'at most so many per room, one format, a random draw.</p></div>') if measured else \
           (f'<div><h4>Get it</h4><p class="small">From the authors: <a href="{e(d["homepage"])}">{e(d["host"] or "homepage")}</a>'

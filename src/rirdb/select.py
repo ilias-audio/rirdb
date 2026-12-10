@@ -22,7 +22,7 @@ import numpy as np
 import pandas as pd
 
 from rirdb import client
-from rirdb.fetch import human, split_part_of
+from rirdb.fetch import archive_of, human
 
 GRADES = ["S", "A", "B", "C", "D"]                   # best first; `grade="A"` means A or better
 USES = {"research": "use_research", "commercial": "use_commercial", "training": "use_training",
@@ -122,8 +122,8 @@ def matching(irs: pd.DataFrame, q: Query, datasets: pd.DataFrame | None = None) 
         keep &= irs["dataset"].isin(ds.loc[ok, "dataset"])
     if q.max_archive:                            # a download of unknown size (no file listed) is left out too
         keep &= download_bytes(irs) <= parse_size(q.max_archive)
-    if q.format == "mono":                     # last: "has a mono row" among the rows the other filters keep
-        has_mono = irs.loc[keep & irs["format"].eq("mono"), "space"].unique()
+    if q.format == "mono":                     # "has a mono row" in the whole table, as the website decides it
+        has_mono = irs.loc[irs["format"].eq("mono"), "space"].unique()
         keep &= irs["format"].eq("mono") | (irs["format"].eq("ambisonic") & ~irs["space"].isin(has_mono))
     elif q.format:
         keep &= irs["format"].eq(q.format)
@@ -182,20 +182,29 @@ def parse_size(text: str) -> float:
 
 
 def download_sizes() -> dict[tuple[str, str], float]:
-    """Each download of the release, whole: (dataset, download) -> bytes, NaN when the release does not know.
-    A split zip or tar counts with all its parts; a web folder (`@mirror`) counts all its files; the one download of a
-    dataset whose host gives no size (a GitHub tarball) counts the files it unpacks to."""
+    """Each download of the release, whole: (dataset, download) -> bytes, NaN when the release does not know. The
+    one size `search`, `info`, `--max-archive` and the website all use.
+    A split zip or tar is one download with all its parts (the parts have no entry of their own); a web folder
+    (`@mirror`) counts all its files; the one download of a dataset whose host gives no size (a GitHub tarball)
+    counts the files it unpacks to."""
     d = client.table("downloads").sort_values("source_rank").drop_duplicates(["dataset", "download"])
     out = {}
     for ds, g in d.groupby("dataset"):
         size = dict(zip(g["download"], g["size_bytes"].astype(float)))
+        with_parts = {}                               # an archive: its size and its parts' (split_part_of)
+        for p, s in size.items():
+            a = archive_of(p)
+            if a in size:
+                with_parts[a] = with_parts.get(a, 0.0) + s
         for z, s in size.items():
+            if archive_of(z) in size:                 # a part: counted with its archive
+                continue
             # a files table is read only here (each is a download); a dataset pinned but not measured yet has none
             if z == "@mirror" or (np.isnan(s) and len(size) == 1):
                 s = (float(client.table(f"files.{ds}")["size_bytes"].sum(min_count=1))
                      if client.has(f"files.{ds}.parquet") else np.nan)
             else:                                     # a split zip or tar counts with its parts
-                s += sum(v for p, v in size.items() if split_part_of(p, z))
+                s += with_parts.get(z, 0.0)
             out[(ds, z)] = s
     return out
 
@@ -286,21 +295,21 @@ def wav_bytes(rows: pd.DataFrame, fmt: str | None = None, fs: int | None = None)
 
 def download_plan(rows: pd.DataFrame) -> pd.DataFrame:
     """One row per download the IRs need: (dataset, download, url, size_bytes, n_irs). A download is taken
-    whole, except a web folder (`@mirror`), which is fetched file by file: its size is that of the files."""
+    whole (download_sizes: a split archive with its parts), except a web folder (`@mirror`), which is fetched file
+    by file: its size is that of the files the IRs need."""
     if rows.empty:
         return pd.DataFrame(columns=["dataset", "download", "url", "size_bytes", "n_irs"])
-    downloads = client.table("downloads")
-    need = rows.groupby(["dataset", "download"]).size().rename("n_irs").reset_index()
-    parts = [(d, p) for d, z in zip(need["dataset"], need["download"])                       # a split zip or tar
-             for p in downloads.loc[downloads["dataset"] == d, "download"] if split_part_of(p, z)]
-    need = pd.concat([need, pd.DataFrame(parts, columns=["dataset", "download"]).assign(n_irs=0)], ignore_index=True)
-    plan = need.merge(downloads, on=["dataset", "download"], how="left")
-    plan = plan.sort_values("source_rank").drop_duplicates(["dataset", "download"])
+    downloads = client.table("downloads").sort_values("source_rank").drop_duplicates(["dataset", "download"])
+    plan = rows.groupby(["dataset", "download"]).size().rename("n_irs").reset_index()
+    plan = plan.merge(downloads[["dataset", "download", "url"]], on=["dataset", "download"], how="left")
+    whole = download_sizes()
+    plan["size_bytes"] = [whole.get(k, np.nan) for k in zip(plan["dataset"], plan["download"])]
     for d in plan.loc[plan["download"] == "@mirror", "dataset"].unique():
         files = client.table(f"files.{d}").set_index("file")["size_bytes"]
-        used = rows.loc[rows["dataset"] == d, "file"].str.split("|").explode().unique()
-        plan.loc[(plan["dataset"] == d) & (plan["download"] == "@mirror"), "size_bytes"] = files.reindex(used).sum()
-    return plan[["dataset", "download", "url", "size_bytes", "n_irs"]].reset_index(drop=True)
+        used = rows.loc[(rows["dataset"] == d) & (rows["download"] == "@mirror"), "file"].str.split("|").explode()
+        web = (plan["dataset"] == d) & (plan["download"] == "@mirror")
+        plan.loc[web, "size_bytes"] = files.reindex(used.unique()).sum()
+    return plan[["dataset", "download", "url", "size_bytes", "n_irs"]]
 
 @dataclass
 class Sizes:
@@ -322,6 +331,14 @@ class Selection:
         """What to know before using these IRs: one line per known defect they have (irs.known_defect)."""
         return defect_lines(self.table)
 
+    def by_hand(self) -> list[str]:
+        """The datasets of the selection that rirdb cannot download (their hosts serve the files only to a browser,
+        or after a registration): `get` takes their files from a folder the user filled (`--from`)."""
+        from rirdb.fetch import scripted
+
+        p = self.plan()
+        return sorted(p.loc[~p["url"].fillna("").map(scripted), "dataset"].unique())
+
     def sizes(self) -> Sizes:
         p = self.plan()
         return Sizes(int(p["size_bytes"].fillna(0).sum()), len(p), int(p["size_bytes"].isna().sum()),
@@ -332,6 +349,15 @@ class Selection:
         from rirdb.deliver import write_selection
 
         return write_selection(self, Path(out), Path(from_dir) if from_dir else None, keep_archives)
+
+
+def by_hand_note(datasets: list[str]) -> str:
+    """What to do about the datasets of a selection that rirdb cannot download (Selection.by_hand)."""
+    one = len(datasets) == 1
+    return (f"rirdb cannot download {', '.join(datasets)}: {'its host serves' if one else 'their hosts serve'} the "
+            f"files only to a browser, or after a registration. Download {'it' if one else 'them'} by hand and add "
+            f"--from <the folder that holds {'it' if one else 'them'}>, or leave {'it' if one else 'them'} out: "
+            + " ".join(f"--exclude-dataset {d}" for d in datasets))
 
 
 def defect_lines(t: pd.DataFrame) -> list[str]:
@@ -400,10 +426,10 @@ class Cap:
     download: str                  # every file of the dataset, as published (size_text)
 
     def lines(self) -> list[str]:
+        kept = "the one with the smallest id" if self.cap == 1 else f"the {self.cap:,} with the smallest ids"
         return [
             f"{self.dataset} has a cap: {self.n_in_table:,} of the {self.n_found:,} IRs found are in the table, "
-            f"the {self.cap:,} with the smallest ids in each space, condition and layout (a fixed draw, the same "
-            "on every machine).",
+            f"{kept} in each space, condition and layout (a fixed draw, the same on every machine).",
             f"  In the table, as WAV: {human(self.table_wav_bytes)}. Every IR, as WAV: about "
             f"{human(self.all_wav_bytes)}. Every file as published: {self.download} to download.",
             f"  The rest: `rirdb get --dataset {self.dataset}` gives every file as published, with all_irs.csv, "
@@ -421,13 +447,11 @@ def cap_of(dataset: str) -> Cap | None:
                int(wav.mean() * d["n_irs_found"]), size_text(*dataset_download_bytes(dataset)))
 
 
-def dataset_download_bytes(dataset: str) -> tuple[int, int]:
-    """Every file of the dataset, as published: (bytes, downloads of unknown size). Downloads are taken whole;
-    a web folder counts its files."""
-    downloads = client.table("downloads").query("dataset == @dataset")
-    whole = downloads[downloads["download"] != "@mirror"]
-    mirror = client.table(f"files.{dataset}")["size_bytes"].sum() if (downloads["download"] == "@mirror").any() else 0
-    return int(whole["size_bytes"].fillna(0).sum() + mirror), int(whole["size_bytes"].isna().sum())
+def dataset_download_bytes(dataset: str, whole: dict | None = None) -> tuple[int, int]:
+    """Every file of the dataset, as published: (bytes, downloads of unknown size). Downloads are taken whole,
+    as download_sizes counts them (`whole`, if already read); a web folder counts its files."""
+    sizes = pd.Series([s for (d, _), s in (whole or download_sizes()).items() if d == dataset], dtype=float)
+    return int(sizes.fillna(0).sum()), int(sizes.isna().sum())
 
 
 def size_text(n_bytes: int, n_unknown: int = 0) -> str:
@@ -435,6 +459,17 @@ def size_text(n_bytes: int, n_unknown: int = 0) -> str:
     if n_unknown and not n_bytes:
         return "unknown"
     return human(n_bytes) + (f" and {plural(n_unknown, 'download')} of unknown size" if n_unknown else "")
+
+
+def download_text(sizes: pd.Series) -> str:
+    """The size of some downloads (NaN: unknown): '1.4 TB in 6,100 downloads (38 of unknown size)'."""
+    unknown = int(sizes.isna().sum())
+    if sizes.empty:
+        return "0 B"
+    if unknown == len(sizes):
+        return f"{plural(unknown, 'download')} of unknown size"
+    return (f"{human(sizes.sum())} in {plural(len(sizes), 'download')}"
+            + (f" ({unknown:,} of unknown size)" if unknown else ""))
 
 
 def plural(n: int, word: str) -> str:

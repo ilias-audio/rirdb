@@ -132,10 +132,13 @@
   }
   // One row of counts, under the filters read on each IR (as `rirdb search`). `limit`: the index of the largest
   // download allowed in D.archive_limits (-1: any); `big` counts the limits a row's download is above.
+  function formatOk(r, st) {                     // without a format, one layout per room
+    if (!st.format) return !!r[col.primary];
+    if (st.format === "mono") return r[col.format] === "mono" || !!r[col.mono_w];
+    return r[col.format] === st.format;
+  }
   function rowKept(r, st, bins, limit) {
-    if (!st.format) { if (!r[col.primary]) return false; }
-    else if (st.format === "mono") { if (r[col.format] !== "mono" && !r[col.mono_w]) return false; }
-    else if (r[col.format] !== st.format) return false;
+    if (!formatOk(r, st)) return false;
     if (st.grade) { const g = D.grades.indexOf(r[col.grade]); if (g < 0 || g > D.grades.indexOf(st.grade)) return false; }
     if (st.use && !r[col[st.use]]) return false;
     if (bins && !bins.has(r[col.t30])) return false;
@@ -168,28 +171,33 @@
   // (at most st.per of each room; an entry of a dataset of thousands of generated rooms stands for s.rooms rooms,
   // data.shown_space). With `full`, also per T30 bin: `raw` before the cap,
   // `bins` after it, and `kd`, the IRs with a known defect. `keep(d)`, when given, says which datasets count: the
-  // picks, or the datasets the command names. Also: the downloads the IRs come in.
+  // picks, or the datasets the command names. Also: the downloads the IRs come in (`dls`: download -> the bytes
+  // the IRs add to it if it is a web folder, fetched file by file; any other download is taken whole).
   function gather(st, keep, full) {
     const bins = st.t30.length ? binsOf(st.t30) : null;
     const limit = st.archive ? D.archive_limits.indexOf(st.archive) : -1;
-    const dls = new Set();
+    const dls = new Map();
     const sp = D.spaces.map(function (s) {
       const d = D.datasets[s.d];
       if (!datasetKept(d, st) || !spaceKept(s, st) || (keep && !keep(d)) || (!keep && !textOk(d, st))) return null;
-      return { s: s, raw: full ? new Float64Array(NB + 1) : null, n: 0, kd: 0 };
+      return { s: s, raw: full ? new Float64Array(NB + 1) : null, n: 0, kd: 0, all: 0 };
     });
     sp.forEach(function (x, i) {
       if (!x) return;
       bySpace[i].forEach(function (r) {
+        if (x.s.rooms > 1 && formatOk(r, st)) x.all += r[col.n];      // an entry of generated rooms, before the filters
         if (!rowKept(r, st, bins, limit)) return;
         const k = r[col.n], b = r[col.t30];
         x.n += k;
         if (col.kd !== undefined && r[col.kd]) x.kd += k;
         if (full) x.raw[b >= 0 ? b : NB] += k;
-        dls.add(r[col.dl]);
+        dls.set(r[col.dl], (dls.get(r[col.dl]) || 0) + r[col.wb]);
       });
       if (!x.n) { sp[i] = null; return; }
-      x.r = Math.min(x.n, x.s.rooms);        // the rooms it keeps: generated rooms hold about one IR each
+      // the rooms it keeps: an entry of generated rooms keeps its rooms in proportion to the IRs the filters keep
+      // (a filter on a room's reverberation time or grade keeps or drops most of a room's IRs together)
+      x.r = x.s.rooms > 1 && x.all ? Math.max(1, Math.min(x.n, Math.round(x.s.rooms * x.n / x.all)))
+                                   : Math.min(x.n, x.s.rooms);
       const cap = st.per ? st.per * x.r : Infinity;
       x.m = Math.min(x.n, cap);
       if (full) x.bins = x.m < x.n ? capBins(x.raw, x.n, x.m, x.r) : x.raw;
@@ -357,15 +365,20 @@
     while (b >= 1000 && i < units.length - 1) { b /= 1000; i++; }
     return (i ? b.toFixed(1) : String(b)) + " " + units[i];
   }
+  function sizeText(b, unknown) {               // as select.size_text: "2.1 GB and 3 of unknown size", or "unknown"
+    return unknown && !b ? "unknown" : human(b) + (unknown ? " and " + unknown + " of unknown size" : "");
+  }
   const sum = function (a) { let t = 0; for (const v of a) t += v; return t; };
   // What the command selects, in numbers: IRs, rooms, datasets, the downloads it needs. A draw's rooms and
   // datasets are those it takes IRs from, on average (expected).
   function totals(st, sel, ex) {
     const ds = new Map(), dw = new Map();
-    let rooms = 0, drawnRooms = 0;
+    let rooms = 0, drawnRooms = 0, rough = false, grouped = false;
     sel.sp.forEach(function (x, i) {
       if (!x) return;
       rooms += x.r;
+      rough = rough || (x.s.rooms > 1 && x.n < x.all);   // the filters cut an entry of generated rooms: estimated
+      grouped = grouped || x.s.rooms > 1;             // a per-room cap on it: estimated too
       drawnRooms += ex.hit[i];
       ds.set(x.s.d, (ds.get(x.s.d) || 0) + (st.n ? sum(ex.e[i]) : x.m));
       if (st.n) dw.set(x.s.d, (dw.get(x.s.d) || 0) + ex.w[i]);
@@ -375,28 +388,31 @@
     const irs = sel.sp.reduce(function (a, x) { return a + (x ? x.m : 0); }, 0);
     const pool = st.n ? ex.pool : irs;           // a T30 draw never takes an IR without a reverberation time
     const got = st.n ? Math.min(st.n, pool) : irs;
-    // the downloads: every one the IRs come in; a draw of n needs n of them at most, so it counts the n largest
+    // the downloads: every one the IRs come in, as `rirdb search` counts them (data.py): whole, or, in a web folder,
+    // the files the IRs need. A draw of n needs n of them at most, so it counts the n largest.
     const sizes = [];
-    let unknown = 0, mirror = false;
-    sel.dls.forEach(function (i) {
+    let unknown = 0;
+    sel.dls.forEach(function (wb, i) {
       const x = D.downloads[i];
-      if (x[0] === null) unknown++; else sizes.push(x[0]);
-      if (x[1]) mirror = true;
+      if (x[1]) sizes.push(wb); else if (x[0] === null) unknown++; else sizes.push(x[0]);
     });
     const ndl = st.n ? Math.min(st.n, sel.dls.size) : sel.dls.size;
     sizes.sort(function (a, b) { return b - a; });
     const bytes = sum(sizes.slice(0, st.n ? ndl : sizes.length));
     if (st.n) unknown = Math.min(unknown, ndl);
-    return { irs: irs, got: got, pool: pool, rooms: rooms, drawnRooms: Math.min(drawnRooms, got),
+    return { irs: irs, got: got, pool: pool, rooms: rooms, drawnRooms: Math.min(drawnRooms, got), rough: rough,
+             roughIrs: !st.n && !!st.per && grouped,
              ds: ds, nds: ds.size, datasets: datasets, bytes: bytes, unknown: unknown, ndl: ndl,
-             most: !!(st.n || st.per || mirror) };     // a draw, a cap or a web folder may need less than this
+             most: !!(st.n || st.per) };     // a draw or a per-room cap may need fewer downloads than the rooms hold
   }
   function summary(st, t) {
     if (!t.irs) return "No measured IR matches. Remove a filter, or a pick.";
-    const where = fmt(t.rooms) + (t.rooms === 1 ? " room" : " rooms") + " of " + t.nds + (t.nds === 1 ? " dataset" : " datasets");
-    return "<b>" + fmt(t.got) + "</b> IRs" + (t.got < t.pool ? ", drawn from " + fmt(t.pool) + " in " : " in ") + where
-      + ". Download: " + (t.most ? "at most " : "") + "<b>" + human(t.bytes) + "</b>"
-      + (t.unknown ? " and " + t.unknown + " of unknown size" : "") + " in " + (st.n ? "up to " : "") + fmt(t.ndl)
+    const where = (t.rough ? "about " : "") + fmt(t.rooms) + (t.rooms === 1 ? " room" : " rooms") + " of " + t.nds
+      + (t.nds === 1 ? " dataset" : " datasets");
+    return (t.roughIrs ? "about " : "") + "<b>" + fmt(t.got) + "</b> IRs"
+      + (t.got < t.pool ? ", drawn from " + fmt(t.pool) + " in " : " in ") + where
+      + ". Download: " + (t.most ? "at most " : "") + "<b>" + sizeText(t.bytes, t.unknown) + "</b>"
+      + " in " + (t.most ? "up to " : "") + fmt(t.ndl)
       + (t.ndl === 1 ? " download" : " downloads") + ", each taken whole; the command prints the exact size first.";
   }
 
@@ -588,13 +604,16 @@
   // What you get: the numbers, the charts and the rooms, for the selection `sel` (the command's).
   function getView(st, sel, t, ex) {
     const draw = !!st.n, about = draw ? "about " : "";
+    // generated rooms counted in groups (gather) give an estimate: of the rooms, and of the IRs a per-room cap keeps
+    const roughly = draw || t.rough ? "about " : "", roughIrs = t.roughIrs ? "about " : "";
     const nRooms = Math.round(draw ? t.drawnRooms : t.rooms), nSets = Math.round(draw ? t.datasets : t.nds);
     const tiles = [
-      [fmt(t.got), "IRs", draw ? "drawn from " + fmt(t.pool) : st.per ? "at most " + st.per + " of each room" : ""],
-      [about + fmt(nRooms), nRooms === 1 ? "room" : "rooms", draw ? "of " + fmt(t.rooms) : ""],
+      [roughIrs + fmt(t.got), "IRs", draw ? "drawn from " + fmt(t.pool) : st.per ? "at most " + st.per + " of each room" : ""],
+      [roughly + fmt(nRooms), nRooms === 1 ? "room" : "rooms", draw ? "of " + fmt(t.rooms) : ""],
       [about + fmt(nSets), nSets === 1 ? "dataset" : "datasets", draw ? "of " + fmt(t.nds) : ""],
-      [(t.most ? "≤ " : "") + human(t.bytes), "to download", (draw ? "up to " : "") + fmt(t.ndl) + (t.ndl === 1 ? " download" : " downloads")
-        + (t.unknown ? ", " + t.unknown + " of unknown size" : "")]];
+      [t.unknown && !t.bytes ? "unknown" : (t.most ? "≤ " : "") + human(t.bytes), "to download",
+        (t.most ? "up to " : "") + fmt(t.ndl) + (t.ndl === 1 ? " download" : " downloads")
+        + (t.unknown && t.bytes ? ", " + t.unknown + " of unknown size" : "")]];
     $("#stats").innerHTML = t.irs ? tiles.map(function (x) {
       return '<div class="stat"><b class="num">' + x[0] + "</b><span>" + x[1] + "</span>" + (x[2] ? '<span class="faint small">'
         + x[2] + "</span>" : "") + "</div>"; }).join("") : '<p class="note">No measured IR matches. Remove a filter, or a pick.</p>';
@@ -756,6 +775,16 @@
     $("#cmd-get").textContent = "rirdb get" + line(c.o) + " --out rirdb-out";
     $("#cmd-py").textContent = python(c.o);
     $("#cmdsum").innerHTML = summary(st, t);
+    // the datasets of the selection that rirdb cannot download (as `rirdb search` notes and `rirdb get` stops)
+    const hand = [];
+    sel.sp.forEach(function (x) { if (x && D.datasets[x.s.d].by_hand && !hand.includes(x.s.d)) hand.push(x.s.d); });
+    if (hand.length && !none) {
+      const names = hand.map(function (d) { return D.datasets[d].name; }).sort().join(", ");
+      c.notes.push("rirdb cannot download " + (hand.length === 1 ? "one of these datasets, " : hand.length + " of these datasets: ")
+        + names + ". " + (hand.length === 1 ? "Its host serves" : "Their hosts serve") + " the files only to a browser, or after "
+        + "a registration: download " + (hand.length === 1 ? "it" : "them") + " by hand and add --from <folder> to rirdb get, "
+        + "or leave " + (hand.length === 1 ? "it" : "them") + " out on " + (hand.length === 1 ? "its card." : "their cards."));
+    }
     const note = $("#cmdnote");
     note.hidden = !c.notes.length;
     note.textContent = c.notes.join(" ");

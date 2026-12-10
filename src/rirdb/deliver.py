@@ -125,12 +125,22 @@ def output_folder(out: Path):
     partial.rename(out)
 
 
+def check_by_hand(sel, from_dir: Path | None) -> None:
+    """Before anything is downloaded: a selection that holds a dataset rirdb cannot download needs --from."""
+    from rirdb.select import by_hand_note
+
+    hand = sel.by_hand()
+    if hand and from_dir is None:
+        raise FetchError(by_hand_note(hand))
+
+
 def write_selection(sel, out: Path, from_dir: Path | None = None, keep_archives: bool = False,
                     command: list[str] | None = None) -> Path:
     """Write the IRs of a Selection as WAV files, with irs.csv, LICENSES.md, references.bib, selection.lock.
     irs.csv describes the files written: their rate, channels and format."""
     from rirdb.adapters import get_adapter
 
+    check_by_hand(sel, from_dir)
     q = sel.query
     datasets = client.table("datasets").set_index("dataset")
     rows = sel.table.copy()

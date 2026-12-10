@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import re
+from pathlib import Path
+
 import pytest
 from typer.testing import CliRunner
 
@@ -47,13 +50,13 @@ def test_search_prints_the_split_and_the_size(user):
     out = CliRunner().invoke(app, ["search", "--format", "stereo"])
     assert out.exit_code == 0, out.output
     assert "1 IR in 1 space from 1 dataset" in out.output and "toy.zip" not in out.output
-    assert "Download:" in out.output and "measured" not in out.output and "simulated" in out.output
+    assert "each download taken whole" in out.output and "measured" not in out.output and "simulated" in out.output
 
 
 def test_info_names_the_licence_and_the_counts(user):
     out = CliRunner().invoke(app, ["info", "toy"])
     assert out.exit_code == 0, out.output
-    assert "Licence: CC0-1.0" in out.output and "7 in the table, 7 found in the files" in out.output
+    assert re.search(r"Licence +CC0-1.0\.", out.output) and "7 in the table, 7 found in the files" in out.output
     assert "rirdb get --dataset toy" in out.output
     assert CliRunner().invoke(app, ["info", "nope"]).exit_code != 0
 
@@ -63,6 +66,11 @@ def test_small_helpers():
     import pandas as pd
     assert licences_text(pd.Series(["A", "B", "A"])) == "A, B"
     assert licences_text(pd.Series(["A", "B", "C"])) == "3 licences, one per space"
+    from rirdb.cli import largest
+    from rirdb.select import download_text
+    assert largest(list("abcdef")) == "a, b, c, d, e, f" and largest(list("abcdefg")) == "a, b, c, d, e and 2 more"
+    assert download_text(pd.Series([1e9, np.nan, 2e9])) == "3.0 GB in 3 downloads (1 of unknown size)"
+    assert download_text(pd.Series([np.nan])) == "1 download of unknown size"
 
 
 def test_space_type_t30_and_provides_on_the_command_line(user):
@@ -130,7 +138,7 @@ def test_a_known_defect_is_kept_and_warned_about(user):
                                         "too short to trust."]
     assert select(dataset="toy", t30="1-").known_defects() == []          # the hall and stairs only
     out = CliRunner().invoke(app, ["search"])
-    assert "Warning toy: 2 IRs with a known defect" in out.output
+    assert "toy: 2 IRs with a known defect" in out.output
 
 
 def test_a_pinned_dataset_not_measured_yet_keeps_its_unknown_size(monkeypatch):
@@ -141,3 +149,73 @@ def test_a_pinned_dataset_not_measured_yet_keeps_its_unknown_size(monkeypatch):
     monkeypatch.setattr(s.client, "table", lambda name: downloads if name == "downloads" else pytest.fail(name))
     monkeypatch.setattr(s.client, "has", lambda name: False)
     assert np.isnan(s.download_sizes()[("gh", "gh-abc.tar.gz")])
+
+
+def fake_release(monkeypatch):
+    """Three datasets with the three kinds of download whose size is not one number in the downloads table: a split
+    zip (TAU-SRIR), a GitHub tarball whose host gives no size, and a web folder fetched file by file (OpenAIR); and a
+    fourth that only a browser can download."""
+    import rirdb.select as s
+
+    nan = np.nan
+    downloads = pd.DataFrame({
+        "dataset": ["tau", "tau", "tau", "gh", "web", "hand"],
+        "download": ["x.zip", "x.z01", "x.z02", "gh-abc.tar.gz", "@mirror", "h.zip"],
+        "url": ["https://z/x.zip", "https://z/x.z01", "https://z/x.z02", "https://g/abc", "https://w/", "manual:"],
+        "size_bytes": [100, 1000, 1000, nan, nan, 50], "source_rank": [0] * 6})
+    files = {"gh": pd.DataFrame({"file": ["a.wav", "b.wav"], "size_bytes": [30, 40], "download": ["gh-abc.tar.gz"] * 2}),
+             "web": pd.DataFrame({"file": ["r1.wav", "r2.wav", "r3.wav"], "size_bytes": [5, 6, 7], "download": ["@mirror"] * 3})}
+    tables = {"downloads": downloads, **{f"files.{d}": f for d, f in files.items()}}
+    monkeypatch.setattr(s.client, "table", lambda name: tables[name])
+    monkeypatch.setattr(s.client, "has", lambda name: name.removesuffix(".parquet") in tables)
+    return s
+
+
+def test_search_info_max_archive_and_the_website_count_a_download_the_same_way(monkeypatch):
+    """One function sizes every download (select.download_sizes): a split zip is one download with its parts, a
+    tarball of unknown size counts the files it unpacks to, and a web folder only the files the IRs need."""
+    s = fake_release(monkeypatch)
+    assert s.download_sizes() == {("tau", "x.zip"): 2100, ("gh", "gh-abc.tar.gz"): 70, ("web", "@mirror"): 18,
+                                  ("hand", "h.zip"): 50}
+    rows = pd.DataFrame({"dataset": ["tau", "tau", "gh", "web", "web"],
+                         "download": ["x.zip", "x.zip", "gh-abc.tar.gz", "@mirror", "@mirror"],
+                         "file": ["x/1.wav", "x/2.wav", "a.wav", "r1.wav", "r2.wav|r3.wav"]})
+    plan = s.download_plan(rows)
+    assert plan[["dataset", "download", "size_bytes", "n_irs"]].values.tolist() == [
+        ["gh", "gh-abc.tar.gz", 70, 1], ["tau", "x.zip", 2100, 2], ["web", "@mirror", 18, 2]]
+    assert s.download_plan(rows.iloc[[3]])["size_bytes"].tolist() == [5]        # one file of the web folder
+    assert s.dataset_download_bytes("tau") == (2100, 0) and s.dataset_download_bytes("gh") == (70, 0)
+    assert s.download_bytes(rows).tolist() == [2100, 2100, 70, 5, 13]           # what --max-archive compares
+
+
+def test_a_selection_names_the_datasets_rirdb_cannot_download(monkeypatch):
+    s = fake_release(monkeypatch)
+    rows = pd.DataFrame({"dataset": ["hand", "gh"], "download": ["h.zip", "gh-abc.tar.gz"], "file": ["h.wav", "a.wav"]})
+    sel = s.Selection(s.Query(), rows)
+    assert sel.by_hand() == ["hand"]
+    assert s.by_hand_note(["hand"]).endswith("leave it out: --exclude-dataset hand")
+    from rirdb.deliver import check_by_hand
+    from rirdb.fetch import FetchError
+
+    with pytest.raises(FetchError, match="rirdb cannot download hand"):
+        check_by_hand(sel, None)
+    check_by_hand(sel, Path("folder"))                                          # --from: no complaint
+
+
+def test_search_sums_up_many_caps_and_defects_in_a_line_each(monkeypatch):
+    """`search` names the five largest and counts the rest; --full, or a selection from one dataset, tells each in
+    full."""
+    from rirdb import cli, client
+
+    names = [f"d{k}" for k in range(8)]
+    datasets = pd.DataFrame({"dataset": names, "cap": [np.nan] + [500.0] * 7, "n_irs": [10.0] * 8,
+                             "n_irs_found": [100.0 * (k + 1) for k in range(8)]})
+    monkeypatch.setattr(client, "table", lambda name: datasets)
+    t = pd.DataFrame({"dataset": names, "known_defect": ["too short"] * 8, "duplicate_of": [""] * 7 + ["d0-1"]})
+    notes = dict(cli.notes(t, full=False))
+    assert notes["Sampled"].startswith("Only a fixed sample of 7 datasets is in the table")
+    assert "d7 10 of 800 IRs, d6 10 of 700 IRs" in notes["Sampled"] and "and 2 more" in notes["Sampled"]
+    assert notes["[yellow]Known defects[/yellow]"].startswith("8 IRs from 8 datasets have a known defect")
+    assert notes["Copies"] == "1 IR is an exact copy of another IR (column duplicate_of)."
+    one = dict(cli.notes(t.head(1), full=False))                                  # d0: no cap
+    assert one == {"[yellow]Known defect[/yellow]": "d0: 1 IR with a known defect, graded D. too short"}

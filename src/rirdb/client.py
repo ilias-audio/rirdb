@@ -69,9 +69,23 @@ def has(name: str) -> bool:
     return name in lock()["files"]
 
 
+_read: dict[tuple, pd.DataFrame] = {}      # the tables read in this process (not the per-dataset ones)
+
+
 def table(name: str) -> pd.DataFrame:
-    """One table of the release: irs, datasets, spaces, downloads; or a per-dataset one, `readers.<dataset>`."""
-    return pd.read_parquet(table_file(f"{name}.parquet"))
+    """One table of the release: irs, datasets, spaces, downloads; or a per-dataset one, `readers.<dataset>`.
+
+    The tables of all datasets (irs is 2 million rows) are read once per process: `rirdb search` with no filter
+    read irs once per dataset with a cap, 3 minutes in all. Every caller gets the same copy, so none changes it in
+    place: each filters, sorts or merges it into a new table."""
+    path = table_file(f"{name}.parquet")
+    if "." in name:                             # a per-dataset table: small, read once or twice
+        return pd.read_parquet(path)
+    stat = path.stat()
+    key = (path, stat.st_mtime_ns, stat.st_size)
+    if key not in _read:
+        _read[key] = pd.read_parquet(path)
+    return _read[key]
 
 
 def version() -> str:

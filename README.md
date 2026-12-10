@@ -9,8 +9,9 @@ verify IRs by licence, format, origin, quality and room.
 
 **Website:** https://ilias-audio.github.io/rirdb/ (every dataset, and every column of the tables).
 
-**Status: 0.9 preview.** Tables 0.9.8 cover the 227 datasets measured so far, of the 233 catalogued (1,956,548
-IRs in the table). Ids, rows and columns may still change before 1.0.
+**Status: 0.9 preview.** Tables 0.9.8 cover the 227 datasets measured so far, of the 233 catalogued: 1,956,548
+IRs in the table, 1,828,922 counting each room in one layout (as `rirdb search` and the website count them). Ids,
+rows and columns may still change before 1.0.
 
 ## Use it
 
@@ -32,7 +33,7 @@ takes every option of `get`, so you can look before anything is downloaded.
 
 A few datasets publish files with a defect RIRDB cannot repair (a damaged file, a recording where an IR should be).
 Their IRs stay in the table with the defect in words (column `known_defect`), and `search`, `get` and the website
-say so.
+say so: `search` sums them up in one line, `search --full` tells each in full, and so does `rirdb info <dataset>`.
 
 `get` writes one folder (`--out`, default `rirdb-out/`):
 
@@ -58,10 +59,10 @@ sel.known_defects()  # what to know before using them, if anything
 sel.download("irs/")
 ```
 
-The tables (about 30 MB for a search) and the datasets' files are kept in `~/.cache/rirdb` (or
-`$RIRDB_CACHE`). Every dataset is downloaded from its authors' site; a dataset behind a registration is taken
-from a folder you filled (`--from`). Every file is checked against its sha256, and every IR against the hash of
-its decoded samples.
+The tables (about 500 MB, downloaded once, by the first search) and the datasets' files are kept in
+`~/.cache/rirdb` (or `$RIRDB_CACHE`). Every dataset is downloaded from its authors' site; a dataset behind a
+registration is taken from a folder you filled (`--from`). Every file is checked against its sha256, and every IR
+against the hash of its decoded samples.
 
 **Grades** S, A, B, C and D describe the decay of each IR: S and A need a valid T30 in every octave from
 125 Hz to 4 kHz, and a defect (clipping, dropouts, a sweep left in the response, ...) lowers the grade. An IR
@@ -69,10 +70,10 @@ whose files have a known defect as published is graded D.
 `--grade A` means A or better. Nothing is filtered unless you ask: `search` always shows the split by origin
 and grade.
 
-**Large datasets.** A dataset with more than 100,000 IRs (SRIRACHA, MIRACLE, MeshGrid3D) has a fixed sample in
-the table: the 500 IRs with the smallest ids in each space, condition and layout. `rirdb info` says how many
-IRs that keeps, what they weigh as WAV, and what the whole dataset weighs; `rirdb get --dataset <id>` still
-gives every file as published, with the list of every IR found.
+**Large datasets.** 14 very dense datasets (SRIRACHA, MIRACLE, SoundSpaces and other grids and simulations) have
+a fixed sample in the table: the IRs with the smallest ids in each space, condition and layout, 500 of each for
+most. `rirdb info` says how many IRs that keeps, what they weigh as WAV, and what the whole dataset weighs;
+`rirdb get --dataset <id>` still gives every file as published, with the list of every IR found.
 
 ## Licences
 

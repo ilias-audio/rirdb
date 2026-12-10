@@ -11,7 +11,7 @@ import zipfile
 import pytest
 
 from rirdb import client
-from rirdb.fetch import FetchError, fetch_dataset, files_dir, sha256_of, split_part_of, unpack
+from rirdb.fetch import FetchError, archive_of, fetch_dataset, files_dir, sha256_of, split_part_of, unpack
 from tests.toy import DUPLICATE, TOY_FILES
 
 pytestmark = pytest.mark.xdist_group("toy")
@@ -83,6 +83,24 @@ def test_from_a_folder_of_files_or_of_downloads(user, toy_site, tmp_path):
         fetch_dataset("toy", from_dir=unpacked)
 
 
+def test_from_takes_a_download_kept_in_a_folder(tmp_path, monkeypatch):
+    """s3a's download is VML/all_data.zip (reverbdata's are in one folder per room): --from finds it there, and the
+    cache keeps it in the same folder (0.9.11 failed: No such file or directory)."""
+    import pandas as pd
+
+    from rirdb.fetch import take_from
+
+    monkeypatch.setenv("RIRDB_CACHE", str(tmp_path / "cache"))
+    (tmp_path / "mine" / "VML").mkdir(parents=True)
+    with zipfile.ZipFile(tmp_path / "mine" / "VML" / "all_data.zip", "w") as z:
+        z.writestr("ir.wav", b"RIFF")
+    downloads = pd.DataFrame({"download": ["VML/all_data.zip"], "url": ["manual:"], "extract_to": ["."],
+                              "algo": [""], "checksum": [""], "size_bytes": [None]})
+    root = tmp_path / "files"
+    take_from(tmp_path / "mine", "s3a", downloads.iloc[0], pd.DataFrame({"file": ["ir.wav"]}), downloads, root)
+    assert (root / "ir.wav").read_bytes() == b"RIFF"
+
+
 @pytest.mark.skipif(shutil.which("zip") is None, reason="needs Info-ZIP's zip to make a split zip")
 def test_a_split_zip_is_unpacked(tmp_path):
     src = tmp_path / "src"
@@ -99,6 +117,8 @@ def test_a_split_zip_is_unpacked(tmp_path):
 def test_the_parts_of_a_split_zip_are_known_by_name():
     assert split_part_of("TAU-SRIR_DB.z01", "TAU-SRIR_DB.zip") and split_part_of("TAU-SRIR_DB.z12", "TAU-SRIR_DB.zip")
     assert not split_part_of("TAU-SRIR_DB.zip", "TAU-SRIR_DB.zip") and not split_part_of("other.z01", "TAU-SRIR_DB.zip")
+    assert archive_of("TAU-SRIR_DB.z01") == "TAU-SRIR_DB.zip" and archive_of("mb.tar.part.ab.gz") == "mb.tar.part.aa.gz"
+    assert archive_of("TAU-SRIR_DB.zip") is None and archive_of("mb.tar.part.aa.gz") is None and archive_of("a.wav") is None
 
 
 def test_a_tar_cut_into_gzipped_pieces_is_unpacked(tmp_path):
@@ -192,6 +212,26 @@ def test_an_upper_case_zip_is_unpacked(tmp_path):
         z.writestr("ir.flac", b"x" * 10)
     unpack(tmp_path / "C023.ZIP", tmp_path / "out")
     assert (tmp_path / "out" / "ir.flac").read_bytes() == b"x" * 10
+
+
+def test_a_zip_of_utf8_names_not_marked_as_utf8_gives_the_names_the_release_lists(tmp_path):
+    """Sonic Palimpsest (macOS Archive Utility): "ST540—Binaural" is UTF-8 in the zip, without the UTF-8 flag that
+    tells Python so; read as DOS names it became "ST540ΓÇöBinaural" and get failed."""
+    name = "03 Slip/03a-ST540—Binaural-BURST.wav"
+    with zipfile.ZipFile(tmp_path / "pal.zip", "w") as z:
+        z.writestr(name, b"x" * 10)
+        z.writestr("ascii.wav", b"y" * 10)
+    data = bytearray((tmp_path / "pal.zip").read_bytes())
+    for sig, at in ((b"PK\x03\x04", 6), (b"PK\x01\x02", 8)):     # clear the UTF-8 flag (bit 11) in every header
+        i = data.find(sig)
+        while i >= 0:
+            data[i + at + 1] &= ~0x08 & 0xFF
+            i = data.find(sig, i + 4)
+    (tmp_path / "pal.zip").write_bytes(data)
+    assert name not in zipfile.ZipFile(tmp_path / "pal.zip").namelist()    # what Python reads on its own
+    unpack(tmp_path / "pal.zip", tmp_path / "out", [name])
+    assert (tmp_path / "out" / name).read_bytes() == b"x" * 10
+    assert not (tmp_path / "out" / "ascii.wav").exists()                  # only the files asked for
 
 
 def test_a_host_that_refuses_rirdb_is_asked_once_and_the_user_told_what_to_do(toy_site, tmp_path):

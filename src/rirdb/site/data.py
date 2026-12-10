@@ -13,6 +13,8 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from rirdb import client
+from rirdb.fetch import scripted
 from rirdb.select import GRADES, PROVIDES, USES, dataset_download_bytes, download_bytes, download_sizes, size_text
 from rirdb.site.words import KINDS, ROOM_TYPES, kind_of, room_label
 
@@ -83,9 +85,8 @@ def search_data(irs: pd.DataFrame, spaces: pd.DataFrame, datasets: pd.DataFrame)
     `spaces`: one entry per room of the measured datasets.
     `counts`: how many IRs share one room, format, grade, T30 bin and licence uses. A filter keeps or drops whole
     count rows, so the page adds up the IRs a query keeps as `rirdb search` does: without a format, primary rows
-    only; with `mono`, mono rows and the W channel of an Ambisonic row where the room has no mono row. (The command
-    line decides "has no mono row" after the other filters, the page on the whole table; the two differ only for a
-    room whose mono rows another filter removes.)
+    only; with `mono`, mono rows and the W channel of an Ambisonic row where the room has no mono row in the whole
+    table (the command line decides it the same way since 0.9.12: before, after its other filters).
     """
     ds = datasets.sort_values("name", key=lambda s: s.str.lower()).reset_index(drop=True)
     d_index = {d: i for i, d in enumerate(ds["dataset"])}
@@ -107,6 +108,9 @@ def search_data(irs: pd.DataFrame, spaces: pd.DataFrame, datasets: pd.DataFrame)
     medians = prim.groupby("space")[["rt_mid", "drr_db"]].median()
     space_formats = rows.groupby("space")["format"].agg(lambda f: sorted(set(f)))
     room_words = (sp["label"].fillna("") + " " + sp["space_type"]).groupby(sp["dataset"]).agg(" ".join)
+    whole = download_sizes()                    # each download, whole: what `rirdb search` and `rirdb info` count
+    downloads = client.table("downloads")
+    by_hand = set(downloads.loc[~downloads["url"].map(scripted), "dataset"])   # a browser or a registration, as info says
 
     def card(d) -> dict:
         i = d["dataset"]
@@ -114,7 +118,7 @@ def search_data(irs: pd.DataFrame, spaces: pd.DataFrame, datasets: pd.DataFrame)
         measured = d["status"] == "measured"
         formats = sorted(mine["format"].unique()) if measured else \
             [f.strip() for f in (d["formats_stated"] or "").split(",") if f.strip()]
-        size, unknown = dataset_download_bytes(i) if measured else (0, 0)
+        size, unknown = dataset_download_bytes(i, whole) if measured else (0, 0)
         words = " ".join(str(x) for x in (d["name"], i, d["description"], d["institution"], d["country"], d["host"],
                                          d["file_formats"], room_words.get(i, "")) if x)
         return {
@@ -129,6 +133,7 @@ def search_data(irs: pd.DataFrame, spaces: pd.DataFrame, datasets: pd.DataFrame)
             "t30_median": num(mine_p["rt_mid"].median()) if measured else None,
             "grades": {g: int(n) for g, n in mine["grade"].replace("", "none").value_counts().items()},
             "defect": bool(d.get("known_defects")),
+            "by_hand": i in by_hand and measured,      # rirdb cannot download it: get needs --from
             "text": words.lower(),
         }
 
@@ -140,8 +145,8 @@ def search_data(irs: pd.DataFrame, spaces: pd.DataFrame, datasets: pd.DataFrame)
         "formats": space_formats.get(s["space"], []), "same_as": text(s["same_as"]), "rooms": int(n_in[s["space"]]),
     } for _, s in sp.iterrows()]
 
-    # downloads: each is taken whole, so an IR costs its whole download (a web folder: its own files, select.py)
-    whole = download_sizes()
+    # downloads: each is taken whole, so an IR costs its whole download; a web folder is fetched file by file, so
+    # each IR adds its own files (web_folder_bytes), as `rirdb search` counts them
     dl_keys = list(zip(rows["dataset"], rows["download"]))
     dl_list = sorted(set(dl_keys))
     dl_index = {k: i for i, k in enumerate(dl_list)}
@@ -159,7 +164,10 @@ def search_data(irs: pd.DataFrame, spaces: pd.DataFrame, datasets: pd.DataFrame)
         "big": big,                                         # how many ARCHIVE_LIMITS that download is above
         "kd": rows["known_defect"].ne("").astype(int) if "known_defect" in rows else 0,   # a known defect (registry)
     })
-    counts = keyed.groupby(list(keyed.columns), sort=True).size().reset_index(name="n")
+    keys = list(keyed.columns)
+    keyed["wb"] = web_folder_bytes(irs, rows)
+    counts = keyed.groupby(keys, sort=True).agg(n=("wb", "size"), wb=("wb", "sum")).reset_index()
+    counts["wb"] = counts["wb"].round().astype("int64")      # the bytes its IRs add to a web folder's download
     return {
         "t30_edges": T30_EDGES, "grades": GRADES, "columns": list(counts.columns),
         "counts": counts.to_numpy().tolist(), "spaces": space_list,
@@ -168,6 +176,22 @@ def search_data(irs: pd.DataFrame, spaces: pd.DataFrame, datasets: pd.DataFrame)
         "room_types": ROOM_TYPES, "kinds": KINDS,
         "datasets": [card(d) for _, d in ds.iterrows()],
     }
+
+
+def web_folder_bytes(irs: pd.DataFrame, rows: pd.DataFrame) -> pd.Series:
+    """What each IR of `rows` adds to its download when that is a web folder (`@mirror`, fetched file by file): its
+    own files, a file that several IRs of the table need being shared between them; 0 for an IR of any other
+    download. The IRs of a selection so add up to what `rirdb search` prints (the files they need) whenever they take
+    every IR of each file they touch, as in every web folder where no two IRs share a file."""
+    out = pd.Series(0.0, index=rows.index)
+    for ds in rows.loc[rows["download"] == "@mirror", "dataset"].unique():
+        mine = irs.loc[(irs["dataset"] == ds) & (irs["download"] == "@mirror"), ["ir_id", "file"]]
+        need = mine.assign(file=mine["file"].str.split("|")).explode("file")
+        size = client.table(f"files.{ds}").set_index("file")["size_bytes"]
+        per_ir = need["file"].map(size / need["file"].value_counts()).groupby(need["ir_id"]).sum()
+        here = (rows["dataset"] == ds) & (rows["download"] == "@mirror")
+        out[here] = rows.loc[here, "ir_id"].map(per_ir).fillna(0).to_numpy()
+    return out
 
 
 # ------------------------------------------------------------------------------------------- one dataset

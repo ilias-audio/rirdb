@@ -60,8 +60,8 @@ def test_the_datasets_page_has_its_two_views_and_its_search_data(site):
     data = json.loads(text.removeprefix("window.RIRDB = ").rstrip().removesuffix(";"))
     assert [s["id"] for s in data["spaces"]] == ["toy/booth", "toy/hall", "toy/stairs"]
     assert [d["id"] for d in data["datasets"]] == ["toy"] and data["datasets"][0]["defect"]
-    c = data["columns"].index("kd")
-    assert sum(r[-1] for r in data["counts"] if r[c]) == 2     # the booth's two IRs: its known defect
+    c, n = data["columns"].index("kd"), data["columns"].index("n")
+    assert sum(r[n] for r in data["counts"] if r[c]) == 2      # the booth's two IRs: its known defect
     page = (site / "datasets.html").read_text()
     assert 'src="search-data.js"' in page
     for part in ('id="tab-list"', 'id="tab-get"', 'id="cards"', 'id="tablebox"', 'id="get"', 'id="cmd"', 'id="since"',
