@@ -29,14 +29,20 @@ def terminal() -> str:
     lines = [f'<span class="prompt">$</span> rirdb search{options}',
              f'{plural(len(t), "IR")} in {plural(t["space"].nunique(), "space")} from '
              f'{plural(t["dataset"].nunique(), "dataset")} (release {client.version()})', ""]
-    lines += [f'{e(d.ljust(width))}  {r["irs"]:>5,} IRs  {r["spaces"]:>2} spaces  {e(r["licence"])}' for d, r in rows.iterrows()]
+    lines += [f'{e(d.ljust(width))}  {r["irs"]:>5,} IRs  {r["spaces"]:>2} {"space " if r["spaces"] == 1 else "spaces"}  {e(r["licence"])}' for d, r in rows.iterrows()]
     if len(t["dataset"].unique()) > len(rows):
         lines.append(f'<span class="faint">… and {t["dataset"].nunique() - len(rows)} more datasets</span>')
     lines += ["", f'<b>Download</b>  {e(download_text(plan["size_bytes"]))}, each download taken whole',
-              f'<b>As WAV</b>    {human(s.output_bytes)}', "",
-              '<span class="prompt">$</span> rirdb get --format binaural --grade A --balance space --n 200',
-              '<span class="faint">200 IRs, every room equally likely, in one folder with irs.csv, LICENSES.md,</span>',
-              '<span class="faint">references.bib and selection.lock</span>']
+              f'<b>As WAV</b>    {human(s.output_bytes)}', ""]
+    # the get example, and what it writes: --max-archive keeps the download small
+    get = {**example, "balance": "space", "n": 200, "max_archive": "500MB"}
+    got, hand, n_out = select(**get).without_by_hand()
+    lines += ['<span class="prompt">$</span> rirdb get' + "".join(f" --{k.replace('_', '-')} {v}" for k, v in get.items()),
+              f'<span class="faint">{len(got.table):,} IRs, every room equally likely. '
+              f'Download: {e(download_text(got.plan()["size_bytes"]))}.</span>',
+              '<span class="faint">One folder with irs.csv, LICENSES.md, references.bib and selection.lock.</span>']
+    if hand:
+        lines.append(f'<span class="faint">Left out: {n_out} IRs that rirdb can\'t download (see --from).</span>')
     return f'<pre class="terminal" aria-label="An example in the terminal">{chr(10).join(lines)}</pre>'
 
 

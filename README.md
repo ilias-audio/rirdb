@@ -20,7 +20,7 @@ pip install rirdb
 rirdb search --format binaural --grade A                 # what a selection holds and costs; nothing is downloaded
 rirdb info sriracha                                      # one dataset: licence, sizes, quality, what its cap leaves out
 rirdb get --dataset rochester                            # every file as published, each checked by its sha256
-rirdb get --use research --format binaural --grade A --balance space --n 500
+rirdb get --use research --format binaural --grade A --balance space --n 500 --max-archive 500MB
 rirdb search --dataset arni --per-space 50              # 50 IRs per room, spread from its driest to its most reverberant
 rirdb get --format mono --per-space 20 --max-archive 2GB  # leave out IRs that come in a download above 2 GB
 rirdb search --year 2024- --format ambisonic               # datasets published in 2024 or later

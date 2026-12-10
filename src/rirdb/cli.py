@@ -109,9 +109,13 @@ def search(use: str = USE, format: str = FORMAT, origin: str = ORIGIN, grade: st
              ("As WAV", f"[bold]{human(s.output_bytes)}[/bold], the selected IRs as `rirdb get` writes them"),
              *notes(t, full, sel.by_hand())]
     console.print(fact_table(facts))
-    if save:
-        write_lock(save, t, sel.query, None)
-        console.print(f"\nWrote {save}: `rirdb get --lock {save}` gets these {len(t):,} IRs.")
+    if save:                                      # what `rirdb get` would write: without the datasets it can't download
+        kept, hand, n_out = sel.without_by_hand()
+        left_out = bool(hand) and not kept.table.empty   # only those: the lock keeps them, get asks for --from
+        saved = kept.table if left_out else t
+        write_lock(save, saved, sel.query, None)
+        console.print(f"\nWrote {save}: `rirdb get --lock {save}` gets these {len(saved):,} IRs"
+                      + (f" (not the {n_out:,} IRs rirdb can't download)." if left_out else "."))
 
 
 def notes(t: pd.DataFrame, full: bool, hand: list[str] = ()) -> list[tuple[str, str]]:

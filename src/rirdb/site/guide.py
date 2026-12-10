@@ -123,8 +123,9 @@ IR drawn are written in <code>selection.lock</code>.</p>
 <p><b>Share a selection</b> (<code>--save</code>, <code>--lock</code>). <code>rirdb search ... --save my.lock</code>
 writes the selection without downloading it: the tables it was made with, the options, and the id and audio hash of
 every IR. Whoever has the file gets the same IRs, byte for byte, with <code>rirdb get --lock my.lock</code>, also with
-a later rirdb, which reads the tables the lock names.</p>
-{copybox("rirdb search --format binaural --grade A --n 200 --balance space --save my.lock" + chr(10) + "rirdb get --lock my.lock --out my-irs")}
+a later rirdb, which reads the tables the lock names. Like <code>get</code>, the lock leaves out the IRs rirdb
+can't download.</p>
+{copybox("rirdb search --format binaural --grade A --n 200 --balance space --max-archive 500MB --save my.lock" + chr(10) + "rirdb get --lock my.lock --out my-irs")}
 <p><b>Recent datasets</b> (<code>--year</code>): <code>--year 2024-</code> keeps the datasets published in 2024 or
 later, <code>--year 2015-2020</code> those of these years.</p>
 </section>

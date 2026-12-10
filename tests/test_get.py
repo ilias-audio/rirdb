@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 
 import numpy as np
 import pandas as pd
@@ -206,6 +207,18 @@ def test_search_save_writes_the_lock_that_get_writes(user, tmp_path):
     assert json.loads((tmp_path / "a" / "selection.lock").read_text())["irs"] == saved["irs"]
     get("--lock", str(tmp_path / "my.lock"), "--out", str(tmp_path / "b"))
     assert json.loads((tmp_path / "b" / "selection.lock").read_text())["irs"] == saved["irs"]
+
+
+def test_search_save_leaves_out_what_get_leaves_out(user, tmp_path, monkeypatch):
+    """As `get`: the IRs of the datasets rirdb can't download are not saved, unless nothing else is left."""
+    from rirdb.select import Selection
+
+    monkeypatch.setattr(Selection, "without_by_hand",          # pretend the first 2 IRs are all rirdb can download
+                        lambda self: (Selection(self.query, self.table.iloc[:2]), ["toy"], len(self.table) - 2))
+    out = CliRunner().invoke(app, ["search", "--save", str(tmp_path / "my.lock")])
+    assert out.exit_code == 0, out.output
+    assert len(json.loads((tmp_path / "my.lock").read_text())["irs"]) == 2
+    assert re.search(r"gets these 2 IRs \(not the \d+ IRs rirdb can't download\)", " ".join(out.output.split()))
 
 
 def test_a_lock_of_an_earlier_release_is_replayed_on_its_tables(user, tmp_path, monkeypatch):
